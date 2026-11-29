@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PX Remote — Your PS5, in your pocket · iOS Remote Play Client</title>
+<meta name="description" content="PX Remote: PS5 remote play client. As low as 1 ms on LAN, 1080p·60 streaming, MetalFX upscaling and HDR10, DualSense adaptive triggers and rumble, Picture-in-Picture, wake anywhere. iPhone / iPad.">
+<meta name="theme-color" content="#0a0d16">
+<link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/en/">
+<link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/en/">
+<link rel="alternate" hreflang="ja" href="https://len0day.github.io/pxremote-site/ja/en/">
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0d1220; --panel:#121724; --line:#1e2536;
+  --ink:#e9edf5; --sub:#98a2b8;
+  --accent:#2e8fff; --accent2:#22d3ee; --good:#34d399;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.navright{display:flex;align-items:center;gap:22px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+.navlinks a{color:var(--sub);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.langsw{display:flex;gap:10px;font-size:12.5px}
+.langsw a{color:#667089}
+.langsw a.on{color:var(--accent);font-weight:700}
+@media(max-width:680px){.navlinks{display:none}}
+.hero{position:relative;padding:88px 0 72px;overflow:hidden}
+.hero-bg{position:absolute;inset:-40%;z-index:0;
+  background:
+    radial-gradient(600px 380px at 72% 30%, rgba(46,143,255,.14), transparent 62%),
+    radial-gradient(520px 340px at 18% 78%, rgba(34,211,238,.07), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.022) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255,255,255,.022) 47px 48px);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-1.2%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.2%,0) scale(1.04)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:64px 0 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
+  color:var(--accent2);border:1px solid rgba(34,211,238,.25);border-radius:999px;padding:5px 14px;margin-bottom:22px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.14;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(92deg,#e9edf5 30%,var(--accent) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:18px;font-size:17.5px;color:var(--sub);max-width:30em}
+.cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-size:15.5px;font-weight:600;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(46,143,255,.28)}
+.btn-primary:hover{box-shadow:0 12px 30px rgba(46,143,255,.4)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:#2c3852}
+.trust{margin-top:26px;font-size:13px;color:#667089}
+.device{justify-self:center;width:min(300px,82vw);border-radius:28px;padding:14px;
+  background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;
+  box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06)}
+.screen{border-radius:18px;background:linear-gradient(175deg,#0c2f56 0%,#061223 58%,#040a14 100%);
+  padding:22px 18px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.screen .live{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.18em;color:#ff5f5f;align-self:flex-start}
+.screen .live .dot{width:7px;height:7px;border-radius:50%;background:#ff5f5f;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.screen .title{font-size:13px;color:#8fb6e8;letter-spacing:.06em;margin-top:10px}
+.screen .stats{display:grid;gap:12px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px}
+.stat b{font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:#7e93b4}
+.screen .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.screen .bar i{display:block;height:100%;width:78%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 24px;gap:10px}
+@media(max-width:680px){.metrics .wrap{grid-template-columns:repeat(2,1fr)}}
+.metric{text-align:center}
+.metric b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metric b em{font-style:normal;color:var(--accent)}
+.metric span{font-size:12.5px;color:var(--sub)}
+section{padding:84px 0}
+.sec-head{margin-bottom:46px}
+.kicker{font-size:12.5px;letter-spacing:.2em;color:var(--accent2);margin-bottom:12px}
+h2{font-size:clamp(27px,3.8vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sec-head p{margin-top:12px;color:var(--sub);max-width:34em}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.bento{grid-template-columns:1fr}}
+.card{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#2c3852;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.card.wide{grid-column:span 3}
+.card.tall{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+@media(max-width:820px){.card,.card.wide{grid-column:span 2}.card.tall{grid-row:auto}}
+.card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;
+  background:rgba(46,143,255,.12);color:var(--accent)}
+.card .ic svg{width:20px;height:20px}
+.card h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.card p{font-size:14px;color:var(--sub)}
+.card ul{margin-top:14px;display:grid;gap:8px;font-size:13.5px;color:var(--sub);list-style:none}
+.card ul li{display:flex;gap:9px;align-items:baseline}
+.card ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;transform:translateY(-2px)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:820px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;display:flex;flex-direction:column}
+.tier.pro{border-color:rgba(46,143,255,.5);background:linear-gradient(180deg,rgba(46,143,255,.08),var(--panel) 40%)}
+.tier .tag{position:absolute;top:-11px;left:24px;font-size:11px;letter-spacing:.12em;background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.tier h3{font-size:17px;font-weight:700}
+.tier .price{font-size:13px;color:var(--sub);margin:6px 0 18px}
+.tier .price b{font-size:15px;color:var(--ink)}
+.tier ul{list-style:none;display:grid;gap:9px;font-size:14px;color:var(--sub);flex:1}
+.tier ul li{display:flex;gap:9px;align-items:baseline}
+.tier ul li::before{content:"✓";color:var(--good);font-size:12.5px;flex-shrink:0}
+.tier-note{margin-top:18px;font-size:13px;color:#667089;text-align:center}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 22px 20px;color:var(--sub);font-size:14.5px}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+@media(max-width:680px){.support{grid-template-columns:1fr}}
+.sup{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.sup b{display:block;margin-bottom:6px}
+.sup span{color:var(--sub);font-size:14px}
+.sup code{color:var(--accent2);font-family:ui-monospace,Menlo,monospace}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color:#667089}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--sub)}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 62%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.seen{animation:rise .7s ease-out both}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.seen{opacity:1!important;transform:none!important}
+  .hero-bg{transform:none!important}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PX Remote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/>
+      </svg>
+      PX Remote
+    </a>
+    <div class="navright">
+      <div class="navlinks">
+        <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="privacy.html">Privacy</a>
+      </div>
+      <div class="langsw"><a href="../">中文</a><a href="./" class="on">EN</a><a href="../ja/">日本語</a></div>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i class="dot"></i>PS5 REMOTE PLAY CLIENT · IPHONE / IPAD</span>
+      <h1>Your PS5,<br><span class="grad">in your pocket</span></h1>
+      <p class="sub">Home Wi-Fi or 4G on the go — down to 1 ms on LAN, 1080p·60 streaming, the full DualSense. Your console, to go.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:len0day@gmail.com?subject=PX%20Remote%20TestFlight%20Beta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 12 4l8 8.5M6 10.8V20h12v-9.2"/></svg>
+          Join the TestFlight Beta
+        </a>
+        <a class="btn btn-ghost" href="#features">Explore features</a>
+      </div>
+      <p class="trust">In-app purchases run in the sandbox during the beta — no real charges · Free tier stays free forever</p>
+    </div>
+    <div class="device" aria-hidden="true">
+      <div class="screen">
+        <span class="live"><i class="dot"></i>LIVE · STREAMING</span>
+        <div>
+          <div class="title">Performance monitor — PS5 · LAN</div>
+          <div class="stats" style="margin-top:16px">
+            <div class="stat"><b>1.0<em style="font-size:12px;font-style:normal;color:#7e93b4"> ms</em></b><span>end-to-end latency</span></div>
+            <div class="stat"><b>1080p · 60</b><span>resolution / fps</span></div>
+            <div class="stat"><b>HDR10</b><span>color · BT.2020</span></div>
+            <div class="stat"><b>0 dropped</b><span>decode · display</span></div>
+          </div>
+          <div style="margin-top:16px" class="bar"><i></i></div>
+        </div>
+        <span style="font-size:11px;color:#5d7395">DualSense connected · adaptive triggers + rumble</span>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="metrics">
+  <div class="wrap">
+    <div class="metric"><b>1<em>ms</em></b><span>on-LAN latency, as low as</span></div>
+    <div class="metric"><b>1080p·60</b><span>high-frame-rate streaming</span></div>
+    <div class="metric"><b>4K</b><span>MetalFX upscaling</span></div>
+    <div class="metric"><b>HDR10</b><span>high dynamic range</span></div>
+  </div>
+</div>
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">FEATURES</div>
+      <h2>Not a watered-down screencast —<br>full control, full picture</h2>
+      <p>From the picture engine to every single button: a client built for playing your console properly.</p>
+    </div>
+    <div class="bento">
+      <div class="card wide tall reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 4-5 5 6"/></svg></div>
+        <h3>Streaming & Picture Engine</h3>
+        <p>System-level hardware decode with adjustable bitrate and tiers; the advanced picture work is Metal's.</p>
+        <ul><li>720p / 1080p, 30 / 60 fps, high-bitrate tiers</li><li>MetalFX upscaling (2K / 4K) + sharpening + frame generation</li><li>HDR10 pass-through (when console and game support it)</li><li>Performance-adaptive + real-time performance monitor</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Full DualSense</h3>
+        <p>Connect a controller over Bluetooth: adaptive triggers, rumble, controller speaker, motion mapping — all there.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10 5.5h4"/><circle cx="12" cy="17.5" r="1.4"/></svg></div>
+        <h3>Virtual Controller</h3>
+        <p>Every button + touchpad + motion; custom layouts, compact buttons, floating sticks.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="12.5" height="10" rx="2"/><rect x="9" y="9.5" width="12.5" height="10" rx="2"/></svg></div>
+        <h3>Picture-in-Picture Streaming</h3>
+        <p>Minimize to a small window — check messages or a guide without interrupting the stream.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg></div>
+        <h3>Wake Anywhere</h3>
+        <p>No need to share a network — wake the console remotely, even from standby.</p>
+      </div>
+      <div class="card wide reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 0 1 17 0"/><path d="M6.5 12a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.6"/><path d="M12 16v4.5"/></svg></div>
+        <h3>Internet Play</h3>
+        <p>Tailscale / port forwarding / PSN direct (hole-punching), plus voice chat via microphone.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M8 6.5V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8v1.7"/><path d="M12 10v5M9.5 12.5h5"/></svg></div>
+        <h3>Capture</h3>
+        <p>Record gameplay straight to Photos; the stream's final frame is auto-captured for review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">PRICING</div>
+      <h2>Three one-time purchases. Yours forever.</h2>
+      <p>No subscriptions. Restore with your Apple ID; the free tier streams fully before you pay.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier reveal">
+        <h3>Free</h3>
+        <div class="price">¥0 · Free forever</div>
+        <ul><li>720p / 1080p · 30 fps core streaming</li><li>Virtual controller (all buttons + touchpad)</li><li>Capture / recording · end-frame stills</li><li>No PSN sign-in required · auto-discovery · one-tap pairing</li></ul>
+      </div>
+      <div class="tier reveal">
+        <h3>Lite</h3>
+        <div class="price">One-time non-consumable · <b>price shown in app</b></div>
+        <ul><li>1080p · 60 fps + high bitrate</li><li>Internet play: custom address / PSN internet / wake anywhere</li><li>Controller layout customization · compact buttons · floating sticks</li><li>Motion mapping · microphone · console on-screen keyboard</li></ul>
+      </div>
+      <div class="tier pro reveal">
+        <span class="tag">THE FULL EXPERIENCE</span>
+        <h3>Pro</h3>
+        <div class="price">One-time non-consumable · <b>price shown in app</b> · 1-day free trial included</div>
+        <ul><li>The full picture engine: HDR / MetalFX upscale / frame generation / performance adaptive</li><li>Controller rumble · phone haptics · adaptive triggers · controller speaker</li><li>Low-latency mode · virtual surround</li><li>Auto Picture-in-Picture</li></ul>
+      </div>
+    </div>
+    <p class="tier-note">Own Lite? The upgrade pack tops you up to Pro for the difference · After a tier change, settings reset to the new tier's defaults (the app notifies you)</p>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">FAQ</div>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Is PX Remote an official Sony product?</summary>
+        <div class="a">No. It's a third-party remote play client. You need your own PS5 and to sort out the network yourself (same LAN, or your own tunnel / port forwarding). PX Remote is not affiliated with Sony Interactive Entertainment.</div>
+      </details>
+      <details>
+        <summary>Which devices are supported?</summary>
+        <div class="a">iPhone and iPad (iOS 17 or later), portrait and landscape. A controller is optional: Bluetooth DualSense, or the built-in virtual controller.</div>
+      </details>
+      <details>
+        <summary>How does purchasing work? Refunds?</summary>
+        <div class="a">All three tiers are non-consumable <b>one-time purchases</b> (buy once, yours forever, restore on a new device). During the TestFlight beta, purchases run in the sandbox — nothing is actually charged. After a tier change, settings reset to the new tier's defaults and the app notifies you.</div>
+      </details>
+      <details>
+        <summary>Can I play away from home?</summary>
+        <div class="a">Yes. Tailscale virtual LAN, router port forwarding, or PSN internet direct (hole-punching), plus remote wake-up (Lite and up).</div>
+      </details>
+      <details>
+        <summary>Is my data safe?</summary>
+        <div class="a">PX Remote collects, stores, and uploads no user data: no developer servers, no tracking or ads SDKs; settings and PSN credentials stay on-device. See the <a href="privacy.html">privacy policy</a>.</div>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="support" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;max-width:none">
+      <div class="kicker">SUPPORT</div>
+      <h2>Questions?</h2>
+    </div>
+    <div class="support">
+      <div class="sup reveal">
+        <b>Email support</b>
+        <span><a href="mailto:len0day@gmail.com">len0day@gmail.com</a><br>Describe what happened + time + device model; attach diagnostic logs (one tap in-app) for faster answers.</span>
+      </div>
+      <div class="sup reveal">
+        <b>QQ group</b>
+        <span><code>1134466057</code><br>Feedback, streaming tips, and release notes.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 len0day · PX Remote</span>
+    <span><a href="privacy.html">Privacy Policy</a> · A third-party client, not affiliated with Sony Interactive Entertainment</span>
+  </div>
+</footer>
+<script>
+if(!CSS.supports("animation-timeline: view()")){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}
+  })},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+}
+</script>
+</body>
+</html>
