@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何配对 PS5 · PX Remote</title>
+<meta name="description" content="三种方式任选其一：主机装了 PS5Upload 助手就用一键免 PIN 配对；没有助手就在电视上显示的 8 位码里照抄；PSN 登录可以省去手抄 Account ID。">
+<meta name="theme-color" content="#0a0d16">
+<link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/pairing.html">
+<link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/pairing.html">
+<link rel="alternate" hreflang="ja" href="https://len0day.github.io/pxremote-site/ja/pairing.html">
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0d1220; --panel:#121724; --line:#1e2536;
+  --ink:#e9edf5; --sub:#98a2b8; --accent:#2e8fff; --accent2:#22d3ee; --good:#34d399;
+  --warn:#fbbf24; --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",sans-serif;
+  line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.navright{display:flex;align-items:center;gap:22px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+.navlinks a{color:var(--sub);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.langsw{display:flex;gap:10px;font-size:12.5px}
+.langsw a{color:#667089}
+.langsw a.on{color:var(--accent);font-weight:700}
+@media(max-width:680px){.navlinks{display:none}}
+
+/* ── 教程页 ───────────────────────────────── */
+.guide-hero{padding:64px 0 34px;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(620px 300px at 78% 0%, rgba(46,143,255,.13), transparent 62%),
+    radial-gradient(420px 260px at 12% 40%, rgba(34,211,238,.06), transparent 60%);
+}
+.crumb{font-size:13.5px;color:var(--sub);margin-bottom:16px}
+.crumb a{color:var(--sub)}
+.crumb a:hover{color:var(--ink)}
+.guide-hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;font-weight:800;letter-spacing:-.015em}
+.guide-hero .lead{margin-top:14px;font-size:17px;color:var(--sub);max-width:46em}
+.guide-hero .chips{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.chip{font-size:12.5px;color:var(--accent2);border:1px solid rgba(34,211,238,.25);
+  background:rgba(34,211,238,.07);border-radius:999px;padding:5px 13px}
+
+.toc{margin:34px 0 8px;padding:18px 22px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--panel)}
+.toc b{display:block;font-size:13px;letter-spacing:.12em;color:var(--sub);margin-bottom:10px}
+.toc ol{margin:0;padding-left:20px;color:var(--ink);font-size:14.5px}
+.toc li{margin:3px 0}
+.toc a{color:var(--sub)}
+.toc a:hover{color:var(--accent)}
+
+.gsec{padding:42px 0 8px}
+.gsec>h2{font-size:clamp(22px,3vw,30px);font-weight:750;letter-spacing:-.01em;
+  display:flex;align-items:baseline;gap:13px}
+.gsec>h2 .no{font-size:14px;color:var(--accent);font-weight:700;
+  border:1px solid rgba(46,143,255,.3);border-radius:9px;padding:2px 9px;flex:none}
+.gsec>.gp{margin-top:12px;color:var(--sub);font-size:15.5px;max-width:52em}
+
+.steps{counter-reset:st;margin-top:20px;display:grid;gap:12px}
+.step{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:14px;
+  align-items:start;padding:14px 18px;border:1px solid var(--line);border-radius:13px;
+  background:var(--panel)}
+.step::before{content:counter(st);font-size:13px;font-weight:800;color:var(--accent);
+  background:rgba(46,143,255,.12);border-radius:8px;width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center}
+.step .st{font-size:15.2px}
+.step code,.gp code,li code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.9em;background:rgba(255,255,255,.07);border:1px solid var(--line);
+  border-radius:6px;padding:1px 6px;color:#b9e6ff}
+
+.note{margin-top:18px;border-radius:13px;padding:15px 18px;font-size:14.6px;
+  border:1px solid var(--line);background:var(--panel);color:var(--sub)}
+.note b{color:var(--ink)}
+.note.tip{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
+.note.tip b{color:var(--good)}
+.note.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}
+.note.warn b{color:var(--warn)}
+
+.bullets{margin:16px 0 0;padding-left:20px;color:var(--sub);font-size:15.2px}
+.bullets li{margin:6px 0}
+.bullets li b,.bullets strong{color:var(--ink)}
+
+.gimg{margin:26px 0 6px}
+.gimg img{width:100%;max-width:420px;display:block;border-radius:20px;
+  border:1px solid var(--line);box-shadow:0 18px 46px rgba(0,0,0,.45)}
+.gimg figcaption{margin-top:11px;font-size:13px;color:var(--sub)}
+
+table.ports{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.4px}
+table.ports th,table.ports td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+table.ports th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:650}
+table.ports td{color:var(--sub)}
+table.ports td:first-child{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.gnav{display:flex;gap:14px;flex-wrap:wrap;margin:52px 0 0;padding:26px 0 60px;
+  border-top:1px solid var(--line)}
+.gnav a{flex:1 1 260px;border:1px solid var(--line);border-radius:13px;padding:16px 19px;
+  background:var(--panel);transition:border-color .2s,transform .2s}
+.gnav a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.gnav .gt{font-size:13px;color:var(--sub);margin-bottom:4px}
+.gnav .gh{font-size:16px;font-weight:700;color:var(--ink)}
+.gfoot{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+.gfoot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="#2e8fff" stroke="none"/></svg>
+      PX Remote
+    </a>
+    <div class="navright">
+      <div class="navlinks">
+        <a href="index.html#features">功能</a>
+        <a href="index.html#pricing">买断制定价</a>
+        <a href="index.html#guide">教程</a>
+        <a href="index.html#faq">常见问题</a>
+        <a href="index.html#support">支持</a>
+      </div>
+      <div class="langsw"><a href="pairing.html" class="on">中文</a><a href="en/pairing.html">EN</a><a href="ja/pairing.html">日本語</a></div>
+    </div>
+  </div>
+</nav>
+
+<div class="guide-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> · 教程</div>
+    <h1>如何配对 PS5</h1>
+    <p class="lead">三种方式任选其一：主机装了 PS5Upload 助手就用一键免 PIN 配对；没有助手就在电视上显示的 8 位码里照抄；PSN 登录可以省去手抄 Account ID。</p>
+    <div class="chips"><span class="chip">免 PIN 一键配对</span><span class="chip">标准 PIN 配对</span><span class="chip">PSN 登录</span><span class="chip">换机需重配</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc">
+    <b>本页目录</b>
+    <ol><li><a href="#s01">准备工作</a></li><li><a href="#s02">方式一：免 PIN 自动配对（推荐）</a></li><li><a href="#s03">方式二：标准 PIN 配对</a></li><li><a href="#s04">方式三：PSN 登录（省去手抄 Account ID）</a></li><li><a href="#s05">连不上时怎么查</a></li></ol>
+  </div>
+  <section class="gsec" id="s01"><h2><span class="no">01</span>准备工作</h2><p class="gp">开始之前先把这两件事确认好，能省掉后面九成的问题。</p><div class="steps"><div class="step"><div class="st">手机和 PS5 连到同一个 Wi-Fi（同一个局域网）。</div></div><div class="step"><div class="st">PS5 上打开：设置 → 系统 → 远程畅玩 → 启用远程畅玩。</div></div><div class="step"><div class="st">PS5 上打开：设置 → 网络 → 设置主机单位 → 打开「主机发现」。</div></div></div><div class="note warn"><b>「主机发现」没开是最常见的原因。</b><br>它控制主机是否在局域网里广播自己，关着的话 app 永远搜不到它。</div></section><section class="gsec" id="s02"><h2><span class="no">02</span>方式一：免 PIN 自动配对（推荐）</h2><p class="gp">主机上装有 PS5Upload（AVA1 助手）并开放了 TCP 9120 自动配对服务时，app 会自动探测到它，直接给出「一键免 PIN 配对」按钮 —— 连电视上的配对码都不用输。</p><div class="steps"><div class="step"><div class="st">在 PX Remote 主页点「+」开始添加主机。</div></div><div class="step"><div class="st">保持 PS5 已开机、且「主机发现」处于打开状态，app 会自动搜到它。</div></div><div class="step"><div class="st">选中搜到的主机，点「配对」。</div></div><div class="step"><div class="st">如果助手在运行，这里会出现「一键免 PIN 配对」按钮，点它即可完成。</div></div></div><div class="note tip"><b>想知道怎么让主机开放 9120 端口？</b><br>详见 <a href="https://len0day.github.io/ps5upload-auto-pair/">PX Remote 一键自动配对说明</a>。</div><figure class="gimg"><img src="shots/zh/06-pairing.png" alt="方式一：免 PIN 自动配对（推荐）" loading="lazy"><figcaption>配对向导：搜到主机后选择配对方式</figcaption></figure></section><section class="gsec" id="s03"><h2><span class="no">03</span>方式二：标准 PIN 配对</h2><p class="gp">没有助手时的常规路径：电视上显示 8 位配对码，app 里输入即可。</p><div class="steps"><div class="step"><div class="st">PS5 上打开：设置 → 网络 → 设置主机单位 → 打开「主机发现」。</div></div><div class="step"><div class="st">app 点「+」后，会列出搜到的主机；选择它。</div></div><div class="step"><div class="st">PS5 屏幕上显示 8 位配对码，在 app 里输入（可以手动照抄）。</div></div><div class="step"><div class="st">配对成功后，主机卡片出现在主页。</div></div></div><div class="note tip"><b>配对码只在这台主机上有效。</b><br>换一台 PS5 就要重新走一次流程。</div></section><section class="gsec" id="s04"><h2><span class="no">04</span>方式三：PSN 登录（省去手抄 Account ID）</h2><p class="gp">登录只是为了拿到账号 ID，app 不会上传你的任何游戏数据。</p><div class="steps"><div class="step"><div class="st">app 主页点「🌐 PSN」→ 用索尼账号登录（仅用于获取账号 ID）。</div></div><div class="step"><div class="st">登录后 app 会自动填好 PSN Account ID。</div></div><div class="step"><div class="st">之后走方式一或方式二即可。</div></div></div><ul class="bullets"><li>登录凭据只保存在你设备本地，开发者无法接触。</li><li>不登录也能用：Account ID 可以在 PS5 上查到后手动填入。</li></ul></section><section class="gsec" id="s05"><h2><span class="no">05</span>连不上时怎么查</h2><p class="gp">按这个顺序排查，能覆盖绝大多数情况。</p><ul class="bullets"><li><b>先查本地网络权限</b>：设置 → 隐私与安全性 → 本地网络 → 允许 PX Remote。系统未授权时连接会直接报「无法访问这台主机」，和路由不通的表现一模一样。</li><li><b>不要连访客网络</b>：Guest Wi-Fi 常开客户端隔离，手机和主机互相看不见。</li><li><b>检查路由器的 AP 隔离</b>：部分路由器默认隔离同一网段的设备。</li><li><b>主机地址可能变了</b>：PS5 设置 → 网络 → 显示网络选项，看当前 IP。</li><li><b>关掉 VPN / 代理</b>：它们会接管你的流量。</li></ul><div class="note tip"><b>换主机 / 删主机</b><br>点主页卡片右侧的「⋯」打开主机菜单，选「取消配对并删除」。</div></section>
+  <div class="gnav">
+    <a href="remote.html"><div class="gt">接下来：配置外网访问</div><div class="gh">如何连外网</div></a><a href="index.html"><div class="gt">回到首页</div><div class="gh">PX Remote</div></a>
+  </div>
+</div>
+
+<footer class="gfoot">
+  <div class="wrap">
+    <span>© 2026 len0day · PX Remote</span>
+    <span><a href="privacy.html">隐私政策</a> · 第三方客户端，与 Sony Interactive Entertainment 无隶属关系</span>
+  </div>
+</footer>
+</body>
+</html>

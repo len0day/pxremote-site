@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connecting over the internet · PX Remote</title>
+<meta name="description" content="Remote play away from home is a Lite (and up) feature. Pick one of three routes: a Tailscale subnet router, port forwarding on your router, or PSN int">
+<meta name="theme-color" content="#0a0d16">
+<link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/pairing.html">
+<link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/pairing.html">
+<link rel="alternate" hreflang="ja" href="https://len0day.github.io/pxremote-site/ja/pairing.html">
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0d1220; --panel:#121724; --line:#1e2536;
+  --ink:#e9edf5; --sub:#98a2b8; --accent:#2e8fff; --accent2:#22d3ee; --good:#34d399;
+  --warn:#fbbf24; --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",sans-serif;
+  line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.navright{display:flex;align-items:center;gap:22px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+.navlinks a{color:var(--sub);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.langsw{display:flex;gap:10px;font-size:12.5px}
+.langsw a{color:#667089}
+.langsw a.on{color:var(--accent);font-weight:700}
+@media(max-width:680px){.navlinks{display:none}}
+
+/* ── 教程页 ───────────────────────────────── */
+.guide-hero{padding:64px 0 34px;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(620px 300px at 78% 0%, rgba(46,143,255,.13), transparent 62%),
+    radial-gradient(420px 260px at 12% 40%, rgba(34,211,238,.06), transparent 60%);
+}
+.crumb{font-size:13.5px;color:var(--sub);margin-bottom:16px}
+.crumb a{color:var(--sub)}
+.crumb a:hover{color:var(--ink)}
+.guide-hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;font-weight:800;letter-spacing:-.015em}
+.guide-hero .lead{margin-top:14px;font-size:17px;color:var(--sub);max-width:46em}
+.guide-hero .chips{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.chip{font-size:12.5px;color:var(--accent2);border:1px solid rgba(34,211,238,.25);
+  background:rgba(34,211,238,.07);border-radius:999px;padding:5px 13px}
+
+.toc{margin:34px 0 8px;padding:18px 22px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--panel)}
+.toc b{display:block;font-size:13px;letter-spacing:.12em;color:var(--sub);margin-bottom:10px}
+.toc ol{margin:0;padding-left:20px;color:var(--ink);font-size:14.5px}
+.toc li{margin:3px 0}
+.toc a{color:var(--sub)}
+.toc a:hover{color:var(--accent)}
+
+.gsec{padding:42px 0 8px}
+.gsec>h2{font-size:clamp(22px,3vw,30px);font-weight:750;letter-spacing:-.01em;
+  display:flex;align-items:baseline;gap:13px}
+.gsec>h2 .no{font-size:14px;color:var(--accent);font-weight:700;
+  border:1px solid rgba(46,143,255,.3);border-radius:9px;padding:2px 9px;flex:none}
+.gsec>.gp{margin-top:12px;color:var(--sub);font-size:15.5px;max-width:52em}
+
+.steps{counter-reset:st;margin-top:20px;display:grid;gap:12px}
+.step{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:14px;
+  align-items:start;padding:14px 18px;border:1px solid var(--line);border-radius:13px;
+  background:var(--panel)}
+.step::before{content:counter(st);font-size:13px;font-weight:800;color:var(--accent);
+  background:rgba(46,143,255,.12);border-radius:8px;width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center}
+.step .st{font-size:15.2px}
+.step code,.gp code,li code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.9em;background:rgba(255,255,255,.07);border:1px solid var(--line);
+  border-radius:6px;padding:1px 6px;color:#b9e6ff}
+
+.note{margin-top:18px;border-radius:13px;padding:15px 18px;font-size:14.6px;
+  border:1px solid var(--line);background:var(--panel);color:var(--sub)}
+.note b{color:var(--ink)}
+.note.tip{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
+.note.tip b{color:var(--good)}
+.note.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}
+.note.warn b{color:var(--warn)}
+
+.bullets{margin:16px 0 0;padding-left:20px;color:var(--sub);font-size:15.2px}
+.bullets li{margin:6px 0}
+.bullets li b,.bullets strong{color:var(--ink)}
+
+.gimg{margin:26px 0 6px}
+.gimg img{width:100%;max-width:420px;display:block;border-radius:20px;
+  border:1px solid var(--line);box-shadow:0 18px 46px rgba(0,0,0,.45)}
+.gimg figcaption{margin-top:11px;font-size:13px;color:var(--sub)}
+
+table.ports{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.4px}
+table.ports th,table.ports td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+table.ports th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:650}
+table.ports td{color:var(--sub)}
+table.ports td:first-child{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.gnav{display:flex;gap:14px;flex-wrap:wrap;margin:52px 0 0;padding:26px 0 60px;
+  border-top:1px solid var(--line)}
+.gnav a{flex:1 1 260px;border:1px solid var(--line);border-radius:13px;padding:16px 19px;
+  background:var(--panel);transition:border-color .2s,transform .2s}
+.gnav a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.gnav .gt{font-size:13px;color:var(--sub);margin-bottom:4px}
+.gnav .gh{font-size:16px;font-weight:700;color:var(--ink)}
+.gfoot{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--sub);font-size:13.5px}
+.gfoot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="#2e8fff" stroke="none"/></svg>
+      PX Remote
+    </a>
+    <div class="navright">
+      <div class="navlinks">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#guide">Guides</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#support">Support</a>
+      </div>
+      <div class="langsw"><a href="remote.html">中文</a><a href="remote.html" class="on">EN</a><a href="ja/remote.html">日本語</a></div>
+    </div>
+  </div>
+</nav>
+
+<div class="guide-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a> · Guides</div>
+    <h1>Connecting over the internet</h1>
+    <p class="lead">Remote play away from home is a Lite (and up) feature. Pick one of three routes: a Tailscale subnet router, port forwarding on your router, or PSN internet direct — the app switches between the home and remote addresses by itself, with no protocol changes.</p>
+    <div class="chips"><span class="chip">Tailscale subnet router</span><span class="chip">Router port forwarding</span><span class="chip">PSN direct</span><span class="chip">Cloud wake</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc">
+    <b>On this page</b>
+    <ol><li><a href="#s01">The prerequisites</a></li><li><a href="#s02">Way 1: Tailscale subnet routing (recommended · nothing to install on the PS5)</a></li><li><a href="#s03">Way 2: router port forwarding</a></li><li><a href="#s04">Way 3: PSN internet direct (experimental · still in development)</a></li><li><a href="#s05">Which one should I use</a></li></ol>
+  </div>
+  <section class="gsec" id="s01"><h2><span class="no">01</span>The prerequisites</h2><p class="gp">Remote play over the internet is a Lite (and up) feature. The free tier still shows «Remote address» and «PSN Internet» in the card menu, but it asks you to upgrade and never loads a remote route — even if you configured an address before, dropping to the free tier disables it.</p><ul class="bullets"><li>The PS5 needs Remote Play enabled and a live network connection.</li><li>The app switches between home and remote addresses on its own — you never toggle it.</li></ul></section><section class="gsec" id="s02"><h2><span class="no">02</span>Way 1: Tailscale subnet routing (recommended · nothing to install on the PS5)</h2><p class="gp">The idea: one always-on device at home runs Tailscale and advertises your home subnet (subnet routing). Tailscale on your phone then reaches the PS5's LAN IP directly — as if the whole network were extended to your phone.</p><div class="steps"><div class="step"><div class="st">Download Tailscale: <a href="https://tailscale.com/download">tailscale.com/download</a></div></div><div class="step"><div class="st">Pick an <b>always-on</b> device at home (PC / Raspberry Pi / NAS / a Tailscale-capable router), install Tailscale and sign in with your account.</div></div><div class="step"><div class="st">Advertise the subnet the PS5 is on (e.g. 192.168.1.0/24): on Linux / OpenWrt run <code>sudo tailscale up --advertise-routes=192.168.1.0/24</code>; on Windows / Mac tick it under Tailscale settings → Subnet routes.</div></div><div class="step"><div class="st">Open <a href="https://login.tailscale.com/admin/routes">login.tailscale.com/admin/routes</a>, find that device, click Edit route settings and <b>Approve</b> the advertised subnet.</div></div><div class="step"><div class="st">Install Tailscale on your phone, sign in with the <b>same account</b> and leave the connection on.</div></div><div class="step"><div class="st">Back in PX Remote: console card «⋯ → Remote address», and enter the PS5's LAN IP (e.g. 192.168.1.57 — the same one you stream on at home).</div></div></div><div class="note warn"><b>Don't skip the Approve step.</b><br>Until the advertised subnet is approved, nothing you configure on the phone will connect.</div><div class="note tip"><b>The free Tailscale plan is plenty (≤100 devices).</b><br>Out and about — 4G or someone else's Wi-Fi — streaming, wake-up and status checks all keep working: wake-up goes out as unicast UDP 9302 straight through the tunnel, so a console in rest mode can still be woken remotely.</div><figure class="gimg"><img src="../shots/en/07-stream.png" alt="Way 1: Tailscale subnet routing (recommended · nothing to install on the PS5)" loading="lazy"><figcaption>Away from home it is still the full 1080p·60 streaming experience</figcaption></figure></section><section class="gsec" id="s03"><h2><span class="no">03</span>Way 2: router port forwarding</h2><p class="gp">No third-party software at all — but you need a public IP address.</p><p class="gp" style="margin-top:10px">Ports to forward (all pointing at the PS5's LAN IP):</p><table class="ports"><thead><tr><th>Port</th><th>Protocol</th><th>Purpose</th><th>Required</th></tr></thead><tbody><tr><td>9295</td><td>TCP</td><td>Session / control / pairing</td><td>Yes</td></tr><tr><td>9296</td><td>UDP</td><td>Audio & video stream</td><td>Yes</td></tr><tr><td>9302</td><td>UDP</td><td>Wake-up + status checks</td><td>Only for remote wake</td></tr></tbody></table><div class="steps"><div class="step"><div class="st">Confirm you have a <b>public IP</b>: the address on your router's WAN page must match what <a href="https://ip.sb">ip.sb</a> reports. If it doesn't, your ISP is behind carrier-grade NAT — request a public IP or use way 1 instead.</div></div><div class="step"><div class="st">Give the PS5 a <b>static DHCP lease</b> on your router, so its address never changes and the forward keeps working.</div></div><div class="step"><div class="st">In your router's port-forwarding / NAT / virtual-server page, add the three rules from the table above (same external and internal port, protocol TCP or UDP as listed).</div></div><div class="step"><div class="st">In PX Remote: console card «⋯ → Remote address», and enter <b>publicIP:9295</b> (the TCP port is required).</div></div></div><div class="note warn"><b>Exposed ports can be scanned.</b><br>The protocol is encrypted, so the risk is limited but not zero — disable the rules in your router when you're not using them.</div><div class="note tip"><b>Home broadband upload is far slower than download.</b><br>Pick a lower quality preset and a lower bitrate for remote streaming.</div></section><section class="gsec" id="s04"><h2><span class="no">04</span>Way 3: PSN internet direct (experimental · still in development)</h2><p class="gp">Zero configuration on the official route, though hole punching depends on both NAT types.</p><div class="steps"><div class="step"><div class="st">Tap «🌐 PSN» on the home screen and sign in with your Sony account (signing in only fetches an identity token; it never touches your console).</div></div><div class="step"><div class="st">Your consoles are listed; consoles in rest mode can be <b>woken from the cloud</b> (no shared network needed).</div></div><div class="step"><div class="st">Hit «Stream» on the device row to punch a hole and connect directly — no Tailscale, no port forwarding. The first time, associate the device with an already-paired console (remembered from then on).</div></div></div><div class="note warn"><b>A few NAT combinations simply won't connect.</b><br>Start at 1080p · 15M; if it won't connect, fall back to way 1.</div></section><section class="gsec" id="s05"><h2><span class="no">05</span>Which one should I use</h2><p class="gp">Pick the one that fits what you have — you don't need all three.</p><ul class="bullets"><li><b>Most reliable, nothing to install on the PS5</b> → way 1 (Tailscale subnet routing).</li><li><b>Don't want Tailscale on your phone either</b> → way 2 (router port forwarding).</li><li><b>Zero configuration, official route</b> → way 3 (PSN direct).</li></ul></section>
+  <div class="gnav">
+    <a href="en/pairing.html"><div class="gt">Previous: pairing your PS5</div><div class="gh">How to pair your PS5</div></a><a href="../index.html"><div class="gt">Back to home</div><div class="gh">PX Remote</div></a>
+  </div>
+</div>
+
+<footer class="gfoot">
+  <div class="wrap">
+    <span>© 2026 len0day · PX Remote</span>
+    <span><a href="../privacy.html">Privacy Policy</a> · 第三方客户端，与 Sony Interactive Entertainment 无隶属关系</span>
+  </div>
+</footer>
+</body>
+</html>

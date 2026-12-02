@@ -145,6 +145,17 @@ footer a{color:var(--sub)}
   .reveal,.seen{opacity:1!important;transform:none!important}
   .hero-bg{transform:none!important}
 }
+
+/* ── 截图墙 ───────────────────────────── */
+.shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:34px}
+.shot{margin:0}
+.shot img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);
+  box-shadow:0 16px 40px rgba(0,0,0,.42);transition:transform .25s,box-shadow .25s}
+.shot:hover img{transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,.55)}
+.shot figcaption{margin-top:12px}
+.shot figcaption b{display:block;font-size:14.5px;color:var(--ink);font-weight:650}
+.shot figcaption span{display:block;font-size:13px;color:var(--sub);margin-top:3px;line-height:1.55}
+.card .more{margin-top:12px;font-size:13.5px;color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -158,7 +169,7 @@ footer a{color:var(--sub)}
     </a>
     <div class="navright">
       <div class="navlinks">
-        <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="privacy.html">Privacy</a>
+        <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#guide">Guides</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="privacy.html">Privacy</a>
       </div>
       <div class="langsw"><a href="../">中文</a><a href="./" class="on">EN</a><a href="../ja/">日本語</a></div>
     </div>
@@ -253,6 +264,8 @@ footer a{color:var(--sub)}
     </div>
   </div>
 </section>
+<section id="shots"><div class="wrap"><div class="sec-head reveal"><div class="kicker">SCREENSHOTS</div><h2>Every screen is built for playing, not for demoing</h2><p>The interface is written, not machine-translated: stream status, the image engine, controller panel and settings all speak the same language.</p></div><div class="shotgrid"><figure class="shot"><img src="shots/en/01-home.png" alt="Console list — Online state and the running game at a glance" loading="lazy"><figcaption><b>Console list</b><span>Online state and the running game at a glance</span></figcaption></figure><figure class="shot"><img src="shots/en/07-stream.png" alt="While streaming — The performance monitor shows latency, frame rate and load live" loading="lazy"><figcaption><b>While streaming</b><span>The performance monitor shows latency, frame rate and load live</span></figcaption></figure><figure class="shot"><img src="shots/en/03-quality.png" alt="Image engine — Preset, bitrate, upscaling and frame generation, item by item" loading="lazy"><figcaption><b>Image engine</b><span>Preset, bitrate, upscaling and frame generation, item by item</span></figcaption></figure><figure class="shot"><img src="shots/en/04-control.png" alt="Controller panel — Full buttons, touchpad and motion — layout is yours to arrange" loading="lazy"><figcaption><b>Controller panel</b><span>Full buttons, touchpad and motion — layout is yours to arrange</span></figcaption></figure><figure class="shot"><img src="shots/en/02-settings.png" alt="Settings — Feel, appearance, remote access and iCloud sync in one place" loading="lazy"><figcaption><b>Settings</b><span>Feel, appearance, remote access and iCloud sync in one place</span></figcaption></figure><figure class="shot"><img src="shots/en/05-paywall.png" alt="Buy once — The free tier stays forever; advanced features are one purchase" loading="lazy"><figcaption><b>Buy once</b><span>The free tier stays forever; advanced features are one purchase</span></figcaption></figure><figure class="shot"><img src="shots/en/06-pairing.png" alt="Pairing wizard — One tap without a PIN, or copy the 8-digit code off the TV" loading="lazy"><figcaption><b>Pairing wizard</b><span>One tap without a PIN, or copy the 8-digit code off the TV</span></figcaption></figure></div></div></section>
+<section id="guide" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>First time? Just follow along</h2><p>The two things people get stuck on — pairing and connecting from outside — written out step by step.</p></div><div class="bento"><a class="card" href="en/pairing.html" style="text-decoration:none"><h3>How to pair your PS5</h3><p>One-tap without a PIN / standard PIN / PSN sign-in, plus what to check when it won't connect</p><div class="more">Open the guide →</div></a><a class="card" href="en/remote.html" style="text-decoration:none"><h3>Connecting over the internet</h3><p>Tailscale subnet routing / port forwarding / PSN direct, with the port table</p><div class="more">Open the guide →</div></a></div></div></section>
 <section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="sec-head reveal">
