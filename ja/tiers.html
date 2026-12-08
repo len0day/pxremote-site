@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PX Remote — 機能とプラン比較</title>
+<meta name="description" content="無料版 / Lite / Pro の機能の違い：画質プリセット、操作体験、各項目の既定値を一覧で公開。">
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0d1220; --panel:#121724; --line:#1e2536;
+  --ink:#e9edf5; --sub:#98a2b8;
+  --accent:#2e8fff; --accent2:#22d3ee; --good:#34d399;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Helvetica Neue","Microsoft YaHei",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.navright{display:flex;align-items:center;gap:22px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+.navlinks a{color:var(--sub);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.langsw{display:flex;gap:10px;font-size:12.5px}
+.langsw a{color:#667089}
+.langsw a.on{color:var(--accent);font-weight:700}
+@media(max-width:680px){.navlinks{display:none}}
+.hero{position:relative;padding:88px 0 72px;overflow:hidden}
+.hero-bg{position:absolute;inset:-40%;z-index:0;
+  background:
+    radial-gradient(600px 380px at 72% 30%, rgba(46,143,255,.14), transparent 62%),
+    radial-gradient(520px 340px at 18% 78%, rgba(34,211,238,.07), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.022) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255,255,255,.022) 47px 48px);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-1.2%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.2%,0) scale(1.04)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:64px 0 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;
+  color:var(--accent2);border:1px solid rgba(34,211,238,.25);border-radius:999px;padding:5px 14px;margin-bottom:22px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.14;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(92deg,#e9edf5 30%,var(--accent) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:18px;font-size:17.5px;color:var(--sub);max-width:30em}
+.cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-size:15.5px;font-weight:600;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(46,143,255,.28)}
+.btn-primary:hover{box-shadow:0 12px 30px rgba(46,143,255,.4)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:#2c3852}
+.trust{margin-top:26px;font-size:13px;color:#667089}
+.device{justify-self:center;width:min(300px,82vw);border-radius:28px;padding:14px;
+  background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;
+  box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06)}
+.screen{border-radius:18px;background:linear-gradient(175deg,#0c2f56 0%,#061223 58%,#040a14 100%);
+  padding:22px 18px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.screen .live{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.18em;color:#ff5f5f;align-self:flex-start}
+.screen .live .dot{width:7px;height:7px;border-radius:50%;background:#ff5f5f;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.screen .title{font-size:13px;color:#8fb6e8;letter-spacing:.06em;margin-top:10px}
+.screen .stats{display:grid;gap:12px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px}
+.stat b{font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:#7e93b4}
+.screen .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.screen .bar i{display:block;height:100%;width:78%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 24px;gap:10px}
+@media(max-width:680px){.metrics .wrap{grid-template-columns:repeat(2,1fr)}}
+.metric{text-align:center}
+.metric b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metric b em{font-style:normal;color:var(--accent)}
+.metric span{font-size:12.5px;color:var(--sub)}
+section{padding:84px 0}
+.sec-head{margin-bottom:46px}
+.kicker{font-size:12.5px;letter-spacing:.2em;color:var(--accent2);margin-bottom:12px}
+h2{font-size:clamp(27px,3.8vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sec-head p{margin-top:12px;color:var(--sub);max-width:34em}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.bento{grid-template-columns:1fr}}
+.card{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#2c3852;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.card.wide{grid-column:span 3}
+.card.tall{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+@media(max-width:820px){.card,.card.wide{grid-column:span 2}.card.tall{grid-row:auto}}
+.card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;
+  background:rgba(46,143,255,.12);color:var(--accent)}
+.card .ic svg{width:20px;height:20px}
+.card h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.card p{font-size:14px;color:var(--sub)}
+.card ul{margin-top:14px;display:grid;gap:8px;font-size:13.5px;color:var(--sub);list-style:none}
+.card ul li{display:flex;gap:9px;align-items:baseline}
+.card ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;transform:translateY(-2px)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:820px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;display:flex;flex-direction:column}
+.tier.pro{border-color:rgba(46,143,255,.5);background:linear-gradient(180deg,rgba(46,143,255,.08),var(--panel) 40%)}
+.tier .tag{position:absolute;top:-11px;left:24px;font-size:11px;letter-spacing:.12em;background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.tier h3{font-size:17px;font-weight:700}
+.tier .price{font-size:13px;color:var(--sub);margin:6px 0 18px}
+.tier .price b{font-size:15px;color:var(--ink)}
+.tier ul{list-style:none;display:grid;gap:9px;font-size:14px;color:var(--sub);flex:1}
+.tier ul li{display:flex;gap:9px;align-items:baseline}
+.tier ul li::before{content:"✓";color:var(--good);font-size:12.5px;flex-shrink:0}
+.tier-note{margin-top:18px;font-size:13px;color:#667089;text-align:center}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 22px 20px;color:var(--sub);font-size:14.5px}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+@media(max-width:680px){.support{grid-template-columns:1fr}}
+.sup{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.sup b{display:block;margin-bottom:6px}
+.sup span{color:var(--sub);font-size:14px}
+.sup code{color:var(--accent2);font-family:ui-monospace,Menlo,monospace}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color:#667089}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--sub)}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 62%}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.seen{animation:rise .7s ease-out both}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.seen{opacity:1!important;transform:none!important}
+  .hero-bg{transform:none!important}
+}
+
+/* ── 截图墙 ───────────────────────────── */
+.shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:34px}
+.shot{margin:0}
+.shot img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);
+  box-shadow:0 16px 40px rgba(0,0,0,.42);transition:transform .25s,box-shadow .25s}
+.shot:hover img{transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,.55)}
+.shot figcaption{margin-top:12px}
+.shot figcaption b{display:block;font-size:14.5px;color:var(--ink);font-weight:650}
+.shot figcaption span{display:block;font-size:13px;color:var(--sub);margin-top:3px;line-height:1.55}
+.card .more{margin-top:12px;font-size:13.5px;color:var(--accent);font-weight:600}
+
+/* ── 设备支持 ─────────────────────────── */
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:30px}
+.plat .pc{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--panel);
+  display:flex;flex-direction:column;gap:7px}
+.plat .pc.soon{opacity:.72;border-style:dashed}
+.plat .pn{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--ink)}
+.plat .pn svg{width:21px;height:21px;flex:none;color:var(--accent)}
+.plat .po{font-size:12px;color:var(--accent2);letter-spacing:.04em}
+.plat .pd{font-size:13.5px;color:var(--sub);line-height:1.6}
+.plat .badge{align-self:flex-start;margin-top:2px;font-size:11.5px;padding:2px 9px;border-radius:999px;
+  border:1px solid var(--line);color:var(--sub)}
+.plat .badge.on{color:var(--good);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.plat .badge.soon{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.reqs{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--panel)}
+.reqs .rt{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.reqs .rm{font-size:14.5px;color:var(--sub);margin:4px 0}
+.reqs .rm b{color:var(--ink)}
+.reqs .rw{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--warn);line-height:1.65}
+
+    table.ft{width:100%;border-collapse:collapse;margin:0 0 26px;font-size:14px}
+    table.ft th,table.ft td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    table.ft th{color:var(--sub);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+    table.ft td.dim{color:var(--sub)}
+    h3.grp{font-size:16px;margin:26px 0 10px;color:var(--accent2)}
+    .presetbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+    .presetbox h3{margin:0 0 4px;font-size:17px}
+    .presetbox .sub{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+    .levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+    .lv{border:1px solid var(--line);border-radius:9px;padding:7px 13px;font-size:13.5px;color:var(--sub);background:var(--bg2)}
+    .lv.on{border-color:var(--accent);color:var(--ink);background:rgba(46,143,255,.12)}
+    .lv b{display:block;font-size:11px;color:var(--accent2);font-weight:600;letter-spacing:.03em}
+    .hintbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(46,143,255,.08);
+             border:1px solid rgba(46,143,255,.25);color:var(--ink);font-size:13.5px}
+    .tier .more{color:var(--sub);font-size:13px;margin-top:8px}
+    </style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="ja/index.html" aria-label="PX Remote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/>
+      </svg>
+      PX Remote
+    </a>
+    <div class="navright">
+      <div class="navlinks"><a href="tiers.html">機能とプラン</a><a href="../index.html#pricing">価格</a><a href="../index.html#guide">ガイド</a><a href="../index.html#faq">FAQ</a><a href="../privacy.html">プライバシー</a></div>
+      <div class="langsw"><a href="../" class="">中文</a><a href="../en/" class="">EN</a><a href="../ja/" class="on">日本語</a></div>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">PLANS & PRESETS</div>
+      <h1>機能とプラン比較</h1>
+      <p>3つの買い切りプラン。機能から既定値まで具体的に公開しています。下に「画質プリセット」と「操作体験」の2つのプリセットと、各項目の既定値を記載しています。</p>
+    </div>
+  </div>
+</header>
+<section id="tiers">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">TIERS</div><h2>3つのプランを項目ごとに</h2><p>サブスクriptなし。いずれも買い切り・永久利用で、無料版でも十分にストリーミングできます。</p></div>
+    <div class="tiers"><div class="tier reveal"><h3>無料版</h3><div class="price">¥0 · 永久無料</div><ul><li>720p / 1080p · 30fps ストリーミング（画質：低 / 中）</li><li>バーチャルコントローラ（全ボタン + タッチパッド）</li><li>スクリーンショット / 録画 · フレーム固定</li><li>PSN ログイン不要 · 自動検出 · ワンタップペアリング</li><li>操作体験：標準</li></ul></div><div class="tier reveal"><h3>Lite</h3><div class="price">買い切り · <b>価格はアプリ内に表示</b></div><ul><li>1080p · 60fps + 高ビットレート（画質：高）</li><li>遠隔プレイ：ポート転送 / PSN インターネット / クラウド復帰</li><li>バーチャルコントローラの配置変更 · コンパクトボタン · フローティングスティック</li><li>モーション操作 · マイク · 本体のオンスクリーンキーボード</li><li>iCloud 同期 · スティックデッドゾーン</li><li>操作体験：標準 / 轻度</li></ul></div><div class="tier reveal pro"><span class="tag">フル体験</span><h3>Pro</h3><div class="price">買い切り · <b>価格はアプリ内に表示</b> · 1日間無料体験</div><ul><li>スーパー画質エンジンの全機能：HDR / MetalFX アップスケール / フレーム生成 / 性能自動調整</li><li>コントローラ振動 · 端末触覚 · アダプティブトリガー · スピーカー · ライトバー同期</li><li>低遅延モード · バーチャルサラウンド · 自動 PiP</li><li>入力デバイス割り当て（キーボード + コントローラ）</li><li>実験機能：強化スムージング / 音声ジッタバッファ / フレームリピート</li><li>画質：低 / 中 / 高 / 超高 / <b>極限</b></li><li>操作体験：標準 / 轻度 / 没入 / <b>極限</b></li></ul></div></div>
+    <p class="tier-note">Lite 購入者はアップグレードパックで Pro へ差額決済できます · 会員プランが変わると設定はそのプランの既定値に戻り、アプリが通知します</p>
+  </div>
+</section>
+<section id="presets" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">PRESETS</div><h2>2つのプリセット：画質 · 操作体験</h2><p>選べる段階は会員プランで決まります。上限を超える項目はグレー表示になり、Pro / Pro-Lite タグが付きます。</p></div>
+    <div class="presetbox reveal">
+      <h3>画質プリセット</h3>
+      <p class="sub">解像度、ビットレート、画質強化、アップスケール、HDR、フレーム生成、目標フレームレートと画質調整。</p>
+      <div class="levels">
+        <span class="lv"><b>FREE</b>低</span>
+        <span class="lv"><b>FREE</b>中</span>
+        <span class="lv"><b>LITE</b>高</span>
+        <span class="lv"><b>PRO</b>超高</span>
+        <span class="lv"><b>PRO</b>極限</span>
+      </div>
+    </div>
+    <div class="presetbox reveal">
+      <h3>操作体験</h3>
+      <p class="sub">3つの要素：音（サラウンド・低遅延）、操作性（バーチャルコントローラーの大きさとスティック）、操作（ボタン配置と映像処理）。</p>
+      <div class="levels">
+        <span class="lv"><b>FREE</b>標準</span>
+        <span class="lv"><b>LITE</b>轻度</span>
+        <span class="lv"><b>PRO</b>没入</span>
+        <span class="lv"><b>PRO</b>極限</span>
+      </div>
+      <div class="hintbox">「極限」はすべてを最高設定にします。消費電力がかなり高いため、タブレットや Mac でのご利用をおすすめします。</div>
+      <div class="hintbox" style="background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.25)">会員プランが変わったときの既定値：無料版 → 画質「中」+ 操作体験「標準」；Lite → 画質「高」+ 操作体験「轻度」；Pro → 画質「超高」+ 操作体験「没入」（「極限」は手動で切り替え可能ですが、消費電力がかなり高い）。</div>
+    </div>
+  </div>
+</section>
+<section id="full">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">FULL TABLE</div><h2>機能ごとの一覧</h2><p>各機能がどのプランに属するかと、その既定値。</p></div>
+    <h3 class="grp">画質 / 映像</h3><table class="ft"><thead><tr><th>機能</th><th>無料版</th><th>Lite</th><th>Pro</th><th>既定値</th></tr></thead><tbody><tr><td>解像度プリセット</td><td>✔ 720p30 / 1080p30</td><td>✔ +720p60 / 1080p60</td><td>✔ +1080p60 HQ</td><td class="dim">無料 720p30 · 有料 1080p60</td></tr><tr><td>高ビットレート（≥10M）</td><td>—</td><td>✔</td><td>✔</td><td class="dim">無料 8M · 有料はプリセット追従</td></tr><tr><td>画質強化</td><td>—</td><td>✔</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>シャープピクセル</td><td>—</td><td>✔</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>アップスケール（MetalFX）</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>HDR</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>フレーム生成</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>補間方式</td><td>—</td><td>—</td><td>✔</td><td class="dim">予測</td></tr><tr><td>目標フレームレート</td><td>—</td><td>—</td><td>✔</td><td class="dim">60fps（画面のリフレッシュレートが上限）</td></tr><tr><td>性能自動調整</td><td>—</td><td>—</td><td>✔</td><td class="dim">オン</td></tr><tr><td>全画面アスペクト</td><td>—</td><td>—</td><td>✔</td><td class="dim">16:9</td></tr><tr><td>シャープ / 半径 / 彩度 / コントラスト / 明るさ</td><td>—</td><td>✔</td><td>✔</td><td class="dim">シャープ 0.25 · 半径 1.8 · 他 1.0 / 0.0</td></tr><tr><td>エンコード</td><td>✔</td><td>✔</td><td>✔</td><td class="dim">H.265</td></tr></tbody></table><h3 class="grp">音 / 操作性 / 体験</h3><table class="ft"><thead><tr><th>機能</th><th>無料版</th><th>Lite</th><th>Pro</th><th>既定値</th></tr></thead><tbody><tr><td>バーチャルサラウンド（空間音声）</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>音場幅 / 前後距離 / リバーブ</td><td>—</td><td>—</td><td>✔</td><td class="dim">1.0 / 0.6 / 0.06</td></tr><tr><td>低遅延モード</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>コントローラ振動 / 端末触覚 / アダプティブトリガー</td><td>—</td><td>—</td><td>✔</td><td class="dim">—</td></tr><tr><td>コントローラスピーカー / ライトバー同期</td><td>—</td><td>—</td><td>✔</td><td class="dim">ライトバーオフ</td></tr><tr><td>スティックデッドゾーン</td><td>—</td><td>✔</td><td>✔</td><td class="dim">—</td></tr><tr><td>入力デバイス割り当て（キーボード + コントローラ）</td><td>—</td><td>—</td><td>✔</td><td class="dim">—</td></tr><tr><td>モーション / 軸 / マッピング / 反転</td><td>—</td><td>✔</td><td>✔</td><td class="dim">モーション=自動 · 反転オフ</td></tr><tr><td>バーチャルコントローラ（大きさ / 疎密 / 透過率 / コンパクト）</td><td>—</td><td>✔</td><td>✔</td><td class="dim">1.0 / 1.0 / 0.6 · スティック固定</td></tr><tr><td>マイク</td><td>—</td><td>✔</td><td>✔</td><td class="dim">オン</td></tr><tr><td>本体のオンスクリーンキーボード</td><td>—</td><td>✔</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>アプリを閉じても配信を継続</td><td>—</td><td>✔</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>ピクチャ・イン・ピクチャ</td><td>—</td><td>—</td><td>✔</td><td class="dim">オン</td></tr></tbody></table><h3 class="grp">接続 / アカウント</h3><table class="ft"><thead><tr><th>機能</th><th>無料版</th><th>Lite</th><th>Pro</th><th>既定値</th></tr></thead><tbody><tr><td>LAN ストリーミング</td><td>✔</td><td>✔</td><td>✔</td><td class="dim">常に利用可能</td></tr><tr><td>遠隔プレイ（PSN / ポート転送 / Tailscale）</td><td>—</td><td>✔</td><td>✔</td><td class="dim">—</td></tr><tr><td>iCloud 同期</td><td>—</td><td>✔</td><td>✔</td><td class="dim">マスターオフ · 起動時自動同期オン</td></tr><tr><td>PIN 不要 / PSN ログイン不要の自動ペアリング</td><td>✔</td><td>✔</td><td>✔</td><td class="dim">常に利用可能</td></tr></tbody></table><h3 class="grp">実験機能（Pro 専用）</h3><table class="ft"><thead><tr><th>機能</th><th>無料版</th><th>Lite</th><th>Pro</th><th>既定値</th></tr></thead><tbody><tr><td>強化スムージング（オフ / 弱 / 強）</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>音声ジッタバッファ</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>フレームリピート</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr><tr><td>共有テクスチャ / 共有コマンドバッファ</td><td>—</td><td>—</td><td>✔</td><td class="dim">オフ</td></tr></tbody></table>
+  </div>
+</section>
+<footer class="gfoot">
+  <div class="wrap">
+    <span>© 2026 len0day · PX Remote</span>
+    <span><a href="ja/privacy.html">サードパーティ製クライアント。Sony Interactive Entertainment とは関係ありません</a></span>
+  </div>
+</footer>
+</body>
+</html>
