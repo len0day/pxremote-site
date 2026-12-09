@@ -254,7 +254,7 @@ footer a{color:var(--sub)}
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="currentColor" stroke="none"/></svg></div>
         <h3>DualSense フル対応</h3>
-        <p>Bluetooth 接続でアダプティブトリガー、振動、コントローラースピーカー、モーションマッピングまで。</p>
+        <p>Bluetooth 接続でアダプティブトリガー、振動、モーションマッピングまで。<b>コントローラースピーカーは USB 有線接続が必要</b>です（Bluetooth では音声を伝えられません）。</p>
       </div>
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10 5.5h4"/><circle cx="12" cy="17.5" r="1.4"/></svg></div>
@@ -274,7 +274,7 @@ footer a{color:var(--sub)}
       <div class="card wide reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 0 1 17 0"/><path d="M6.5 12a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.6"/><path d="M12 16v4.5"/></svg></div>
         <h3>インターネット接続</h3>
-        <p>Tailscale / ポート転送 / PSN 直接接続（NAT 越え）+ ボイスチャット。</p>
+        <p>Tailscale / ポート転送 / PSN 直接接続（NAT 越え、<b>実験機能 · 開発中</b>）+ ボイスチャット。</p>
       </div>
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M8 6.5V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8v1.7"/><path d="M12 10v5M9.5 12.5h5"/></svg></div>
@@ -292,7 +292,7 @@ footer a{color:var(--sub)}
     <div class="sec-head reveal">
       <div class="kicker">PRICING</div>
       <h2>3 つの買い切り、一度の購入でずっと使える</h2>
-      <p>サブスクリプションなし。Apple ID で復元。無料枠のまま完全にストリーミングできます。</p>
+      <p>サブスクリプションなし。Apple ID で復元。無料枠のままでも LAN ではしっかりストリーミングできます（30fps / 8Mbps）。遠隔プレイにはアップグレードが必要です。</p>
     </div>
     <div class="tiers">
       <div class="tier reveal">
@@ -303,16 +303,17 @@ footer a{color:var(--sub)}
       <div class="tier reveal">
         <h3>ライト版</h3>
         <div class="price">買い切り（非消耗型）· <b>価格はアプリ内表示</b></div>
-        <ul><li>1080p・60fps + 高ビットレート</li><li>インターネット接続: カスタムアドレス / PSN / リモート起動</li><li>レイアウトカスタマイズ · コンパクト配置 · フロートスティック</li><li>モーション · マイク · 本体画面キーボード</li></ul>
+        <ul><li>1080p・60fps + 高ビットレート</li><li>画質強化 · シャープピクセル · 画質スタイル</li><li>インターネット接続: カスタムアドレス / PSN / リモート起動</li><li>レイアウトカスタマイズ · コンパクト配置 · フロートスティック</li><li>モーションと方向（スイッチ / 軸 / マッピング / 反転）· マイク · 本体画面キーボード</li><li>アプリを閉じても配信を継続 · スティックデッドゾーン</li></ul>
       </div>
       <div class="tier pro reveal">
         <span class="tag">フル体験</span>
         <h3>プロ版</h3>
         <div class="price">買い切り（非消耗型）· <b>価格はアプリ内表示</b> · 1日無料体験つき</div>
-        <ul><li>全画質エンジン: HDR / MetalFX 超解像 / フレーム補間 / 自動適応</li><li>振動 · 触覚 · アダプティブトリガー · スピーカー</li><li>低遅延モード · 仮想サラウンド</li><li>自動ピクチャーインピクチャ</li></ul>
+        <ul><li>全画質エンジン: HDR / MetalFX 超解像 / フレーム生成 / 適応フレーム生成 / 性能自動調整</li><li>解像度 1080p60 HQ 追加 · クイックメニューの全画面アスペクト</li><li>触覚とトリガー: 振動 · 端末触覚 · アダプティブトリガー · トリガーモータ代用 · スピーカー</li><li>コントローラライトバー同期 · 低遅延モード · 仮想サラウンド · 自動 PiP</li><li>iCloud 同期 · 入力デバイス割り当て（キーボード + コントローラ）</li><li>実験機能: 強化スムージング / 音声ジッタバッファ / フレームリピート</li></ul>
       </div>
     </div>
-    <p class="tier-note">ライト版からは「アップグレードパック」で差額だけプロ版へ · 段位変更後は設定が既定値に戻ります（アプリ内でお知らせ）</p>
+    <p class="tier-note">ライト版からは「アップグレードパック」で差額だけプロ版へ · Lite へ下がった場合、画質と操作感の設定はそのまま残り、Pro 専用機能だけがOFFになります（その他の変更は既定値を適用し、アプリ内でお知らせ）</p>
+    <p style="margin:16px 0 0"><a class="btn" href="tiers.html">どの機能がどのプラン属するか、各段階の実際の値を見たいですか？ → 機能とプラン比較</a></p>
   </div>
 </section>
 <section id="faq">

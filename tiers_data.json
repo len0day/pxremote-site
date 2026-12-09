@@ -1,0 +1,1013 @@
+{
+ "video": [
+  {
+   "label": "分辨率",
+   "key": "videoLookPreset / StreamPreset",
+   "type": "enum",
+   "min": "free",
+   "values": {
+    "低": "720p · 30帧",
+    "中": "1080p · 30帧 ",
+    "高": "1080p · 60帧",
+    "超高": "1080p · 60帧 ",
+    "极致": "1080p · 60帧 "
+   },
+   "tiers": {
+    "低": "free",
+    "中": "free",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "视频码率",
+   "min": "free",
+   "key": "streamBitrateKbps",
+   "type": "int",
+   "unit": "kbps",
+   "values": {
+    "低": "5000",
+    "中": "8000",
+    "高": "20000",
+    "超高": "30000",
+    "极致": "50000"
+   },
+   "tiers": {
+    "低": "free",
+    "中": "free",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "编码",
+   "min": "free",
+   "key": "videoCodec",
+   "type": "enum",
+   "values": {
+    "低": "h265",
+    "中": "h265",
+    "高": "h265",
+    "超高": "h265",
+    "极致": "h265"
+   },
+   "tiers": {
+    "低": "free",
+    "中": "free",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "画面增强",
+   "min": "lite",
+   "key": "videoEnhance",
+   "type": "bool",
+   "values": {
+    "低": "false",
+    "中": "false",
+    "高": "true",
+    "超高": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "低": "free",
+    "中": "free",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "锐利像素",
+   "min": "lite",
+   "key": "videoPixelated",
+   "type": "bool",
+   "values": {
+    "低": "false",
+    "中": "false",
+    "高": "false",
+    "超高": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "低": "free",
+    "中": "free",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "超分辨率",
+   "min": "pro",
+   "key": "videoUpscaleMode",
+   "type": "int",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "NA",
+    "超高": "自动",
+    "极致": "4K"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "HDR",
+   "min": "pro",
+   "key": "videoHDR",
+   "type": "bool",
+   "values": {
+    "低": "false",
+    "中": "false",
+    "高": "false",
+    "超高": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "插帧",
+   "min": "pro",
+   "key": "videoFrameGen",
+   "type": "bool",
+   "values": {
+    "低": "false",
+    "中": "false",
+    "高": "false",
+    "超高": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "插帧方式(1=预测式)",
+   "min": "pro",
+   "key": "predictiveFrameGen",
+   "type": "bool",
+   "values": {
+    "低": "false",
+    "中": "false",
+    "高": "false",
+    "超高": "1",
+    "极致": "1"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "目标帧率",
+   "min": "pro",
+   "key": "adaptiveFrameGenTarget",
+   "type": "int",
+   "unit": "fps",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "NA",
+    "超高": "90",
+    "极致": "120"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "性能自适应",
+   "min": "pro",
+   "key": "perfAdaptive",
+   "type": "bool",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "NA",
+    "超高": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "全屏比例",
+   "min": "pro",
+   "key": "videoAspectMode",
+   "type": "int",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "NA",
+    "超高": "0",
+    "极致": "0"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "锐化",
+   "min": "lite",
+   "key": "videoSharpen",
+   "type": "double",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "0.25",
+    "超高": "通透",
+    "极致": "通透"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "半径",
+   "min": "lite",
+   "key": "videoRadius",
+   "type": "double",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "1.8",
+    "超高": "通透",
+    "极致": "通透"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "饱和度",
+   "min": "lite",
+   "key": "videoSaturation",
+   "type": "double",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "1.0",
+    "超高": "通透",
+    "极致": "通透"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "对比度",
+   "min": "lite",
+   "key": "videoContrast",
+   "type": "double",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "1.0",
+    "超高": "通透",
+    "极致": "通透"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "label": "亮度",
+   "min": "lite",
+   "key": "videoBrightness",
+   "type": "double",
+   "values": {
+    "低": "NA",
+    "中": "NA",
+    "高": "0.0",
+    "超高": "通透",
+    "极致": "通透"
+   },
+   "tiers": {
+    "低": "lite",
+    "中": "lite",
+    "高": "lite",
+    "超高": "pro",
+    "极致": "pro"
+   }
+  }
+ ],
+ "exp": [
+  {
+   "group": "音频",
+   "label": "虚拟环绕声",
+   "min": "pro",
+   "key": "virtualSurround",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "free",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "音频",
+   "label": "声场宽度",
+   "min": "pro",
+   "key": "surroundWidth",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "NA",
+    "沉浸": "1.4",
+    "极致": "1.6"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "音频",
+   "label": "前后距离",
+   "min": "pro",
+   "key": "surroundDepth",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "NA",
+    "沉浸": "0.8",
+    "极致": "0.9"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "音频",
+   "label": "混响量",
+   "min": "pro",
+   "key": "surroundReverb",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "NA",
+    "沉浸": "0",
+    "极致": "0"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "音频",
+   "label": "低延迟模式",
+   "min": "pro",
+   "key": "lowLatency",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "虚拟控制器·大小",
+   "min": "lite",
+   "key": "touch.scale",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "1.1",
+    "沉浸": "1.2",
+    "极致": "1.26"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "虚拟控制器·疏密",
+   "min": "lite",
+   "key": "touch.spread",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "0.9",
+    "沉浸": "0.9",
+    "极致": "0.9"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "虚拟控制器·上下偏移",
+   "min": "lite",
+   "key": "touch.yOffset",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "0.0",
+    "沉浸": "0.0",
+    "极致": "0.0"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "虚拟控制器·透明度",
+   "min": "lite",
+   "key": "touch.opacity",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "0.9",
+    "沉浸": "0.9",
+    "极致": "0.9"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "紧凑按键",
+   "min": "lite",
+   "key": "touchCompact",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "true",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "摇杆模式(1=悬浮)",
+   "min": "lite",
+   "key": "touchStickMode",
+   "type": "int",
+   "values": {
+    "默认": "NA",
+    "轻享": "1",
+    "沉浸": "1",
+    "极致": "1"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "虚拟控制器",
+   "label": "虚拟手柄灯条",
+   "min": "lite",
+   "key": "showVirtualLightbar",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "体感与方向",
+   "label": "体感开关",
+   "min": "lite",
+   "key": "motionEnabled",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "true",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "体感与方向",
+   "label": "体感轴向(自动)",
+   "min": "lite",
+   "key": "motion.axis",
+   "type": "enum",
+   "values": {
+    "默认": "NA",
+    "轻享": "自动",
+    "沉浸": "自动",
+    "极致": "自动"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "体感与方向",
+   "label": "体感来源(0=自动)",
+   "min": "lite",
+   "key": "motionSource",
+   "type": "int",
+   "values": {
+    "默认": "NA",
+    "轻享": "0",
+    "沉浸": "0",
+    "极致": "0"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "体感与方向",
+   "label": "反转体感(Yaw/Pitch)",
+   "min": "lite",
+   "key": "padGyro.invertYaw / invertPitch",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "体感与方向",
+   "label": "陀螺仪死区",
+   "min": "lite",
+   "key": "padGyro.deadzone",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "0.05",
+    "沉浸": "0.05",
+    "极致": "0.05"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "手柄震动",
+   "min": "pro",
+   "key": "haptics",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "震动强度(0.5-3.0倍)",
+   "min": "pro",
+   "key": "haptics.gain",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "NA",
+    "沉浸": "1.0",
+    "极致": "1.0"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "手机震动(无外接手柄时)",
+   "min": "pro",
+   "key": "haptics.phone",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "自适应扳机",
+   "min": "pro",
+   "key": "triggers",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "扳机马达模拟",
+   "min": "pro",
+   "key": "haptics.triggerFallback",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "扳机马达强度(0.2-2.0)",
+   "min": "pro",
+   "key": "haptics.triggerFallback.gain",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "NA",
+    "沉浸": "1.0",
+    "极致": "1.0"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "触感与扳机",
+   "label": "实体手柄同步灯条",
+   "min": "pro",
+   "key": "syncPadLightbar",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "输入",
+   "label": "麦克风",
+   "min": "lite",
+   "key": "mic",
+   "type": "bool",
+   "values": {
+    "默认": "NA",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "输入",
+   "label": "主机屏幕键盘",
+   "min": "lite",
+   "key": "hostKeyboard",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "true",
+    "沉浸": "true",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "输入",
+   "label": "离开 App 保持串流",
+   "min": "lite",
+   "key": "backgroundKeepStream",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "输入",
+   "label": "摇杆死区",
+   "min": "lite",
+   "key": "padDeadzones",
+   "type": "double",
+   "values": {
+    "默认": "NA",
+    "轻享": "0.05",
+    "沉浸": "0.05",
+    "极致": "0.05"
+   },
+   "tiers": {
+    "默认": "lite",
+    "轻享": "lite",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "输入",
+   "label": "输入设备映射",
+   "min": "pro",
+   "key": "inputMapping",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "false"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "其它",
+   "label": "画中画",
+   "min": "pro",
+   "key": "autoPiP",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "实验性（专业版）",
+   "label": "增强平滑(0关/1弱/2强)",
+   "key": "videoSmoothing",
+   "min": "pro",
+   "type": "int",
+   "values": {
+    "默认": "0",
+    "轻享": "0",
+    "沉浸": "0",
+    "极致": "2"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "实验性（专业版）",
+   "label": "音频抖动缓冲",
+   "key": "audioJitterBuffer",
+   "min": "pro",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "实验性（专业版）",
+   "label": "帧重复",
+   "key": "videoFrameRepeat",
+   "min": "pro",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "实验性（专业版）",
+   "label": "共享纹理",
+   "key": "videoSharedTexture",
+   "min": "pro",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  },
+  {
+   "group": "实验性（专业版）",
+   "label": "共享命令缓冲",
+   "key": "videoSharedCommandBuffer",
+   "min": "pro",
+   "type": "bool",
+   "values": {
+    "默认": "false",
+    "轻享": "false",
+    "沉浸": "false",
+    "极致": "true"
+   },
+   "tiers": {
+    "默认": "pro",
+    "轻享": "pro",
+    "沉浸": "pro",
+    "极致": "pro"
+   }
+  }
+ ]
+}

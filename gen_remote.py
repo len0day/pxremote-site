@@ -162,8 +162,8 @@ def bulleted(text):
 UI = {
  "zh": {
    "wiz_intro": "App 里的配置向导",
-   "wiz_intro_sub": "主页 → 主机卡片右上角「⋯」→ 外网地址 → 点「检测」。检测不到就点「打开向导」，向导会一步步带你走完，最后还会带你实测一次。",
-   "steps_title": "三种方式",
+   "wiz_intro_sub": "主页 → 主机卡片右上角「⋯」→ 外网地址（远程畅玩）→ 点「检测主机的接入地址」。检测不到就点「怎么配置？打开向导」，向导会一步步带你走完，最后还会带你实测一次。",
+   "steps_title": "PX Remote 内置向导",
    "steps_sub": "在向导的第一页选一种：",
    "ts_detect_title": "自动检测地址（主机端已配置时）",
    "ts_manual_title": "手动配置：挑一台常开设备转发",
@@ -196,8 +196,8 @@ UI = {
  },
  "en": {
    "wiz_intro": "The setup wizard inside the app",
-   "wiz_intro_sub": "Home → the \"⋯\" at the top right of the console card → Remote address → tap \"Detect\". If nothing is found, tap \"How to set this up?\" — the wizard walks you through it and ends with a real test.",
-   "steps_title": "Three ways",
+   "wiz_intro_sub": "Home → the \"⋯\" at the top right of the console card → Remote address (remote play) → tap \"Detect the console's address\". If nothing is found, tap \"How to set this up?\" — the wizard walks you through it and ends with a real test.",
+   "steps_title": "PX Remote setup wizard",
    "steps_sub": "Pick one on the wizard's first page:",
    "ts_detect_title": "Detecting the address (when the console side is set up)",
    "ts_manual_title": "Manual setup: pick an always-on device to forward for you",
@@ -230,8 +230,8 @@ UI = {
  },
  "ja": {
    "wiz_intro": "App 内の設定ウィザード",
-   "wiz_intro_sub": "ホーム → 本体カードの右上「⋯」→ 外部アドレス →「検出」をタップ。検出できない場合は「設定方法を開く」から、ウィザードが手順どおり案内し、最後に実測まで行います。",
-   "steps_title": "3 つの方法",
+   "wiz_intro_sub": "ホーム → 本体カードの右上「⋯」→ 外部アドレス（リモートプレイ）→「ホストのアドレスを検出」をタップ。検出できない場合は「設定方法を開く」から、ウィザードが手順どおり案内し、最後に実測まで行います。",
+   "steps_title": "PX Remote 設定ウィザード",
    "steps_sub": "ウィザードの最初の画面で 1 つ選んでください：",
    "ts_detect_title": "アドレスの自動検出（ホスト側が設定済みの場合）",
    "ts_manual_title": "手動設定：常時起動している端末を転送役にする",
@@ -306,7 +306,8 @@ def build_blocks(lang, S, H):
 
     # ── s02：Tailscale 详细 ──
     methods_txt = section(remote, *cut["remote_methods"])
-    s02 = '<h3 class="wh3">%s</h3><p class="gp">%s</p>' % (esc(U["steps_title"]), esc(U["steps_sub"]))
+    s02 = ('<details class="acc inner"><summary class="wh3">%s</summary>'
+           '<p class="gp">%s</p>' % (esc(U["steps_title"]), esc(U["steps_sub"])))
     if methods_txt:
         s02 += bullets_html(bulleted(methods_txt))
 
@@ -339,6 +340,7 @@ def build_blocks(lang, S, H):
         s02 += '<p class="gp">%s</p>' % esc(U["ts_manual_sub"])
         s02 += bullets_html(bulleted(two_txt))
 
+    s02 += '</details>'          # 收掉「内置向导」折叠块
     # 8 种设备
     s02 += '<h3 class="wh3">%s</h3><p class="gp">%s</p>' % (esc(U["device_title"]), esc(U["device_sub"]))
     for dev in DEVICES:
@@ -426,6 +428,30 @@ pre.cmd{margin:12px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   line-height:1.6;color:#b9e6ff;background:rgba(255,255,255,.05);border:1px solid var(--line);
   border-radius:10px;padding:11px 13px;overflow-x:auto;white-space:pre}
 pre.cmd code{font-family:inherit}
+
+/* ── 分段折叠（12-09）：默认收起，点标题展开 ── */
+details.acc{margin-top:14px}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;
+  font-size:clamp(19px,2.6vw,25px);font-weight:750;letter-spacing:-.01em;line-height:1.35;
+  padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+  transition:border-color .2s,background .2s}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary:hover{border-color:var(--accent)}
+details.acc>summary::after{content:"展开 ▾";margin-left:auto;font-size:12.5px;font-weight:600;
+  color:var(--accent);letter-spacing:.02em;white-space:nowrap}
+details.acc[open]>summary{border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent;
+  border-bottom-left-radius:0;border-bottom-right-radius:0;background:var(--panel)}
+details.acc[open]>summary::after{content:"收起 ▴"}
+details.acc>summary .no{font-size:14px;color:var(--accent);font-weight:700;
+  border:1px solid rgba(46,143,255,.3);border-radius:9px;padding:2px 9px;flex:none}
+details.acc>summary .wh3{font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+details.acc.inner{margin-top:18px}
+details.acc.inner>summary{font-size:16.5px;padding:10px 14px;background:rgba(34,211,238,.05);
+  border-color:rgba(34,211,238,.2);color:var(--accent2)}
+details.acc.inner>summary::after{content:"展开 ▾";font-size:12px}
+details.acc.inner[open]>summary::after{content:"收起 ▴"}
+details.acc.inner[open]>summary{border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent}
+.gsec>.gp,.sec>*{margin-top:14px}
 """
 
 
@@ -434,9 +460,13 @@ def inject(path, blocks):
     s = io.open(path, encoding="utf-8").read()
     # 1) 去掉上次注入的块（幂等）
     s = re.sub(r"<!--WIZ:[^>]*?BEGIN-->.*?<!--WIZ:[^>]*?END-->", "", s, flags=re.S)
-    # 2) CSS
-    if "gen_remote.py 注入" not in s:
-        s = s.replace("</style>", EXTRA_CSS + "\n</style>", 1)
+    # 2) CSS（带标记 → 幂等：每次都用最新的 EXTRA_CSS 替换）
+    #    ⚠️ 旧版（无标记）注入的 CSS 在第一次 `</style>` 之前 → 一并清掉
+    s = re.sub(r"/\* ── App 内「连接外网向导」详情（由 gen_remote\.py 注入） ── \*/.*?(?=</style>)",
+               "", s, flags=re.S)
+    s = re.sub(r"<!--WIZ:CSS:BEGIN-->.*?<!--WIZ:CSS:END-->", "", s, flags=re.S)
+    s = s.replace("</style>",
+                  "<!--WIZ:CSS:BEGIN-->\n" + EXTRA_CSS + "\n<!--WIZ:CSS:END-->\n</style>", 1)
     # 3) 章节内注入
     for sid, html in blocks.items():
         if sid == "s06":
@@ -455,6 +485,8 @@ def inject(path, blocks):
         m = re.search(r'(<section class="gsec" id="s05">.*?</section>)', s, re.S)
         if m:
             s = s[:m.end()] + "\n" + s06 + s[m.end():]
+    # 4.5) 每个 section 的正文 → 折叠块（默认收起，点标题展开）
+    s = fold_sections(s)
     # 5) 目录加一条
     toc_label = UI[lang_of(path)]["toc_faq"]
     if 'href="#s06"' not in s:
@@ -465,6 +497,72 @@ def inject(path, blocks):
         s = re.sub(r'(<div class="chips">)', r'\1<span class="chip">%s</span>' % esc(chip), s, count=1)
     io.open(path, "w", encoding="utf-8").write(s)
     print("  ✓ updated", os.path.relpath(path, SITE))
+
+
+def unwrap_acc(html):
+    """拆掉上一轮生成的 <details class="acc">…</details>（只拆外层；acc inner 保留）。
+
+    ⚠️ 用**嵌套计数**配对（里面的 wizcard 也是 details）→ 不能用简单正则。
+    """
+    out = []
+    i = 0
+    while True:
+        j = html.find('<details class="acc">', i)      # 只认精确的 class
+        if j < 0:
+            out.append(html[i:])
+            break
+        out.append(html[i:j])
+        open_end = html.index(">", j) + 1
+        depth = 0
+        k = j
+        while k < len(html):
+            o = html.find("<details", k)
+            c = html.find("</details>", k)
+            if c < 0:
+                k = len(html)
+                break
+            if 0 <= o < c:
+                depth += 1
+                k = o + len("<details")
+            else:
+                depth -= 1
+                k = c + len("</details>")
+                if depth == 0:
+                    break
+        out.append(html[open_end:k - len("</details>")])
+        i = k
+    return "".join(out)
+
+
+def fold_sections(html):
+    """每个 <section class="gsec"> 的正文包进可折叠块（默认收起）。
+
+    ⚠️ 幂等：既能处理「有 h2」的原始结构，也能修复上一轮留下的
+       「只有 summary 没有 details」的状态（重新用 summary 当标题包回去）。
+    """
+    html = unwrap_acc(html)
+    out = []
+    pos = 0
+    for m in re.finditer(r'<section class="gsec" id="(s\d+)">(.*?)</section>', html, re.S):
+        out.append(html[pos:m.start()])
+        sid, body = m.group(1), m.group(2)
+        h2 = re.search(r"<h2>(.*?)</h2>", body, re.S)
+        if h2:
+            title, rest = h2.group(1), body[h2.end():]
+            # 清掉可能残留的裸 summary（上一轮损坏留下的）
+            rest = re.sub(r"^\s*<summary>.*?</summary>", "", rest, flags=re.S)
+        else:
+            sm = re.search(r"<summary>(.*?)</summary>", body, re.S)
+            if not sm:
+                out.append(m.group(0))
+                pos = m.end()
+                continue
+            title, rest = sm.group(1), body[sm.end():]
+        out.append('<section class="gsec" id="%s"><details class="acc"><summary>%s</summary>%s</details></section>'
+                   % (sid, title, rest))
+        pos = m.end()
+    out.append(html[pos:])
+    return "".join(out)
 
 
 def lang_of(path):

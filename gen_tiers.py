@@ -2,12 +2,66 @@
 # -*- coding: utf-8 -*-
 """生成 pxremote-site 的「功能档位对比」页面（zh / en / ja）。
 样式复用 index.html 的 <style>，结构沿用 pairing.html 的页面骨架。"""
-import io, re, os
+import io, re, os, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 style = io.open("/tmp/site_style.css", encoding="utf-8").read()
 
 # ── 页面文案 ─────────────────────────────────────────────
+# 各档位的实际值：来自 routeB 的填值表（导出为 tiers_data.json）→ 与 App 预设同源
+import tiers_labels as TL
+DATA = json.load(io.open(os.path.join(ROOT, "tiers_data.json"), encoding="utf-8"))
+LABELS = {"zh": {}, "en": TL.EN_LABELS, "ja": TL.JA_LABELS}
+
+
+def esc(t):
+    return (str(t).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def values_tables(tag, d):
+    """「各档位的实际值」两张表（画面档位 / 交互体验），档位标题带会员档标签。"""
+    cfg = TL.TIERS[tag]
+    lab = LABELS[tag]
+    # 数据键（永远是填值表里的中文档位名）与显示名分离
+    KEYS = {"video": ["低", "中", "高", "超高", "极致"],
+            "exp":  ["默认", "轻享", "沉浸", "极致"]}
+
+    def cell(v):
+        if v == "NA":
+            return '<span class="na">%s</span>' % cfg["na"]
+        if v == "true":
+            return '<span class="on">✔</span>'
+        if v == "false":
+            return '<span class="off">—</span>'
+        return esc(v)
+
+    def head(display, keys):
+        return "".join('<th>%s<span class="lvtag %s">%s</span></th>' % (dn, tg.lower(), tg)
+                       for dn, tg in display)
+
+    def rows(items, display, keys, with_group):
+        out = []
+        last = None
+        for it in items:
+            if with_group and it.get("group") and it["group"] != last:
+                out.append('<tr class="vgrp"><td colspan="%d">%s</td></tr>'
+                           % (len(keys) + 1, esc(TL.GROUPS[tag].get(it["group"], it["group"]))))
+                last = it["group"]
+            name = it["label"] if tag == "zh" else lab.get(it["key"], it["label"])
+            tds = "".join("<td>%s</td>" % cell(it["values"][k]) for k in keys)
+            out.append('<tr><td class="vname">%s<small>%s</small></td>%s</tr>' % (esc(name), esc(it["key"]), tds))
+        return "".join(out)
+
+    vkeys, ekeys = KEYS["video"], KEYS["exp"]
+    vdisp, edisp = cfg["video"], cfg["exp"]
+    h = '<h3 class="grp">%s</h3><table class="ft vt"><thead><tr><th style="width:32%%">%s</th>%s</tr></thead><tbody>%s</tbody></table>' % (
+        esc(cfg["vh"]), esc(d["colitem"]), head(vdisp, vkeys), rows(DATA["video"], vdisp, vkeys, False))
+    h += '<h3 class="grp">%s</h3><table class="ft vt"><thead><tr><th style="width:32%%">%s</th>%s</tr></thead><tbody>%s</tbody></table>' % (
+        esc(cfg["eh"]), esc(d["colitem"]), head(edisp, ekeys), rows(DATA["exp"], edisp, ekeys, True))
+    return h
+
+
 L = {
 "zh": {
  "file": "tiers.html", "dir": "",
@@ -18,7 +72,7 @@ L = {
  "kicker": "PLANS & PRESETS", "h1": "功能与档位对比",
  "lead": "三档买断，功能逐项写清楚。往下能看到「画面档位」与「交互体验」两套预设，以及每一项在各档位的默认值。",
  "sec1k": "TIERS", "sec1h": "三档会员，功能逐项对照",
- "sec1p": "没有订阅。三档都是一次买断、永久使用；付费前免费档就能完整串流。",
+ "sec1p": "没有订阅。三档都是一次买断、永久使用；付费前免费档就能在局域网完整串流（30 帧 / 8 Mbps），外网功能需升级。",
  "tiers": [
   ("免费版", "¥0 · 永久可用", False, [
     "720p / 1080p · 30 帧基础串流（画面档位：低 / 中）",
@@ -29,23 +83,24 @@ L = {
   ]),
   ("青春版 Lite", "非消耗型买断 · <b>App 内显示价格</b>", False, [
     "1080p · 60 帧 + 高码率（画面档位：高）",
+    "画面增强 · 锐利像素 · 画质风格（鲜艳 / 电影）",
     "外网远程：外网地址 / PSN 互联网 / 云唤醒",
     "虚拟手柄布局自定义 · 紧凑按键 · 悬浮摇杆",
-    "体感映射 · 麦克风 · 主机屏幕键盘",
-    "iCloud 同步 · 摇杆死区",
+    "体感与方向（开关 / 轴向 / 映射 / 反转）· 麦克风 · 主机屏幕键盘",
+    "离开 App 保持串流 · 摇杆死区",
     "交互体验：默认 / 轻享",
   ]),
   ("专业版 Pro", "非消耗型买断 · <b>App 内显示价格</b> · 含 1 天免费体验", True, [
-    "超级画质引擎全部能力：HDR / MetalFX 超分 / 插帧 / 性能自适应",
-    "手柄震动 · 手机震动 · 自适应扳机 · 手柄喇叭 · 灯条同步",
-    "低延迟模式 · 虚拟环绕声 · 自动画中画",
-    "输入设备映射（键盘 + 手柄）",
-    "实验性专区：增强平滑 / 音频抖动缓冲 / 帧重复",
-    "画面档位：低 / 中 / 高 / 超高 / <b>极致</b>",
-    "交互体验：默认 / 轻享 / 沉浸 / <b>极致</b>",
+    "超级画质引擎全部能力：HDR / MetalFX 超分 / 插帧 / 自适应帧生成 / 性能自适应",
+    "分辨率再加 1080p60 HQ · 快捷菜单全屏比例",
+    "触感与扳机：手柄震动 · 手机震动 · 自适应扳机 · 扳机马达模拟 · 手柄喇叭",
+    "实体手柄同步灯条 · 低延迟模式 · 虚拟环绕声 · 自动画中画",
+    "iCloud 同步 · 输入设备映射（键盘 + 手柄）",
+    "实验性专区：增强平滑 / 音频抖动缓冲 / 帧重复 / 共享纹理 / 共享命令缓冲",
+    "画面档位：低 / 中 / 高 / 超高 / <b>极致</b> · 交互体验：默认 / 轻享 / 沉浸 / <b>极致</b>",
   ]),
  ],
- "note": "已购青春版可购买「升级包」补差价升到专业版 · 会员等级变化后设置会恢复为对应默认值，App 内会弹窗提醒",
+ "note": "已购青春版可购买「升级包」补差价升到专业版 · 降到青春版时你的画质与手感设置会保留，只关闭专业版专属功能；其余变动按对应默认值套用，App 内会弹窗提醒",
  "sec2k": "PRESETS", "sec2h": "两套预设：画面档位 · 交互体验",
  "sec2p": "会员等级决定你能选到哪几档。选不到的选项会置灰，并挂上 Pro / Pro-Lite 标签。",
  "vt": "画面档位", "vt_sub": "分辨率、码率、画面增强、超分、HDR、插帧、目标帧率与画质调节。",
@@ -55,6 +110,9 @@ L = {
  "default_note": "会员等级变化时的默认值：免费版 → 画面「中」+ 交互「默认」；青春版 → 画面「高」+ 交互「轻享」；专业版 → 画面「超高」+ 交互「沉浸」（可手动切到「极致」，但功耗很高）。",
  "sec3k": "FULL TABLE", "sec3h": "逐项功能对照",
  "sec3p": "每一项功能属于哪一档，以及各档位的默认值。",
+ "sec4k": "VALUES", "sec4h": "各档位的实际值",
+ "sec4p": "每一档分别是什么值 —— 和 App 里的预设定义完全一致。",
+ "sec4hint": "值必须与该档位对应的会员等级相符：用不到的档位只能是「关」或「不改动」，不会出现 Lite 档却开着专业版功能。",
  "colitem": "功能", "colfree": "免费版", "collite": "青春版", "colpro": "专业版", "coldef": "默认值",
  "groups": [
   ("画质 / 视频", [
@@ -62,7 +120,7 @@ L = {
    ("视频码率（≥10M）", "—", "✔", "✔", "免费 8M · 付费跟随档位"),
    ("画面增强", "—", "✔", "✔", "关"),
    ("锐利像素", "—", "✔", "✔", "关"),
-   ("画质风格（标准 / 通透 / 鲜艳）", "—", "✔", "✔", "标准"),
+   ("画质风格（标准 / 鲜艳 / 电影 / 自定义）", "—", "✔", "✔", "标准"),
    ("超分辨率（MetalFX）", "—", "—", "✔", "关"),
    ("HDR", "—", "—", "✔", "关"),
    ("插帧（帧生成）", "—", "—", "✔", "关"),
@@ -102,13 +160,13 @@ L = {
    ("虚拟手柄灯条（屏幕上的虚拟手柄）", "—", "✔", "✔", "关"),
    ("摇杆死区", "—", "✔", "✔", "0.05"),
    ("输入设备映射（键盘 + 手柄）", "—", "—", "✔", "—"),
-   ("麦克风", "—", "✔", "✔", "开"),
+   ("麦克风", "—", "✔", "✔", "关"),
    ("主机屏幕键盘", "—", "✔", "✔", "关"),
   ]),
   ("连接 / 账号", [
    ("LAN 本地串流", "✔", "✔", "✔", "始终可用"),
    ("远程（PSN / 外网地址 / Tailscale）+ 云唤醒", "—", "✔", "✔", "—"),
-   ("iCloud 同步", "—", "✔", "✔", "总开关关 · 启动自动同步开"),
+   ("iCloud 同步（专业版专属）", "—", "—", "✔", "总开关关 · 启动自动同步开"),
    ("免 PIN / 免 PSN 登录自动配对", "✔", "✔", "✔", "始终可用"),
   ]),
   ("其它体验", [
@@ -133,7 +191,7 @@ L = {
  "kicker": "PLANS & PRESETS", "h1": "Features & tiers",
  "lead": "Three one-time purchases, every feature listed. Below are the two preset systems — Video quality and Interaction — plus the default value of every single item.",
  "sec1k": "TIERS", "sec1h": "Three plans, item by item",
- "sec1p": "No subscription. All three are one-time purchases you keep forever; the free tier streams fully.",
+ "sec1p": "No subscription. All three are one-time purchases you keep forever; the free tier streams fully on your local network (30 fps / 8 Mbps) — remote play needs an upgrade.",
  "tiers": [
   ("Free", "¥0 · free forever", False, [
     "720p / 1080p · 30 fps streaming (Video quality: Low / Medium)",
@@ -144,23 +202,24 @@ L = {
   ]),
   ("Lite", "One-time purchase · <b>price shown in-app</b>", False, [
     "1080p · 60 fps + high bitrate (Video quality: High)",
+    "Picture enhancement · sharp pixels · picture style (vivid / cinema)",
     "Remote play: port forwarding / PSN internet / cloud wake",
     "Custom virtual controller layout · compact buttons · floating sticks",
-    "Motion mapping · microphone · console on-screen keyboard",
-    "iCloud sync · stick deadzone",
+    "Motion & orientation (switch / axes / mapping / invert) · microphone · console on-screen keyboard",
+    "Keep streaming when leaving the app · stick deadzone",
     "Interaction: Default / Light",
   ]),
   ("Pro", "One-time purchase · <b>price shown in-app</b> · 1-day free trial", True, [
-    "Everything in the super-quality engine: HDR / MetalFX upscale / frame generation / adaptive performance",
-    "Controller rumble · phone haptics · adaptive triggers · controller speaker · lightbar sync",
-    "Low-latency mode · virtual surround · automatic picture-in-picture",
-    "Input device mapping (keyboard + controller)",
-    "Experimental area: enhanced smoothing / audio jitter buffer / frame repeat",
-    "Video quality: Low / Medium / High / Ultra / <b>Extreme</b>",
-    "Interaction: Default / Light / Immersive / <b>Extreme</b>",
+    "Everything in the super-quality engine: HDR / MetalFX upscale / frame generation / adaptive frame generation / adaptive performance",
+    "Adds the 1080p60 HQ resolution · full-screen aspect in the quick menu",
+    "Haptics & triggers: controller rumble · phone haptics · adaptive triggers · trigger motor fallback · controller speaker",
+    "Controller lightbar sync · low-latency mode · virtual surround · automatic picture-in-picture",
+    "iCloud sync · input device mapping (keyboard + controller)",
+    "Experimental area: enhanced smoothing / audio jitter buffer / frame repeat / shared texture / shared command buffer",
+    "Video quality: Low / Medium / High / Ultra / <b>Extreme</b> · Interaction: Default / Light / Immersive / <b>Extreme</b>",
   ]),
  ],
- "note": "Lite owners can buy the upgrade pack to top up to Pro · When your membership changes, settings return to that tier's defaults and the app tells you",
+ "note": "Lite owners can buy the upgrade pack to top up to Pro · When you drop to Lite your picture and feel settings are kept and only the Pro-only features switch off; other changes fall back to that tier's defaults, and the app tells you",
  "sec2k": "PRESETS", "sec2h": "Two preset systems: Video quality · Interaction",
  "sec2p": "Your membership decides which levels you can pick. Levels above it are greyed out and tagged Pro / Pro-Lite.",
  "vt": "Video quality", "vt_sub": "Resolution, bitrate, picture enhancement, upscale, HDR, frame generation, target frame rate and the picture adjustments.",
@@ -170,6 +229,9 @@ L = {
  "default_note": "Defaults when your membership changes: Free → Video \"Medium\" + Interaction \"Default\"; Lite → Video \"High\" + Interaction \"Light\"; Pro → Video \"Ultra\" + Interaction \"Immersive\" (you can switch to \"Extreme\" manually, but it draws a lot of power).",
  "sec3k": "FULL TABLE", "sec3h": "Every feature, side by side",
  "sec3p": "Which plan each feature belongs to, and its default value.",
+ "sec4k": "VALUES", "sec4h": "What each level actually sets",
+ "sec4p": "The value every level applies — exactly the presets the app uses.",
+ "sec4hint": "Every value matches the membership of that level: a level whose members cannot use a feature can only switch it off or leave it untouched.",
  "colitem": "Feature", "colfree": "Free", "collite": "Lite", "colpro": "Pro", "coldef": "Default",
  "groups": [
   ("Video", [
@@ -177,7 +239,7 @@ L = {
    ("High bitrate (≥10M)", "—", "✔", "✔", "Free 8M · paid follows preset"),
    ("Picture enhancement", "—", "✔", "✔", "Off"),
    ("Sharp pixels", "—", "✔", "✔", "Off"),
-   ("Picture style (standard / clear / vivid)", "—", "✔", "✔", "Standard"),
+   ("Picture style (standard / vivid / cinema / custom)", "—", "✔", "✔", "Standard"),
    ("Upscale (MetalFX)", "—", "—", "✔", "Off"),
    ("HDR", "—", "—", "✔", "Off"),
    ("Frame generation", "—", "—", "✔", "Off"),
@@ -217,7 +279,7 @@ L = {
    ("Virtual controller lightbar (on screen)", "—", "✔", "✔", "Off"),
    ("Stick deadzone", "—", "✔", "✔", "0.05"),
    ("Input device mapping (keyboard + controller)", "—", "—", "✔", "—"),
-   ("Microphone", "—", "✔", "✔", "On"),
+   ("Microphone", "—", "✔", "✔", "Off"),
    ("Console on-screen keyboard", "—", "✔", "✔", "Off"),
   ]),
   ("Connection / account", [
@@ -248,7 +310,7 @@ L = {
  "kicker": "PLANS & PRESETS", "h1": "機能とプラン比較",
  "lead": "3つの買い切りプラン。機能から既定値まで具体的に公開しています。下に「画質プリセット」と「操作体験」の2つのプリセットと、各項目の既定値を記載しています。",
  "sec1k": "TIERS", "sec1h": "3つのプランを項目ごとに",
- "sec1p": "サブスクriptなし。いずれも買い切り・永久利用で、無料版でも十分にストリーミングできます。",
+ "sec1p": "サブスクriptなし。いずれも買い切り・永久利用で、無料版でも LAN ではしっかりストリーミングできます（30fps / 8Mbps）。遠隔プレイにはアップグレードが必要です。",
  "tiers": [
   ("無料版", "¥0 · 永久無料", False, [
     "720p / 1080p · 30fps ストリーミング（画質：低 / 中）",
@@ -259,23 +321,24 @@ L = {
   ]),
   ("Lite", "買い切り · <b>価格はアプリ内に表示</b>", False, [
     "1080p · 60fps + 高ビットレート（画質：高）",
+    "画質強化 · シャープピクセル · 画質スタイル（鮮やか / シネマ）",
     "遠隔プレイ：ポート転送 / PSN インターネット / クラウド復帰",
     "バーチャルコントローラの配置変更 · コンパクトボタン · フローティングスティック",
-    "モーション操作 · マイク · 本体のオンスクリーンキーボード",
-    "iCloud 同期 · スティックデッドゾーン",
+    "モーションと方向（スイッチ / 軸 / マッピング / 反転）· マイク · 本体のオンスクリーンキーボード",
+    "アプリを閉じても配信を継続 · スティックデッドゾーン",
     "操作体験：標準 / 轻度",
   ]),
   ("Pro", "買い切り · <b>価格はアプリ内に表示</b> · 1日間無料体験", True, [
-    "スーパー画質エンジンの全機能：HDR / MetalFX アップスケール / フレーム生成 / 性能自動調整",
-    "コントローラ振動 · 端末触覚 · アダプティブトリガー · スピーカー · ライトバー同期",
-    "低遅延モード · バーチャルサラウンド · 自動 PiP",
-    "入力デバイス割り当て（キーボード + コントローラ）",
-    "実験機能：強化スムージング / 音声ジッタバッファ / フレームリピート",
-    "画質：低 / 中 / 高 / 超高 / <b>極限</b>",
-    "操作体験：標準 / 轻度 / 没入 / <b>極限</b>",
+    "スーパー画質エンジンの全機能：HDR / MetalFX アップスケール / フレーム生成 / 適応フレーム生成 / 性能自動調整",
+    "解像度 1080p60 HQ 追加 · クイックメニューの全画面アスペクト",
+    "触覚とトリガー：コントローラ振動 · 端末触覚 · アダプティブトリガー · トリガーモータ代用 · スピーカー",
+    "コントローラライトバー同期 · 低遅延モード · バーチャルサラウンド · 自動 PiP",
+    "iCloud 同期 · 入力デバイス割り当て（キーボード + コントローラ）",
+    "実験機能：強化スムージング / 音声ジッタバッファ / フレームリピート / 共有テクスチャ / 共有コマンドバッファ",
+    "画質：低 / 中 / 高 / 超高 / <b>極限</b> · 操作体験：標準 / 轻度 / 没入 / <b>極限</b>",
   ]),
  ],
- "note": "Lite 購入者はアップグレードパックで Pro へ差額決済できます · 会員プランが変わると設定はそのプランの既定値に戻り、アプリが通知します",
+ "note": "Lite 購入者はアップグレードパックで Pro へ差額決済できます · Lite へ下がった場合、画質と操作感の設定はそのまま残り、Pro 専用機能だけがOFFになります（その他の変更は各プランの既定値を適用し、アプリが通知します）",
  "sec2k": "PRESETS", "sec2h": "2つのプリセット：画質 · 操作体験",
  "sec2p": "選べる段階は会員プランで決まります。上限を超える項目はグレー表示になり、Pro / Pro-Lite タグが付きます。",
  "vt": "画質プリセット", "vt_sub": "解像度、ビットレート、画質強化、アップスケール、HDR、フレーム生成、目標フレームレートと画質調整。",
@@ -285,6 +348,9 @@ L = {
  "default_note": "会員プランが変わったときの既定値：無料版 → 画質「中」+ 操作体験「標準」；Lite → 画質「高」+ 操作体験「轻度」；Pro → 画質「超高」+ 操作体験「没入」（「極限」は手動で切り替え可能ですが、消費電力がかなり高い）。",
  "sec3k": "FULL TABLE", "sec3h": "機能ごとの一覧",
  "sec3p": "各機能がどのプランに属するかと、その既定値。",
+ "sec4k": "VALUES", "sec4h": "各段階の実際の値",
+ "sec4p": "各段階が設定する値（アプリと同じプリセット定義）。",
+ "sec4hint": "値は各段階の会員プランと整合しています：その段階の会員が使えない機能は「オフ」か「変更なし」しか指定できません。",
  "colitem": "機能", "colfree": "無料版", "collite": "Lite", "colpro": "Pro", "coldef": "既定値",
  "groups": [
   ("画質 / 映像", [
@@ -292,7 +358,7 @@ L = {
    ("高ビットレート（≥10M）", "—", "✔", "✔", "無料 8M · 有料はプリセット追従"),
    ("画質強化", "—", "✔", "✔", "オフ"),
    ("シャープピクセル", "—", "✔", "✔", "オフ"),
-   ("画質スタイル（標準 / クリア / 鮮明）", "—", "✔", "✔", "標準"),
+   ("画質スタイル（標準 / 鮮やか / シネマ / カスタム）", "—", "✔", "✔", "標準"),
    ("アップスケール（MetalFX）", "—", "—", "✔", "オフ"),
    ("HDR", "—", "—", "✔", "オフ"),
    ("フレーム生成", "—", "—", "✔", "オフ"),
@@ -332,13 +398,13 @@ L = {
    ("バーチャルコントローラのライトバー（画面上）", "—", "✔", "✔", "オフ"),
    ("スティックデッドゾーン", "—", "✔", "✔", "0.05"),
    ("入力デバイス割り当て（キーボード + コントローラ）", "—", "—", "✔", "—"),
-   ("マイク", "—", "✔", "✔", "オン"),
+   ("マイク", "—", "✔", "✔", "オフ"),
    ("本体のオンスクリーンキーボード", "—", "✔", "✔", "オフ"),
   ]),
   ("接続 / アカウント", [
    ("LAN ストリーミング", "✔", "✔", "✔", "常に利用可能"),
    ("遠隔プレイ（PSN / ポート転送 / Tailscale）+ クラウド復帰", "—", "✔", "✔", "—"),
-   ("iCloud 同期", "—", "✔", "✔", "マスターオフ · 起動時自動同期オン"),
+   ("iCloud 同期（Pro 専用）", "—", "—", "✔", "マスターオフ · 起動時自動同期オン"),
    ("PIN 不要 / PSN ログイン不要の自動ペアリング", "✔", "✔", "✔", "常に利用可能"),
   ]),
   ("その他", [
@@ -391,6 +457,19 @@ def build(tag):
     .hintbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(46,143,255,.08);
              border:1px solid rgba(46,143,255,.25);color:var(--ink);font-size:13.5px}
     .tier .more{color:var(--sub);font-size:13px;margin-top:8px}
+    table.ft td.vname{color:var(--ink)}
+    table.ft td.vname small{display:block;color:var(--sub);font-size:11px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    table.ft td .on{color:var(--good);font-weight:700}
+    table.ft td .off{color:#4d566b}
+    table.ft td .na{color:#4d566b;font-style:italic;font-size:12.5px}
+    table.ft tr.vgrp td{background:rgba(34,211,238,.06);color:var(--accent2);
+      font-weight:700;font-size:12.5px;letter-spacing:.04em}
+    th .lvtag{display:inline-block;margin-left:7px;font-size:10px;letter-spacing:.05em;
+      padding:1px 6px;border-radius:999px;vertical-align:middle}
+    th .lvtag.free{background:rgba(152,162,184,.16);color:#c3cbdb}
+    th .lvtag.lite{background:rgba(46,143,255,.16);color:#9ccaff}
+    th .lvtag.pro{background:rgba(251,191,36,.16);color:#ffd98a}
     """
     langs = ('<a href="../" class="%s">中文</a><a href="../en/" class="%s">EN</a><a href="../ja/" class="%s">日本語</a>'
              % ("on" if tag == "zh" else "", "on" if tag == "en" else "", "on" if tag == "ja" else ""))
@@ -461,6 +540,13 @@ def build(tag):
       <div class="hintbox">{d['extreme_hint']}</div>
       <div class="hintbox" style="background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.25)">{d['default_note']}</div>
     </div>
+  </div>
+</section>
+<section id="values" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">{d['sec4k']}</div><h2>{d['sec4h']}</h2><p>{d['sec4p']}</p></div>
+    {values_tables(tag, d)}
+    <div class="hintbox">{d['sec4hint']}</div>
   </div>
 </section>
 <section id="full">
