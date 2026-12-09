@@ -27,13 +27,16 @@ def values_tables(tag, d):
     KEYS = {"video": ["低", "中", "高", "超高", "极致"],
             "exp":  ["默认", "轻享", "沉浸", "极致"]}
 
+    OFF = {"zh": "关", "en": "off", "ja": "オフ"}
+
     def cell(v):
         if v == "NA":
             return '<span class="na">%s</span>' % cfg["na"]
         if v == "true":
             return '<span class="on">✔</span>'
         if v == "false":
-            return '<span class="off">—</span>'
+            # ⚠️ 用户 2026-12-09：「实际的值是 --」→ 别用破折号，写清楚是「关」
+            return '<span class="off">%s</span>' % OFF[tag]
         return esc(v)
 
     def head(display, keys):
