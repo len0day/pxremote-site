@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PX Remote — PS5 を、ポケットへ · iOS リモートプレイクライアント</title>
-<meta name="description" content="PX Remote：PS5 リモートプレイクライアント。LAN 内最短 1ms、1080p・60fps ストリーミング、MetalFX 超解像と HDR10、DualSense のアダプティブトリガーと振動、ピクチャーインピクチャ、リモート起動。iPhone / iPad / Mac / Vision Pro に対応。">
+<title>PX Remote — PS5 をポケットに · 自宅ネットワークでは永久無料</title>
+<meta name="description" content="PX Remote：PS5 リモートプレイクライアント。自宅ネットワークでは永久無料、PSN不要で即接続、独占戦略エンジン、1080P 60Hz HDR から4K/120Hzまで、iPhone Duo に完全対応。iPhone / iPad / Mac / Vision Pro。">
 <meta name="theme-color" content="#0a0d16">
-<link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/ja/">
-<link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/ja/">
-<link rel="alternate" hreflang="ja" href="https://len0day.github.io/pxremote-site/ja/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/">
+<link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/">
+<link rel="alternate" hreflang="ja" href="https://len0day.github.io/pxremote-site/ja/">
 <style>
 :root{
   --bg:#0a0d16; --bg2:#0d1220; --panel:#121724; --line:#1e2536;
@@ -176,200 +176,75 @@ footer a{color:var(--sub)}
 .reqs .rm b{color:var(--ink)}
 .reqs .rw{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
   font-size:13.5px;color:var(--warn);line-height:1.65}
+
+.hero-video{justify-self:center;width:min(300px,82vw);border-radius:30px;padding:10px;background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hero-video video{width:100%;display:block;border-radius:22px;aspect-ratio:886/1920;object-fit:cover;background:#000}
+.postergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:34px}
+.postergrid figure{margin:0}.postergrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);transition:transform .25s}
+.postergrid figure:hover img{transform:translateY(-4px)}
+.duogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
+.duogrid figure{margin:0}.duogrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.duogrid figcaption,.postergrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
+.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="PX Remote">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/>
-      </svg>
-      PX Remote
-    </a>
-    <div class="navright">
-      <div class="navlinks"><a href="tiers.html">機能とプラン</a>
-        <a href="#features">機能</a><a href="#pricing">価格</a><a href="#guide">ガイド</a><a href="#faq">よくある質問</a><a href="#support">サポート</a><a href="privacy.html">プライバシー</a>
-      </div>
-      <div class="langsw"><a href="../">中文</a><a href="../en/">EN</a><a href="./" class="on">日本語</a></div>
-    </div>
-  </div>
-</nav>
-<header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><i class="dot"></i>PS5 リモートプレイクライアント · iPhone / iPad / Mac / Vision Pro</span>
-      <h1>PS5 を、<br><span class="grad">ポケットへ。</span></h1>
-      <p class="sub">自宅の Wi-Fi でも、外出先の 4G でも。LAN 内最短 1ms、1080p・60fps ストリーミング、DualSense の全機能。あなたの本体は、どこにでも。</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:len0day@gmail.com?subject=PX%20Remote%20TestFlight%20%E3%83%99%E3%83%BC%E3%82%BF">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 12 4l8 8.5M6 10.8V20h12v-9.2"/></svg>
-          TestFlight ベータに参加
-        </a>
-        <a class="btn btn-ghost" href="#features">機能を見る</a>
-      </div>
-      <p class="trust">ベータ期間中のアプリ内課金はサンドボックス環境（実際の請求なし）· 無料枠はずっと無料</p>
-    </div>
-    <div class="device" aria-hidden="true">
-      <div class="screen">
-        <span class="live"><i class="dot"></i>LIVE · 配信中</span>
-        <div>
-          <div class="title">パフォーマンスモニター — PS5 · LAN</div>
-          <div class="stats" style="margin-top:16px">
-            <div class="stat"><b>1.0<em style="font-size:12px;font-style:normal;color:#7e93b4"> ms</em></b><span>エンドツーエンド遅延</span></div>
-            <div class="stat"><b>1080p · 60</b><span>解像度 / フレームレート</span></div>
-            <div class="stat"><b>HDR10</b><span>色域 · BT.2020</span></div>
-            <div class="stat"><b>ドロップ 0</b><span>デコード · 表示</span></div>
-          </div>
-          <div style="margin-top:16px" class="bar"><i></i></div>
-        </div>
-        <span style="font-size:11px;color:#5d7395">DualSense 接続中 · アダプティブトリガー + 振動</span>
-      </div>
-    </div>
-  </div>
-</header>
-<div class="metrics">
-  <div class="wrap">
-    <div class="metric"><b>1<em>ms</em></b><span>LAN 内レイテンシ最短</span></div>
-    <div class="metric"><b>1080p・60</b><span>高フレームレート配信</span></div>
-    <div class="metric"><b>4K</b><span>MetalFX 超解像</span></div>
-    <div class="metric"><b>HDR10</b><span>ハイダイナミックレンジ</span></div>
-  </div>
+<nav><div class="wrap">
+<a class="brand" href="#top">PX Remote</a>
+<div class="navright"><div class="navlinks"><a href="#features">機能</a><a href="#duo">iPhone Duo</a><a href="#pricing">価格</a><a href="#guide">ガイド</a><a href="#faq">FAQ</a><a href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></div>
+<div class="langsw"><a href="../" class="">中文</a><a href="../en/" class="">EN</a><a href="" class="on">日本語</a></div></div>
+</div></nav>
+<header class="hero" id="top"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">
+<div>
+<span class="eyebrow"><i class="dot"></i>App Store 近日公開 · iPhone / iPad / Mac / Vision Pro</span>
+<h1>PS5 を<br><span class='grad'>ポケットに</span></h1>
+<p class="sub">自宅ネットワークでは永久無料。PSN不要のワンタップペアリング、高遅延でも滑らかな独占戦略エンジン、自社開発の画質強化で4K/120Hzまで。発売記念価格、買い切り、サブスクリプションなし。</p>
+<div class="cta"><span class="btn btn-primary" aria-disabled="true">App Store 近日公開</span>
+<a class="btn btn-ghost" href="#features">機能を見る</a></div>
+<p class="trust">App Store 審査に提出済み、承認後に自動公開 · 自宅ネットワークの無料枠は永久無料</p>
 </div>
-<section id="features">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">FEATURES</div>
-      <h2>粗いミラーリングではなく、<br>完全な操作と画質を。</h2>
-      <p>描画エンジンから一本のボタンまで——本気で遊ぶためのクライアント。</p>
-    </div>
-    <div class="bento">
-      <div class="card wide tall reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 4-5 5 6"/></svg></div>
-        <h3>ストリーミングと画質エンジン</h3>
-        <p>システムレベルのハードウェアデコード。ビットレートと画質プリセットは調整可能。先進的な画質は Metal へ。</p>
-        <ul><li>720p / 1080p、30 / 60fps、高ビットレート</li><li>MetalFX 超解像（2K / 4K）+ シャープン + フレーム補間</li><li>HDR10 パススルー（本体とゲームが対応時）</li><li>パフォーマンス自動適応 + リアルタイム監視</li></ul>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="currentColor" stroke="none"/></svg></div>
-        <h3>DualSense フル対応</h3>
-        <p>Bluetooth 接続でアダプティブトリガー、振動、モーションマッピングまで。<b>コントローラースピーカーは USB 有線接続が必要</b>です（Bluetooth では音声を伝えられません）。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10 5.5h4"/><circle cx="12" cy="17.5" r="1.4"/></svg></div>
-        <h3>仮想コントローラー</h3>
-        <p>全ボタン + タッチパッド + モーション。レイアウト自由、コンパクト配置、フロートスティック。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="12.5" height="10" rx="2"/><rect x="9" y="9.5" width="12.5" height="10" rx="2"/></svg></div>
-        <h3>ピクチャーインピクチャ</h3>
-        <p>小窓に最小化してもストリーミングは止まらない。メッセージも攻略も両立。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg></div>
-        <h3>リモート起動</h3>
-        <p>同一ネットワーク不要。スタンバイからでも遠隔で起動。</p>
-      </div>
-      <div class="card wide reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 0 1 17 0"/><path d="M6.5 12a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.6"/><path d="M12 16v4.5"/></svg></div>
-        <h3>インターネット接続</h3>
-        <p>Tailscale / ポート転送 / PSN 直接接続（NAT 越え、<b>実験機能 · 開発中</b>）+ ボイスチャット。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M8 6.5V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8v1.7"/><path d="M12 10v5M9.5 12.5h5"/></svg></div>
-        <h3>スクリーンショット / 録画</h3>
-        <p>ゲーム画面をそのまま録画して写真へワンタップ保存。終了時の静止画も自動。</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="devices"><div class="wrap"><div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone・iPad・Mac・Vision Pro で使えます</h2><p>一度の購入で、自分の Apple デバイスすべてで使えます。Apple TV 版は対応中です。</p></div><div class="plat"><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10.5 5.5h3"/></svg>iPhone</div><div class="po">iOS 15+</div><div class="pd">メイン。縦持ち配信＋仮想コントローラー、横持ちで全画面。</div><span class="badge on">利用可能</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="16" rx="2.4"/><path d="M10.5 17.5h3"/></svg>iPad</div><div class="po">iPadOS 15+</div><div class="pd">仮想コントローラー��も余裕、PiP にも対応。</div><span class="badge on">利用可能</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Mac</div><div class="po">Apple Silicon</div><div class="pd">iPhone/iPad 版が動作。大きな画面をサブディスプレイに。</div><span class="badge on">利用可能</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5c0-1.4 1.1-2.5 2.5-2.5h13C19.9 7 21 8.1 21 9.5v4c0 1.4-1.1 2.5-2.5 2.5h-4.2L12 18.4l-2.3-2.4H5.5C4.1 16 3 14.9 3 13.5z"/></svg>Vision Pro</div><div class="po">visionOS</div><div class="pd">没入型の大画面配信。装着したまま遊べる。</div><span class="badge on">利用可能</span></div><div class="pc soon"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><path d="M8 3l4 3.5L16 3"/></svg>Apple TV</div><div class="po">tvOS</div><div class="pd">対応中：配信エンジンを tvOS 向けに再構築中。</div><span class="badge soon">対応中</span></div></div><div class="reqs"><div class="rt">動作条件</div><div class="rm"><b>iOS / iPadOS 15.0 以降で動作</b></div><div class="rm"><b>iOS 17 以上を推奨</b></div><div class="rw">iOS 17 未満は十分にテストできていないため、予期しない互換性の問題（機能の欠落、配信の不安定、UI の不具合など）が起きることがあります。問題があった場合は 17 へ更新してからご報告ください。</div></div></div></section>
-<section id="shots"><div class="wrap"><div class="sec-head reveal"><div class="kicker">SCREENSHOTS</div><h2>どの画面も「ホストをantaged」を前提に</h2><p>UI は機械翻訳ではなく書き下ろし。配信状態、画像エンジン、コントローラー、設定が同じ言葉で話します。</p></div><div class="shotgrid"><figure class="shot"><img src="../shots/ja/01-home.png" alt="ホスト一覧 — オンライン状態と起動中のゲームをひと目で" loading="lazy"><figcaption><b>ホスト一覧</b><span>オンライン状態と起動中のゲームをひと目で</span></figcaption></figure><figure class="shot"><img src="../shots/ja/07-stream.png" alt="配信中 — パフォーマンスモニターが遅延・フレームレート・負荷をリアルタイム表示" loading="lazy"><figcaption><b>配信中</b><span>パフォーマンスモニターが遅延・フレームレート・負荷をリアルタイム表示</span></figcaption></figure><figure class="shot"><img src="../shots/ja/03-quality.png" alt="画質エンジン — プリセット、ビットレート、超解像、フレーム生成を個別に調整" loading="lazy"><figcaption><b>画質エンジン</b><span>プリセット、ビットレート、超解像、フレーム生成を個別に調整</span></figcaption></figure><figure class="shot"><img src="../shots/ja/04-control.png" alt="コントローラーパネル — 全ボタン、タッチパッド、モーション、レイアウト自由" loading="lazy"><figcaption><b>コントローラーパネル</b><span>全ボタン、タッチパッド、モーション、レイアウト自由</span></figcaption></figure><figure class="shot"><img src="../shots/ja/02-settings.png" alt="設定 — 操作感、外観、外网接続、iCloud 同期をひとまとめに" loading="lazy"><figcaption><b>設定</b><span>操作感、外観、外网接続、iCloud 同期をひとまとめに</span></figcaption></figure><figure class="shot"><img src="../shots/ja/05-paywall.png" alt="買い切り — 無料版は永久、进阶機能は一度の購入で" loading="lazy"><figcaption><b>買い切り</b><span>無料版は永久、进阶機能は一度の購入で</span></figcaption></figure><figure class="shot"><img src="../shots/ja/06-pairing.png" alt="ペアリングウィザード — PIN なしでワンタップ、またはテレビの 8 桁コードを手入力" loading="lazy"><figcaption><b>ペアリングウィザード</b><span>PIN なしでワンタップ、またはテレビの 8 桁コードを手入力</span></figcaption></figure></div></div></section>
-<section id="guide" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>はじめての方はこちら</h2><p>つまずきやすい 2 つ、ペアリングと外网接続を、手順どおりにまとめました。</p></div><div class="bento"><a class="card" href="pairing.html" style="text-decoration:none"><h3>PS5 のペアリング方法</h3><p>PIN なしのワンタップ / 標準 PIN / PSN ログイン、つながらないときの確認順</p><div class="more">ガイドを開く →</div></a><a class="card" href="remote.html" style="text-decoration:none"><h3>外网接続の設定</h3><p>Tailscale サブネット / ポートフォワーディング / PSN 直行、ポート表つき</p><div class="more">ガイドを開く →</div></a></div></div></section>
-<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">PRICING</div>
-      <h2>3 つの買い切り、一度の購入でずっと使える</h2>
-      <p>サブスクリプションなし。Apple ID で復元。無料枠のままでも LAN ではしっかりストリーミングできます（30fps / 8Mbps）。遠隔プレイにはアップグレードが必要です。</p>
-    </div>
-    <div class="tiers">
-      <div class="tier reveal">
-        <h3>無料版</h3>
-        <div class="price">¥0 · ずっと無料</div>
-        <ul><li>720p / 1080p・30fps の基本配信</li><li>仮想コントローラー（全ボタン + タッチパッド）</li><li>スクショ / 録画 · 終了時静止画</li><li>PSN ログイン不要 · 自動検出 · ワンタップペアリング</li></ul>
-      </div>
-      <div class="tier reveal">
-        <h3>ライト版</h3>
-        <div class="price">買い切り（非消耗型）· <b>価格はアプリ内表示</b></div>
-        <ul><li>1080p・60fps + 高ビットレート</li><li>画質強化 · シャープピクセル · 画質スタイル</li><li>インターネット接続: カスタムアドレス / PSN / リモート起動</li><li>レイアウトカスタマイズ · コンパクト配置 · フロートスティック</li><li>モーションと方向（スイッチ / 軸 / マッピング / 反転）· マイク · 本体画面キーボード</li><li>アプリを閉じても配信を継続 · スティックデッドゾーン</li></ul>
-      </div>
-      <div class="tier pro reveal">
-        <span class="tag">フル体験</span>
-        <h3>プロ版</h3>
-        <div class="price">買い切り（非消耗型）· <b>価格はアプリ内表示</b> · 1日無料体験つき</div>
-        <ul><li>全画質エンジン: HDR / MetalFX 超解像 / フレーム生成 / 適応フレーム生成 / 性能自動調整</li><li>解像度 1080p60 HQ 追加 · クイックメニューの全画面アスペクト</li><li>触覚とトリガー: 振動 · 端末触覚 · アダプティブトリガー · トリガーモータ代用 · スピーカー</li><li>コントローラライトバー同期 · 低遅延モード · 仮想サラウンド · 自動 PiP</li><li>iCloud 同期 · 入力デバイス割り当て（キーボード + コントローラ）</li><li>実験機能: 強化スムージング / 音声ジッタバッファ / フレームリピート</li></ul>
-      </div>
-    </div>
-    <p class="tier-note">ライト版からは「アップグレードパック」で差額だけプロ版へ · Lite へ下がった場合、画質と操作感の設定はそのまま残り、Pro 専用機能だけがOFFになります（その他の変更は既定値を適用し、アプリ内でお知らせ）</p>
-    <p style="margin:16px 0 0"><a class="btn" href="tiers.html">どの機能がどのプラン属するか、各段階の実際の値を見たいですか？ → 機能とプラン比較</a></p>
-  </div>
-</section>
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">FAQ</div>
-      <h2>よくある質問</h2>
-    </div>
-    <div class="faq reveal">
-      <details open>
-        <summary>PX Remote は公式ソフトですか？</summary>
-        <div class="a">いいえ。サードパーティのリモートプレイクライアントです。ご自身の PS5 とネットワーク環境（同一 LAN、または自己構築のトンネル / ポート転送）が必要です。Sony Interactive Entertainment とは無関係です。</div>
-      </details>
-      <details>
-        <summary>対応デバイスは？</summary>
-        <div class="a"><b>iPhone・iPad・Mac（Apple Silicon で iPhone/iPad 版を実行）・Vision Pro</b> に対応。Apple TV 版は対応中。動作条件は <b>iOS / iPadOS 15.0 以降</b>、<b>iOS 17 以上を推奨</b>：17 未満は十分にテストできていないため、予期しない互換性の問題（機能の欠落、配信の不安定、UI の不具合など）が起きることがあります。問題があれば 17 へ更新してからご報告ください。コントローラーは任意: Bluetooth の DualSense、または内蔵の仮想コントローラー。</div>
-      </details>
-      <details>
-        <summary>課金と返金は？</summary>
-        <div class="a">3 段階すべて非消耗型の<b>買い切り</b>（一度の購入で永久、機種変更でも復元）。TestFlight ベータ中の購入はサンドボックスで実際の請求なし。段位変更後、設定は新しい既定値に戻ります（アプリ内で通知）。</div>
-      </details>
-      <details>
-        <summary>外出先で遊べますか？</summary>
-        <div class="a">はい。Tailscale / ポート転送 / PSN インターネット直接接続、リモート起動（ライト版以上）に対応。</div>
-      </details>
-      <details>
-        <summary>データは安全？</summary>
-        <div class="a">収集・保存・送信ゼロ。開発者サーバーなし、追跡・広告 SDK なし。設定も PSN 認証情報も端末内だけ。<a href="privacy.html">プライバシーポリシー</a>参照。</div>
-      </details>
-    </div>
-  </div>
-</section>
-<section id="support" style="background:var(--bg2);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head reveal" style="text-align:center;max-width:none">
-      <div class="kicker">SUPPORT</div>
-      <h2>お困りですか？</h2>
-    </div>
-    <div class="support">
-      <div class="sup reveal">
-        <b>メールサポート</b>
-        <span><a href="mailto:len0day@gmail.com">len0day@gmail.com</a><br>現象 + 時刻 + 端末モデルをお知らせください。診断ログ（アプリ内から書き出し可）を添えるとより早く解決します。</span>
-      </div>
-      <div class="sup reveal">
-        <b>QQ グループ</b>
-        <span><code>1134466057</code><br>フィードバック、配信設定の交流、リリース情報。</span>
-      </div>
-    </div>
-  </div>
-</section>
-<footer>
-  <div class="wrap">
-    <span>© 2026 len0day · PX Remote</span>
-    <span><a href="privacy.html">プライバシーポリシー</a> · サードパーティ製であり Sony Interactive Entertainment とは無関係</span>
-  </div>
-</footer>
+<div class="hero-video"><video src="../assets/video/preview-ja.mp4" poster="../assets/video/poster-ja.jpg" autoplay muted loop playsinline controls></video></div>
+</div></header>
+<div class="metrics"><div class="wrap"><div class="metric"><b>無料</b><span>自宅ネットワーク永久無料</span></div><div class="metric"><b>1080P·60</b><span>HDR ネイティブ配信</span></div><div class="metric"><b>4K / 120Hz</b><span>アップスケール · フレーム生成</span></div><div class="metric"><b>PSN不要</b><span>ワンタップペアリング</span></div></div></div>
+<section id="features"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>3つのエンジンで、操作も画質も完全に</h2><p>接続から映像、すべてのボタンまで。本体をちゃんと遊ぶためのクライアントです。</p></div>
+<div class="bento"><div class="card wide tall reveal"><h3>ローカルで即接続 · PSN不要</h3><p>ローカルネットワーク上の PS5 を自動検出しワンタップでペアリング。PIN も PSN ログインも不要、レストモードからも復帰。</p><ul><li>Tailscale プライベートネットワーク</li><li>ポート転送＋グローバルIP</li><li>PSN インターネット配信、アドレス自動切替</li></ul></div><div class="card reveal"><h3>独占ストリーミング戦略エンジン</h3><p>なし／低遅延／スムーズ／画質をワンタップ切替。自動補正・再接続で高遅延でも滑らかに。</p><ul><li>画質5段階 · インタラクション4段階</li></ul></div><div class="card reveal"><h3>スーパー画質エンジン</h3><p>ネイティブ最大 1080P 60Hz HDR に自社開発の画質強化。適応型アップスケーリングで最大 4K、フレーム生成で最大 120Hz（負荷に応じて調整）。</p><ul><li>540p／720p の低ビットレートでも鮮明</li></ul></div><div class="card wide reveal"><h3>スーパーコントロールエンジン</h3><p>DualSense の機能を余すところなく：触覚、トリガー振動とアダプティブトリガー、タッチパッド、ジャイロ、ライトバー同期、マイク、画面キーボード。</p><ul><li>バーチャルと実機の併用</li><li>キーマッピングとデッドゾーン調整</li><li>機能キーカスタマイズ、サイズ・高さ・間隔調整</li></ul></div><div class="card reveal"><h3>PiP など充実</h3><p>ピクチャ・イン・ピクチャ、スクリーンショット／録画、空間オーディオ、画面比率3モード、iCloud 同期、Game Center 実績、性能 HUD。</p></div><div class="card reveal"><h3>実験機能はプロ版優先</h3><p>共有テクスチャ、共有コマンドバッファ、シームレス切替などはプロ版が優先体験、今後ほかのプランにも開放の可能性。</p></div></div>
+</div></section>
+<section id="duo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>iPhone Duo に完全対応</h2><p>デュアルスクリーンを開けば、上画面にゲーム、下画面がコントローラー。3DS のように PS5 を遊べます。閉じれば外画面ホームと横向き配信、開けば2ペインホームと全画面プレイ。</p></div>
+<div class="duogrid"><figure><img src="../assets/duo/ja/inner-01-stream-portrait.jpg" alt="内画面・縦：上ゲーム、下コントローラー" loading="lazy"><figcaption>内画面・縦：上ゲーム、下コントローラー</figcaption></figure><figure><img src="../assets/duo/ja/outer-01-home.jpg" alt="外画面ホーム" loading="lazy"><figcaption>外画面ホーム</figcaption></figure><figure><img src="../assets/duo/ja/inner-02-stream-landscape.jpg" alt="内画面・横ゲーム" loading="lazy"><figcaption>内画面・横ゲーム</figcaption></figure><figure><img src="../assets/duo/ja/outer-02-stream.jpg" alt="外画面・横ゲーム" loading="lazy"><figcaption>外画面・横ゲーム</figcaption></figure><figure><img src="../assets/duo/ja/inner-03-home.jpg" alt="内画面2ペインホーム" loading="lazy"><figcaption>内画面2ペインホーム</figcaption></figure></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">GALLERY</div><h2>機能ポスター</h2><p>8枚のポスターで PX Remote のすべてが分かります。</p></div>
+<div class="postergrid"><figure><img src="../assets/posters/ja/01-connect.jpg" alt="ローカル即接続" loading="lazy"><figcaption>ローカル即接続</figcaption></figure><figure><img src="../assets/posters/ja/02-free.jpg" alt="自宅無料 · 発売記念" loading="lazy"><figcaption>自宅無料 · 発売記念</figcaption></figure><figure><img src="../assets/posters/ja/03-strategy.jpg" alt="戦略エンジン" loading="lazy"><figcaption>戦略エンジン</figcaption></figure><figure><img src="../assets/posters/ja/04-quality.jpg" alt="スーパー画質エンジン" loading="lazy"><figcaption>スーパー画質エンジン</figcaption></figure><figure><img src="../assets/posters/ja/05-control.jpg" alt="スーパーコントロールエンジン" loading="lazy"><figcaption>スーパーコントロールエンジン</figcaption></figure><figure><img src="../assets/posters/ja/06-more.jpg" alt="PiP など" loading="lazy"><figcaption>PiP など</figcaption></figure><figure><img src="../assets/posters/ja/07-future.jpg" alt="実験機能" loading="lazy"><figcaption>実験機能</figcaption></figure><figure><img src="../assets/posters/ja/08-collection.jpg" alt="機能一覧" loading="lazy"><figcaption>機能一覧</figcaption></figure></div>
+</div></section>
+<section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone・iPad・Mac・Vision Pro 対応</h2><p>一度の購入で自分の Apple デバイスすべてで使えます。要件：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+。</p></div>
+<div class="plat"><div class="pc"><div class="pn">iPhone</div><div class="po">iOS 15.0+</div><div class="pd">メイン形態。縦持ち配信＋バーチャルコントローラー、横持ち全画面。</div></div><div class="pc"><div class="pn">iPad</div><div class="po">iPadOS 15.0+</div><div class="pd">横向き配信に余裕、PiP 対応。</div></div><div class="pc"><div class="pn">Mac</div><div class="po">macOS 12.0+</div><div class="pd">大きなサブ画面として、キーボード／マウス／コントローラー対応。</div></div><div class="pc"><div class="pn">Vision Pro</div><div class="po">visionOS 1.0+</div><div class="pd">没入型の大画面配信。</div></div></div>
+</div></section>
+<section id="guide"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>初めてでも手順どおりに</h2><p>ペアリングと外出先接続、つまずきやすい2つを手順で解説。</p></div>
+<div class="bento"><a class="card" href="pairing.html" style="text-decoration:none"><h3>PS5 のペアリング</h3><p>PIN不要ワンタップ／標準PIN／PSNログインと、つながらない時の確認順</p><div class="more">開く →</div></a><a class="card" href="remote.html" style="text-decoration:none"><h3>外出先から接続</h3><p>Tailscale／ポート転送／PSN直接の比較とポート表</p><div class="more">開く →</div></a><a class="card" href="tiers.html" style="text-decoration:none"><h3>機能とプラン比較</h3><p>各機能がどのプランか、プランごとの具体値</p><div class="more">開く →</div></a></div>
+</div></section>
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">PRICING</div><h2>3プラン買い切り、一度の購入でずっと</h2><p>サブスクリプションなし。自宅ネットワークでは永久無料、まず遊んでから決められます。発売記念価格は今後改定予定です。</p></div>
+<div class="tiers"><div class="tier reveal"><h3>無料版</h3><div class="price"><b>¥0</b> · 自宅ネットワーク永久無料</div><ul><li>ローカル配信は永久無料</li><li>PSN不要ワンタップ · 自動検出</li><li>バーチャルコントローラー · キャプチャ</li></ul></div><div class="tier reveal"><h3>ライト版</h3><div class="price"><b>¥600</b> · 発売記念 · 買い切り</div><ul><li>1080P 60fps + 高ビットレート</li><li>外出先：Tailscale／ポート転送／PSN</li><li>画質強化 · バーチャルパッド調整</li><li>ジャイロ · マイク · 画面キーボード</li></ul></div><div class="tier pro reveal"><h3>プロ版</h3><div class="price"><b>¥1,100</b> · 発売記念 · 1日無料体験つき</div><ul><li>スーパー画質エンジン全機能：HDR／4K／120Hz</li><li>触覚とアダプティブトリガー · ライトバー同期</li><li>空間オーディオ · 自動PiP · iCloud同期</li><li>実験機能を優先体験</li></ul></div></div>
+<p class="tier-note">ライト版はアップグレードパック（¥500）でプロ版へ · Apple ID で購入を復元可能</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FAQ</div><h2>よくある質問</h2></div>
+<div class="faq reveal"><details open><summary>PX Remote はソニー公式ですか？</summary><div class="a">いいえ。サードパーティ製リモートプレイクライアントで、ご自身の PS5 でリモートプレイを有効化する必要があります。ソニー・インタラクティブエンタテインメントとは提携していません。</div></details><details><summary>いつ公開されますか？</summary><div class="a">App Store 審査に提出済みで、承認後に自動公開されます。公開情報は本サイトと QQ グループでお知らせします。</div></details><details><summary>対応デバイスは？</summary><div class="a">iPhone、iPad、Mac、Vision Pro（iOS/iPadOS 15.0+、macOS 12.0+、visionOS 1.0+）、iPhone Duo に完全対応。現在は PS5 のみで、PS4 は未対応です。</div></details><details><summary>価格は？</summary><div class="a">自宅ネットワークでは永久無料。ライト版 ¥600、プロ版 ¥1,100、アップグレード ¥500。発売記念の買い切りでサブスクリプションなし、プロ版は1日無料体験つき。</div></details><details><summary>外出先でも遊べますか？</summary><div class="a">はい。Tailscale、ポート転送、PSN インターネット配信の3方式、アドレス自動切替、レストモードからの復帰に対応。モバイル通信では 720p・5 Mbps で1時間約 2.2 GB です。</div></details><details><summary>データは安全ですか？</summary><div class="a">ユーザーデータを一切収集・保存・アップロードしません。開発者サーバーも追跡・広告 SDK もなく、設定はデバイス内（iCloud 同期時はご自身のプライベート空間）にのみ保存されます。</div></details></div>
+</div></section>
+<section id="support" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal" style="text-align:center;max-width:none"><div class="kicker">SUPPORT</div><h2>お困りですか？</h2></div>
+<div class="support">
+<div class="sup reveal"><b>メールサポート</b><span><a href="mailto:len0day@gmail.com">len0day@gmail.com</a><br>現象＋時刻＋端末モデルをお知らせください。診断ログ（アプリ内から書き出し可）を添えると早く解決します。</span></div>
+<div class="sup reveal"><b>QQ グループ</b><span>QQ 1 <code>1134466057</code> · QQ 2 <code>1138599293</code><br>フィードバック、配信設定の交流、リリース情報。</span></div>
+</div></div></section>
+<footer><div class="wrap">
+<span>© 2026 len0day · PX Remote</span>
+<span><a href="privacy.html">プライバシーポリシー</a> · サードパーティ製クライアント、ソニー・インタラクティブエンタテインメントとは提携していません</span>
+</div></footer>
 <script>
 if(!CSS.supports("animation-timeline: view()")){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -378,5 +253,4 @@ if(!CSS.supports("animation-timeline: view()")){
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 }
 </script>
-</body>
-</html>
+</body></html>

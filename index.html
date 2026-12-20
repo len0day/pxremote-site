@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PX Remote — 把 PS5 装进口袋 · iOS 远程畅玩客户端</title>
-<meta name="description" content="PX Remote：PS5 远程畅玩客户端。局域网低至 1ms，1080p·60 帧串流，MetalFX 超分辨率与 HDR10，DualSense 自适应扳机与震动，画中画后台串流，云唤醒。支持 iPhone / iPad / Mac / Vision Pro。">
+<title>PX Remote — 把 PS5 装进口袋 · 局域网免费畅玩</title>
+<meta name="description" content="PX Remote：PS5 远程畅玩客户端。局域网永久免费、免 PSN 秒连，独家策略引擎，1080P 60Hz HDR 超分至 4K、帧生成至 120Hz，完全适配 iPhone Duo。iPhone / iPad / Mac / Vision Pro。">
 <meta name="theme-color" content="#0a0d16">
 <link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/">
 <link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/">
@@ -176,200 +176,75 @@ footer a{color:var(--sub)}
 .reqs .rm b{color:var(--ink)}
 .reqs .rw{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
   font-size:13.5px;color:var(--warn);line-height:1.65}
+
+.hero-video{justify-self:center;width:min(300px,82vw);border-radius:30px;padding:10px;background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hero-video video{width:100%;display:block;border-radius:22px;aspect-ratio:886/1920;object-fit:cover;background:#000}
+.postergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:34px}
+.postergrid figure{margin:0}.postergrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);transition:transform .25s}
+.postergrid figure:hover img{transform:translateY(-4px)}
+.duogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
+.duogrid figure{margin:0}.duogrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.duogrid figcaption,.postergrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
+.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="PX Remote">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/>
-      </svg>
-      PX Remote
-    </a>
-    <div class="navright">
-      <div class="navlinks"><a href="tiers.html">功能与档位</a>
-        <a href="#features">功能</a><a href="#pricing">买断制定价</a><a href="#guide">教程</a><a href="#faq">常见问题</a><a href="#support">支持</a><a href="privacy.html">隐私</a>
-      </div>
-      <div class="langsw"><a href="./" class="on">中文</a><a href="en/">EN</a><a href="ja/">日本語</a></div>
-    </div>
-  </div>
-</nav>
-<header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><i class="dot"></i>PS5 远程畅玩客户端 · iPhone / iPad / Mac / Vision Pro</span>
-      <h1>把 PS5<br><span class="grad">装进口袋</span></h1>
-      <p class="sub">家用 Wi-Fi、在外面用 4G —— 低至 1ms 的局域网延迟，1080p·60 帧串流，DualSense 全特性。你的主机，随身带。</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:len0day@gmail.com?subject=PX%20Remote%20TestFlight%20%E5%86%85%E6%B5%8B%E7%94%B3%E8%AF%B7">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 12 4l8 8.5M6 10.8V20h12v-9.2"/></svg>
-          加入 TestFlight 内测
-        </a>
-        <a class="btn btn-ghost" href="#features">了解功能</a>
-      </div>
-      <p class="trust">内购走沙盒环境，内测期间不产生实际扣费 · 免费档永久可用</p>
-    </div>
-    <div class="device" aria-hidden="true">
-      <div class="screen">
-        <span class="live"><i class="dot"></i>LIVE · 串流中</span>
-        <div>
-          <div class="title">性能监视器 — PS5 · 局域网</div>
-          <div class="stats" style="margin-top:16px">
-            <div class="stat"><b>1.0<em style="font-size:12px;font-style:normal;color:#7e93b4"> ms</em></b><span>端到端延迟</span></div>
-            <div class="stat"><b>1080p · 60</b><span>分辨率 / 帧率</span></div>
-            <div class="stat"><b>HDR10</b><span>色彩 · BT.2020</span></div>
-            <div class="stat"><b>丢帧 0</b><span>解码 · 送显</span></div>
-          </div>
-          <div style="margin-top:16px" class="bar"><i></i></div>
-        </div>
-        <span style="font-size:11px;color:#5d7395">DualSense 已连接 · 自适应扳机 + 震动</span>
-      </div>
-    </div>
-  </div>
-</header>
-<div class="metrics">
-  <div class="wrap">
-    <div class="metric"><b>1<em>ms</em></b><span>局域网延迟 低至</span></div>
-    <div class="metric"><b>1080p·60</b><span>高帧率串流</span></div>
-    <div class="metric"><b>4K</b><span>MetalFX 超分辨率</span></div>
-    <div class="metric"><b>HDR10</b><span>高动态范围</span></div>
-  </div>
+<nav><div class="wrap">
+<a class="brand" href="#top">PX Remote</a>
+<div class="navright"><div class="navlinks"><a href="#features">功能</a><a href="#duo">iPhone Duo</a><a href="#pricing">定价</a><a href="#guide">教程</a><a href="#faq">常见问题</a><a href="#support">支持</a><a href="privacy.html">隐私政策</a></div>
+<div class="langsw"><a href="" class="on">中文</a><a href="en/" class="">EN</a><a href="ja/" class="">日本語</a></div></div>
+</div></nav>
+<header class="hero" id="top"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">
+<div>
+<span class="eyebrow"><i class="dot"></i>即将上架 App Store · iPhone / iPad / Mac / Vision Pro</span>
+<h1>把 PS5<br><span class='grad'>装进口袋</span></h1>
+<p class="sub">局域网永久免费，免 PSN 一键配对、自动发现秒连。独家策略引擎高延迟也流畅，自研画面增强超分至 4K、帧生成至 120Hz。首发特惠，一次买断，没有订阅。</p>
+<div class="cta"><span class="btn btn-primary" aria-disabled="true">即将上架 App Store</span>
+<a class="btn btn-ghost" href="#features">了解功能</a></div>
+<p class="trust">已提交 App Store 审核，审核通过后自动上架 · 局域网免费档永久可用</p>
 </div>
-<section id="features">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">FEATURES</div>
-      <h2>不是缩水版投屏，<br>是完整的操控与画质</h2>
-      <p>从画面引擎到每颗按键：这是为「把主机玩明白」设计的客户端。</p>
-    </div>
-    <div class="bento">
-      <div class="card wide tall reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 4-5 5 6"/></svg></div>
-        <h3>串流与画质引擎</h3>
-        <p>系统级硬解码，码率与档位可调；进阶画质交给 Metal。</p>
-        <ul><li>720p / 1080p，30 / 60 帧，高码率档</li><li>MetalFX 超分辨率（2K / 4K）+ 锐化 + 插帧</li><li>HDR10 直通（主机与游戏支持时）</li><li>性能自适应 + 实时性能监视器</li></ul>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.2" r="1" fill="currentColor" stroke="none"/></svg></div>
-        <h3>DualSense 全特性</h3>
-        <p>蓝牙直连手柄：自适应扳机、震动、体感映射一路到位；<b>手柄喇叭音效需 USB 有线连接</b>（蓝牙传不了手柄音频）。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10 5.5h4"/><circle cx="12" cy="17.5" r="1.4"/></svg></div>
-        <h3>虚拟手柄</h3>
-        <p>全按键 + 触摸板 + 体感；布局自定义、紧凑按键、悬浮摇杆。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="12.5" height="10" rx="2"/><rect x="9" y="9.5" width="12.5" height="10" rx="2"/></svg></div>
-        <h3>画中画后台串流</h3>
-        <p>最小化成小窗，切出去回消息、看攻略，画面不中断；串流也能嵌在主机卡片里，点画面回全屏。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg></div>
-        <h3>云唤醒</h3>
-        <p>无需同网段，远程把主机叫醒；待机也能连。</p>
-      </div>
-      <div class="card wide reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 0 1 17 0"/><path d="M6.5 12a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.6"/><path d="M12 16v4.5"/></svg></div>
-        <h3>外网连接</h3>
-        <p>Tailscale / 端口转发 / PSN 直连（打洞，<b>实验性 · 仍在开发中</b>）三种路子，加麦克风语音聊天。</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M8 6.5V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8v1.7"/><path d="M12 10v5M9.5 12.5h5"/></svg></div>
-        <h3>截图 / 录像</h3>
-        <p>直录游戏画面，一键存相册，串流结束自动定格可回看。</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="devices"><div class="wrap"><div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone、iPad、Mac、Vision Pro 都能用</h2><p>同一份购买，在你自己的 Apple 设备之间通用。Apple TV 版正在适配中。</p></div><div class="plat"><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M10.5 5.5h3"/></svg>iPhone</div><div class="po">iOS 15+</div><div class="pd">主力形态，竖屏串流 + 虚拟手柄，横屏全屏。</div><span class="badge on">可用</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="16" rx="2.4"/><path d="M10.5 17.5h3"/></svg>iPad</div><div class="po">iPadOS 15+</div><div class="pd">横屏串流 + 虚拟手柄更宽裕，支持画中画。</div><span class="badge on">可用</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Mac</div><div class="po">Apple Silicon</div><div class="pd">以 iPhone/iPad 版运行；接大屏当第二块屏。</div><span class="badge on">可用</span></div><div class="pc"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5c0-1.4 1.1-2.5 2.5-2.5h13C19.9 7 21 8.1 21 9.5v4c0 1.4-1.1 2.5-2.5 2.5h-4.2L12 18.4l-2.3-2.4H5.5C4.1 16 3 14.9 3 13.5z"/></svg>Vision Pro</div><div class="po">visionOS</div><div class="pd">沉浸式大屏串流，戴着也能玩。</div><span class="badge on">可用</span></div><div class="pc soon"><div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6.5" width="19" height="12" rx="2"/><path d="M8 3l4 3.5L16 3"/></svg>Apple TV</div><div class="po">tvOS</div><div class="pd">适配中：串流引擎正在为 tvOS 重新编译。</div><span class="badge soon">适配中</span></div></div><div class="reqs"><div class="rt">系统要求</div><div class="rm"><b>iOS / iPadOS 15.0 及以上可运行</b></div><div class="rm"><b>推荐 iOS 17 或更高</b></div><div class="rw">在 iOS 17 以下版本我们没有做充分测试，可能出现难以预期的兼容性问题（功能缺失、串流不稳或界面异常）。如果你遇到问题，请升级到 17 再反馈。</div></div></div></section>
-<section id="shots"><div class="wrap"><div class="sec-head reveal"><div class="kicker">SCREENSHOTS</div><h2>每一屏都是为「把主机玩明白」做的</h2><p>界面是中文的，不是机翻：串流状态、画质引擎、手柄面板、设置项，都在同一套语言里。</p></div><div class="shotgrid"><figure class="shot"><img src="shots/zh/01-home.png" alt="主机列表 — 在线状态、运行中的游戏，一眼看清" loading="lazy"><figcaption><b>主机列表</b><span>在线状态、运行中的游戏，一眼看清</span></figcaption></figure><figure class="shot"><img src="shots/zh/07-stream.png" alt="串流中 — 性能监视器实时显示延迟、帧率与占用率" loading="lazy"><figcaption><b>串流中</b><span>性能监视器实时显示延迟、帧率与占用率</span></figcaption></figure><figure class="shot"><img src="shots/zh/03-quality.png" alt="画质引擎 — 档位、码率、超分、插帧逐项可调" loading="lazy"><figcaption><b>画质引擎</b><span>档位、码率、超分、插帧逐项可调</span></figcaption></figure><figure class="shot"><img src="shots/zh/04-control.png" alt="手柄面板 — 全按键、触摸板、体感，布局可自定义" loading="lazy"><figcaption><b>手柄面板</b><span>全按键、触摸板、体感，布局可自定义</span></figcaption></figure><figure class="shot"><img src="shots/zh/02-settings.png" alt="设置 — 手感、外观、外网与 iCloud 同步都在一处" loading="lazy"><figcaption><b>设置</b><span>手感、外观、外网与 iCloud 同步都在一处</span></figcaption></figure><figure class="shot"><img src="shots/zh/05-paywall.png" alt="买断档位 — 免费档永久可用，进阶能力一次买断" loading="lazy"><figcaption><b>买断档位</b><span>免费档永久可用，进阶能力一次买断</span></figcaption></figure><figure class="shot"><img src="shots/zh/06-pairing.png" alt="配对向导 — 一键免 PIN，或照抄电视上的 8 位码" loading="lazy"><figcaption><b>配对向导</b><span>一键免 PIN，或照抄电视上的 8 位码</span></figcaption></figure></div></div></section>
-<section id="guide" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>第一次用？照着做就行</h2><p>配对、外网连接这两件最容易卡住的事，写成了逐步的说明。</p></div><div class="bento"><a class="card" href="pairing.html" style="text-decoration:none"><h3>如何配对 PS5</h3><p>免 PIN 一键配对 / 标准 PIN / PSN 登录，外加连不上时的排查顺序</p><div class="more">打开教程 →</div></a><a class="card" href="remote.html" style="text-decoration:none"><h3>如何连外网</h3><p>Tailscale 子网路由 / 端口转发 / PSN 直连，三种方式的取舍与端口表</p><div class="more">打开教程 →</div></a></div></div></section>
-<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">PRICING</div>
-      <h2>三档买断，一次购买永久使用</h2>
-      <p>没有订阅。买断后随 Apple ID 恢复购买；付费前免费档就能在局域网完整串流（30 帧 / 8 Mbps），外网功能需升级。</p>
-    </div>
-    <div class="tiers">
-      <div class="tier reveal">
-        <h3>免费版</h3>
-        <div class="price">¥0 · 永久可用</div>
-        <ul><li>720p / 1080p · 30 帧基础串流</li><li>虚拟手柄（全按键 + 触摸板）</li><li>截图 / 录像 · 串流定格</li><li>免 PSN 登录 · 自动发现主机 · 一键配对</li></ul>
-      </div>
-      <div class="tier reveal">
-        <h3>青春版 Lite</h3>
-        <div class="price">非消耗型买断 · <b>App 内显示价格</b></div>
-        <ul><li>1080p · 60 帧 + 高码率</li><li>画面增强 · 锐利像素 · 画质风格（鲜艳 / 电影）</li><li>外网远程：外网地址 / PSN 互联网 / 云唤醒</li><li>虚拟手柄布局自定义 · 紧凑按键 · 悬浮摇杆</li><li>体感与方向（开关 / 轴向 / 映射 / 反转）· 麦克风 · 主机屏幕键盘</li><li>离开 App 保持串流 · 摇杆死区</li></ul>
-      </div>
-      <div class="tier pro reveal">
-        <span class="tag">完整体验</span>
-        <h3>专业版 Pro</h3>
-        <div class="price">非消耗型买断 · <b>App 内显示价格</b> · 含 1 天免费体验</div>
-        <ul><li>超级画质引擎全部能力：HDR / MetalFX 超分 / 插帧 / 自适应帧生成 / 性能自适应</li><li>分辨率再加 1080p60 HQ · 快捷菜单全屏比例</li><li>触感与扳机：手柄震动 · 手机震动 · 自适应扳机 · 扳机马达模拟 · 手柄喇叭</li><li>实体手柄同步灯条 · 低延迟模式 · 虚拟环绕声 · 自动画中画</li><li>iCloud 同步 · 输入设备映射（键盘 + 手柄）</li><li>实验性专区：增强平滑 / 音频抖动缓冲 / 帧重复</li></ul>
-      </div>
-    </div>
-    <p class="tier-note">已购青春版可购买「升级包」补差价升到专业版 · 降到青春版时你的画质与手感设置会保留，只关闭专业版专属功能；其余变动按对应默认值套用，App 内会弹窗提醒</p>
-    <p style="margin:16px 0 0"><a class="btn" href="tiers.html">想看<b>每一项功能属于哪一档</b>、各档位具体是什么值？→ 功能与档位对比</a></p>
-  </div>
-</section>
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">FAQ</div>
-      <h2>常见问题</h2>
-    </div>
-    <div class="faq reveal">
-      <details open>
-        <summary>PX Remote 是索尼官方软件吗？</summary>
-        <div class="a">不是。它是第三方远程畅玩客户端，需要你拥有自己的 PS5 主机，并自行完成网络条件（同一局域网，或按需配置外网隧道 / 端口转发）。PX Remote 与 Sony Interactive Entertainment 无任何隶属关系。</div>
-      </details>
-      <details>
-        <summary>支持哪些设备？</summary>
-        <div class="a"><b>iPhone、iPad、Mac（Apple Silicon 上跑 iPhone/iPad 版）、Vision Pro</b> 都可用（Vision Pro 为窗口方式运行，非原生 visionOS 适配），Apple TV 版适配中。系统要求 <b>iOS / iPadOS 15.0 及以上</b>，<b>推荐 iOS 17 或更高</b>：17 以下版本我们未做充分测试，可能出现难以预期的兼容性问题（功能缺失、串流不稳、界面异常），遇到问题请先升级到 17 再反馈。手柄为可选：蓝牙直连 DualSense，或使用内置虚拟手柄。</div>
-      </details>
-      <details>
-        <summary>内购怎么收费？可以退款吗？</summary>
-        <div class="a">三个档位均为非消耗型<b>买断</b>（一次购买、永久使用、换机可恢复购买）。TestFlight 内测期间购买走沙盒环境，不会实际扣费。降到青春版时，你的画质与手感设置会保留，只关闭专业版专属功能；其余变动按新档位的默认值套用，App 会弹窗提醒。</div>
-      </details>
-      <details>
-        <summary>在外面（无家用 Wi-Fi）能玩吗？</summary>
-        <div class="a">能。支持 Tailscale 虚拟局域网、路由器端口转发、PSN 互联网直连（打洞，<b>实验性 · 仍在开发中</b>）三种外网方式，并支持云唤醒远程开机（青春版及以上）。</div>
-      </details>
-      <details>
-        <summary>我的数据安全吗？</summary>
-        <div class="a">PX Remote 不收集、不存储、不上传任何用户数据：无开发者服务器、无追踪与广告 SDK，配置与 PSN 凭据默认只保存在设备本地（开启 iCloud 同步后，仅画质偏好与主机列表进入你自己的 iCloud 私有空间，开发者无法读取）。详见<a href="privacy.html">隐私政策</a>。</div>
-      </details>
-    </div>
-  </div>
-</section>
-<section id="support" style="background:var(--bg2);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head reveal" style="text-align:center;max-width:none">
-      <div class="kicker">SUPPORT</div>
-      <h2>遇到问题？</h2>
-    </div>
-    <div class="support">
-      <div class="sup reveal">
-        <b>邮件支持</b>
-        <span><a href="mailto:len0day@gmail.com">len0day@gmail.com</a><br>描述现象 + 时间点 + 设备型号，附诊断日志更快定位（App 内「支持」页可一键导出）。</span>
-      </div>
-      <div class="sup reveal">
-        <b>QQ 群 / 社区</b>
-        <span>群号 <code>1134466057</code><br>反馈、串流参数交流与版本动态。</span>
-      </div>
-    </div>
-  </div>
-</section>
-<footer>
-  <div class="wrap">
-    <span>© 2026 len0day · PX Remote</span>
-    <span><a href="privacy.html">隐私政策</a> · 第三方客户端，与 Sony Interactive Entertainment 无隶属关系</span>
-  </div>
-</footer>
+<div class="hero-video"><video src="assets/video/preview-zh.mp4" poster="assets/video/poster-zh.jpg" autoplay muted loop playsinline controls></video></div>
+</div></header>
+<div class="metrics"><div class="wrap"><div class="metric"><b>免费</b><span>局域网永久免费</span></div><div class="metric"><b>1080P·60</b><span>HDR 原生串流</span></div><div class="metric"><b>4K / 120Hz</b><span>超分 · 帧生成</span></div><div class="metric"><b>免 PSN</b><span>一键配对秒连</span></div></div></div>
+<section id="features"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>三大引擎，完整操控与画质</h2><p>从连接、画面到每颗按键，这是为「把主机玩明白」设计的客户端。</p></div>
+<div class="bento"><div class="card wide tall reveal"><h3>局域网秒连 · 免 PSN</h3><p>自动发现局域网内的 PS5，一键自动配对，免 PIN、免 PSN 登录；配对一次，之后打开即连，主机休眠也能云唤醒。</p><ul><li>Tailscale 私有网络</li><li>路由器端口转发 + 公网 IP</li><li>PSN 互联网打洞，地址自动切换</li></ul></div><div class="card reveal"><h3>独家串流策略引擎</h3><p>无 / 低延迟 / 流畅 / 画质四档一键切换，网络抖动自动纠错补画面、断线自动重连，高延迟依然流畅。</p><ul><li>画质五档 · 交互四档自由组合</li></ul></div><div class="card reveal"><h3>超级画质引擎</h3><p>原生最高 1080P 60Hz HDR，自研画面增强配合策略引擎，自适应超分辨率至 4K、帧生成至 120Hz（按负载调整）。</p><ul><li>540p / 720p 低码率也看得清楚</li></ul></div><div class="card wide reveal"><h3>超级控制引擎</h3><p>DualSense 本事一样不少：触感反馈、扳机振动与自适应扳机、触控板、体感、灯条同步、麦克风、屏幕键盘。</p><ul><li>虚拟 + 实体手柄组合使用</li><li>键位映射与死区可调</li><li>虚拟功能键自定义，大小高度疏密可调</li></ul></div><div class="card reveal"><h3>画中画 · 样样齐全</h3><p>画中画浮窗、内置截图与录像、空间音频虚拟环绕、三种画面比例、iCloud 同步、Game Center 成就、性能 HUD。</p></div><div class="card reveal"><h3>实验性功能优先体验</h3><p>共享纹理、共享命令缓冲、网络切换无感模式等实验性功能由专业版优先体验，后续可能向其他档位开放。</p></div></div>
+</div></section>
+<section id="duo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>完全适配 iPhone Duo</h2><p>展开双屏，上屏看游戏、下屏当手柄，像玩 3DS 一样玩 PS5。合起来是外屏主页与横屏串流，展开是双栏主页与整屏游戏。</p></div>
+<div class="duogrid"><figure><img src="assets/duo/zh/inner-01-stream-portrait.jpg" alt="内屏竖屏：上屏游戏 · 下屏手柄" loading="lazy"><figcaption>内屏竖屏：上屏游戏 · 下屏手柄</figcaption></figure><figure><img src="assets/duo/zh/outer-01-home.jpg" alt="外屏主页" loading="lazy"><figcaption>外屏主页</figcaption></figure><figure><img src="assets/duo/zh/inner-02-stream-landscape.jpg" alt="内屏横屏游戏" loading="lazy"><figcaption>内屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/outer-02-stream.jpg" alt="外屏横屏游戏" loading="lazy"><figcaption>外屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/inner-03-home.jpg" alt="内屏双栏主页" loading="lazy"><figcaption>内屏双栏主页</figcaption></figure></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">GALLERY</div><h2>功能海报</h2><p>八张海报看完 PX Remote 的全部本事。</p></div>
+<div class="postergrid"><figure><img src="assets/posters/zh/01-connect.jpg" alt="局域网秒连" loading="lazy"><figcaption>局域网秒连</figcaption></figure><figure><img src="assets/posters/zh/02-free.jpg" alt="局域网免费 · 首发特惠" loading="lazy"><figcaption>局域网免费 · 首发特惠</figcaption></figure><figure><img src="assets/posters/zh/03-strategy.jpg" alt="串流策略引擎" loading="lazy"><figcaption>串流策略引擎</figcaption></figure><figure><img src="assets/posters/zh/04-quality.jpg" alt="超级画质引擎" loading="lazy"><figcaption>超级画质引擎</figcaption></figure><figure><img src="assets/posters/zh/05-control.jpg" alt="超级控制引擎" loading="lazy"><figcaption>超级控制引擎</figcaption></figure><figure><img src="assets/posters/zh/06-more.jpg" alt="画中画与更多" loading="lazy"><figcaption>画中画与更多</figcaption></figure><figure><img src="assets/posters/zh/07-future.jpg" alt="实验性功能" loading="lazy"><figcaption>实验性功能</figcaption></figure><figure><img src="assets/posters/zh/08-collection.jpg" alt="功能全家福" loading="lazy"><figcaption>功能全家福</figcaption></figure></div>
+</div></section>
+<section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone、iPad、Mac、Vision Pro 都能用</h2><p>同一份购买，在你自己的 Apple 设备之间通用。系统要求：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+。</p></div>
+<div class="plat"><div class="pc"><div class="pn">iPhone</div><div class="po">iOS 15.0+</div><div class="pd">主力形态，竖屏串流 + 虚拟手柄，横屏全屏。</div></div><div class="pc"><div class="pn">iPad</div><div class="po">iPadOS 15.0+</div><div class="pd">横屏串流更宽裕，支持画中画。</div></div><div class="pc"><div class="pn">Mac</div><div class="po">macOS 12.0+</div><div class="pd">大屏当第二块屏，键鼠手柄都顺手。</div></div><div class="pc"><div class="pn">Vision Pro</div><div class="po">visionOS 1.0+</div><div class="pd">沉浸式大屏串流，戴着也能玩。</div></div></div>
+</div></section>
+<section id="guide"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>第一次用？照着做就行</h2><p>配对、外网连接这两件最容易卡住的事，写成了逐步说明。</p></div>
+<div class="bento"><a class="card" href="pairing.html" style="text-decoration:none"><h3>如何配对 PS5</h3><p>免 PIN 一键配对 / 标准 PIN / PSN 登录，外加连不上时的排查顺序</p><div class="more">打开 →</div></a><a class="card" href="remote.html" style="text-decoration:none"><h3>如何连外网</h3><p>Tailscale / 端口转发 / PSN 直连，三种方式的取舍与端口表</p><div class="more">打开 →</div></a><a class="card" href="tiers.html" style="text-decoration:none"><h3>功能与档位对比</h3><p>每一项功能属于哪一档，各档位具体是什么值</p><div class="more">打开 →</div></a></div>
+</div></section>
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">PRICING</div><h2>三档买断，一次购买永久使用</h2><p>没有订阅。局域网串流永久免费，先玩满意了再考虑买断。首发特惠价后续将调整。</p></div>
+<div class="tiers"><div class="tier reveal"><h3>免费版</h3><div class="price"><b>¥0</b> · 局域网永久免费</div><ul><li>局域网串流永久免费</li><li>免 PSN 一键配对 · 自动发现</li><li>虚拟手柄 · 截图录像</li></ul></div><div class="tier reveal"><h3>青春版</h3><div class="price"><b>¥28</b> · 首发特惠 · 一次买断</div><ul><li>1080P 60 帧 + 高码率</li><li>外网远程：Tailscale / 端口转发 / PSN</li><li>画面增强 · 虚拟手柄自定义</li><li>体感 · 麦克风 · 屏幕键盘</li></ul></div><div class="tier pro reveal"><h3>专业版</h3><div class="price"><b>¥48</b> · 首发特惠 · 含 1 天免费体验</div><ul><li>超级画质引擎全部：HDR / 超分 4K / 帧生成 120Hz</li><li>触感与自适应扳机 · 灯条同步</li><li>空间音频 · 自动画中画 · iCloud 同步</li><li>实验性功能优先体验</li></ul></div></div>
+<p class="tier-note">青春版可购买升级包（¥20）升级到专业版 · 买断随 Apple ID 恢复购买</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FAQ</div><h2>常见问题</h2></div>
+<div class="faq reveal"><details open><summary>PX Remote 是索尼官方软件吗？</summary><div class="a">不是。它是第三方远程畅玩客户端，需要你拥有自己的 PS5 并开启遥控游玩。PX Remote 与 Sony Interactive Entertainment 无任何隶属关系。</div></details><details><summary>什么时候上架？</summary><div class="a">已提交 App Store 审核，审核通过后自动上架。上架消息会在 QQ 群和本站同步。</div></details><details><summary>支持哪些设备？</summary><div class="a">iPhone、iPad、Mac、Vision Pro，系统要求 iOS/iPadOS 15.0+、macOS 12.0+、visionOS 1.0+，并完全适配 iPhone Duo。现阶段仅支持 PS5，PS4 暂不在支持范围内。</div></details><details><summary>怎么收费？</summary><div class="a">局域网永久免费。青春版 ¥28、专业版 ¥48、升级包 ¥20，均为首发特惠的一次买断、无订阅，专业版含 1 天免费体验。</div></details><details><summary>在外面能玩吗？</summary><div class="a">能。Tailscale、路由器端口转发、PSN 互联网打洞三种方式任选，地址自动切换，主机待机也能云唤醒。移动网络 720p、5 Mbps 每小时约消耗 2.2 GB 流量。</div></details><details><summary>我的数据安全吗？</summary><div class="a">不收集、不存储、不上传任何用户数据：无开发者服务器、无追踪与广告 SDK，配置只在设备本地（开启 iCloud 同步后仅进入你自己的 iCloud 私有空间）。详见隐私政策。</div></details></div>
+</div></section>
+<section id="support" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head reveal" style="text-align:center;max-width:none"><div class="kicker">SUPPORT</div><h2>遇到问题？</h2></div>
+<div class="support">
+<div class="sup reveal"><b>邮件支持</b><span><a href="mailto:len0day@gmail.com">len0day@gmail.com</a><br>描述现象 + 时间点 + 设备型号，附诊断日志更快定位（App 内「支持」页可一键导出）。</span></div>
+<div class="sup reveal"><b>QQ 群</b><span>QQ 1 <code>1134466057</code> · QQ 2 <code>1138599293</code><br>反馈、串流参数交流与版本动态。</span></div>
+</div></div></section>
+<footer><div class="wrap">
+<span>© 2026 len0day · PX Remote</span>
+<span><a href="privacy.html">隐私政策</a> · 第三方客户端，与 Sony Interactive Entertainment 无隶属关系</span>
+</div></footer>
 <script>
 if(!CSS.supports("animation-timeline: view()")){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -378,5 +253,4 @@ if(!CSS.supports("animation-timeline: view()")){
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 }
 </script>
-</body>
-</html>
+</body></html>
