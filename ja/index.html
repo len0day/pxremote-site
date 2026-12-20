@@ -179,13 +179,65 @@ footer a{color:var(--sub)}
 
 .hero-video{justify-self:center;width:min(300px,82vw);border-radius:30px;padding:10px;background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .hero-video video{width:100%;display:block;border-radius:22px;aspect-ratio:886/1920;object-fit:cover;background:#000}
-.postergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:34px}
-.postergrid figure{margin:0}.postergrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);transition:transform .25s}
-.postergrid figure:hover img{transform:translateY(-4px)}
 .duogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
 .duogrid figure{margin:0}.duogrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
-.duogrid figcaption,.postergrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
-.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+.duogrid figcaption,.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+
+.feat{padding:76px 0;border-top:1px solid var(--line)}
+.feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feat.rev .ftext{order:2}.feat.rev .fvis{order:1}
+@media(max-width:860px){.feat{padding:54px 0}.feat .wrap{grid-template-columns:1fr;gap:34px}.feat.rev .ftext{order:1}.feat.rev .fvis{order:2}}
+.fnum{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--accent2)}
+.feat h2{font-size:clamp(28px,4.2vw,40px);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:12px 0 14px}
+.feat h2 .grad{background:linear-gradient(92deg,var(--ink) 20%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat .fp{color:var(--sub);font-size:16.5px;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font-size:13px;color:var(--ink);border:1px solid #26304a;background:rgba(46,143,255,.07);border-radius:999px;padding:6px 14px}
+.chip b{color:var(--accent2);font-weight:700}
+.flist{list-style:none;margin-top:20px;display:grid;gap:11px}
+.flist li{color:var(--sub);font-size:15px;padding-left:26px;position:relative}
+.flist li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flist b{color:var(--ink)}
+.fvis{position:relative}
+.shotcard{border-radius:22px;border:1px solid #232c42;background:linear-gradient(160deg,#161d2e,#0e1320);padding:12px;box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.shotcard img{width:100%;display:block;border-radius:14px}
+.shotcap{margin-top:12px;font-size:13px;color:#667089;text-align:center}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:26px}
+.fnode{flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 8px}
+.fnode .fi{font-size:24px;line-height:1}
+.fnode b{display:block;margin-top:8px;font-size:14px}
+.fnode span{font-size:12px;color:var(--sub)}
+.farrow{align-self:center;padding:0 7px;color:var(--accent2);font-weight:800}
+.seg{display:flex;background:#0d1220;border:1px solid #26304a;border-radius:14px;padding:5px;gap:5px;margin-top:8px}
+.seg button{flex:1;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14.5px;font-weight:600;padding:11px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--accent),#1f6fe0);color:#fff;box-shadow:0 6px 18px rgba(46,143,255,.35)}
+.segdesc{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:96px}
+.segdesc b{color:var(--accent2)}
+.segdesc p{color:var(--sub);font-size:15px;margin-top:5px}
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid #232c42;box-shadow:0 28px 64px rgba(0,0,0,.5);aspect-ratio:954/576;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.7);transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0a0d16;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;background:rgba(6,9,16,.72);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.ba .tag.l{left:14px;color:var(--accent2)}.ba .tag.r{right:14px;color:#c8d2e4}
+.specrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.spec b{display:block;font-size:clamp(19px,2.6vw,26px);font-weight:800;background:linear-gradient(92deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec span{font-size:12.5px;color:var(--sub)}
+.minigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.minigrid{grid-template-columns:1fr}}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mini img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}
+.mini .mb{padding:18px 20px 20px}
+.mini h3{font-size:17px;margin-bottom:6px}
+.mini p{color:var(--sub);font-size:14.5px}
+.exp-banner{margin-top:44px;border:1px dashed rgba(34,211,238,.45);background:linear-gradient(120deg,rgba(46,143,255,.10),rgba(34,211,238,.05));border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:860px){.exp-banner{grid-template-columns:1fr}}
+.exp-banner h3{font-size:21px;margin-bottom:8px}.exp-banner p{color:var(--sub);font-size:15px}
+.exp-banner img{width:100%;border-radius:14px;border:1px solid #232c42;display:block}
+.protag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0a0d16;background:linear-gradient(92deg,var(--accent2),var(--accent));border-radius:999px;padding:3px 12px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -206,17 +258,46 @@ footer a{color:var(--sub)}
 <div class="hero-video"><video src="../assets/video/preview-ja.mp4" poster="../assets/video/poster-ja.jpg" autoplay muted loop playsinline controls></video></div>
 </div></header>
 <div class="metrics"><div class="wrap"><div class="metric"><b>無料</b><span>自宅ネットワーク永久無料</span></div><div class="metric"><b>1080P·60</b><span>HDR ネイティブ配信</span></div><div class="metric"><b>4K / 120Hz</b><span>アップスケール · フレーム生成</span></div><div class="metric"><b>PSN不要</b><span>ワンタップペアリング</span></div></div></div>
-<section id="features"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>3つのエンジンで、操作も画質も完全に</h2><p>接続から映像、すべてのボタンまで。本体をちゃんと遊ぶためのクライアントです。</p></div>
-<div class="bento"><div class="card wide tall reveal"><h3>ローカルで即接続 · PSN不要</h3><p>ローカルネットワーク上の PS5 を自動検出しワンタップでペアリング。PIN も PSN ログインも不要、レストモードからも復帰。</p><ul><li>Tailscale プライベートネットワーク</li><li>ポート転送＋グローバルIP</li><li>PSN インターネット配信、アドレス自動切替</li></ul></div><div class="card reveal"><h3>独占ストリーミング戦略エンジン</h3><p>なし／低遅延／スムーズ／画質をワンタップ切替。自動補正・再接続で高遅延でも滑らかに。</p><ul><li>画質5段階 · インタラクション4段階</li></ul></div><div class="card reveal"><h3>スーパー画質エンジン</h3><p>ネイティブ最大 1080P 60Hz HDR に自社開発の画質強化。適応型アップスケーリングで最大 4K、フレーム生成で最大 120Hz（負荷に応じて調整）。</p><ul><li>540p／720p の低ビットレートでも鮮明</li></ul></div><div class="card wide reveal"><h3>スーパーコントロールエンジン</h3><p>DualSense の機能を余すところなく：触覚、トリガー振動とアダプティブトリガー、タッチパッド、ジャイロ、ライトバー同期、マイク、画面キーボード。</p><ul><li>バーチャルと実機の併用</li><li>キーマッピングとデッドゾーン調整</li><li>機能キーカスタマイズ、サイズ・高さ・間隔調整</li></ul></div><div class="card reveal"><h3>PiP など充実</h3><p>ピクチャ・イン・ピクチャ、スクリーンショット／録画、空間オーディオ、画面比率3モード、iCloud 同期、Game Center 実績、性能 HUD。</p></div><div class="card reveal"><h3>実験機能はプロ版優先</h3><p>共有テクスチャ、共有コマンドバッファ、シームレス切替などはプロ版が優先体験、今後ほかのプランにも開放の可能性。</p></div></div>
+
+<section id="features" style="padding:76px 0 8px"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>貼り付けではなく、作り込み</h2><p>接続・戦略・画質・操作——すべてアプリの中に。ひとつずつ見ていきましょう。</p></div>
+</div></section>
+<section class="feat" style="border-top:0;padding-top:26px"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">01 · 接続</div><h2>ローカルで即接続、<span class='grad'>PSN不要</span></h2><p class="fp">アプリを開けば自宅ネットワーク上の PS5 を自動検出し、ワンタップでペアリング。PIN も PSN ログインも不要。一度ペアリングすれば次から即接続、レストモードからも復帰。自宅ネットワークの配信は永久無料です。</p><div class="chips"><span class="chip"><b>自動検出</b> LAN</span><span class="chip"><b>ワンタップ</b> PIN不要</span><span class="chip"><b>クラウド復帰</b> レストモード可</span><span class="chip"><b>無料</b> 自宅は永久</span></div><div class="flow"><div class="fnode"><div class="fi">📱</div><b>iPhone</b><span>アプリを開く</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">📡</div><b>自動検出</b><span>LAN スキャン</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">🎮</div><b>PS5</b><span>即ペアリング</span></div></div></div>
+<div class="fvis reveal"><div class="shotcard"><img src="../assets/shots/ja/lan.jpg" alt="自動検出された本体カード（IP / MAC はマスク済み）" loading="lazy"></div><div class="shotcap">自動検出された本体カード（IP / MAC はマスク済み）</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">02 · 戦略エンジン</div><h2>独占ストリーミング戦略、<span class='grad'>高遅延でも滑らか</span></h2><p class="fp">ネットワーク次第で戦略をワンタップ切替。自動補正と再接続に、画質5段階・インタラクション4段階の組み合わせ。タップして試せます：</p>
+<div class="seg" role="tablist"><button type="button" class="" data-t="そのまま配信" data-d="追加処理なしで最低遅延。有線や強い Wi-Fi 向け。">なし</button><button type="button" class="" data-t="反応優先" data-d="操作の追従を最優先。アクションや対戦に。">低遅延</button><button type="button" class="on" data-t="揺れに強い" data-d="自動補正とフレーム調整で、高遅延でも滑らかに。">スムーズ</button><button type="button" class="" data-t="映像優先" data-d="ビットレートと細部を最大限に。ストーリー重視の作品に。">画質</button></div>
+<div class="segdesc"><b>揺れに強い</b><p>自動補正とフレーム調整で、高遅延でも滑らかに。</p></div><div class="chips"><span class="chip"><b>画質</b> 5段階</span><span class="chip"><b>インタラクション</b> 4段階</span><span class="chip"><b>自動再接続</b> 切断復旧</span></div></div>
+<div class="fvis reveal"><div class="shotcard" style="max-width:400px;margin:0 auto"><img src="../assets/shots/ja/quickmenu.jpg" alt="配信中クイックメニュー：戦略／画質／インタラクションを一か所で" loading="lazy"></div><div class="shotcap">配信中クイックメニュー：戦略／画質／インタラクションを一か所で</div></div>
+</div></section>
+<section class="feat"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">03 · 画質エンジン</div><h2>スーパー画質エンジン、<span class='grad'>4K・120Hz まで</span></h2><p class="fp">ネイティブ最大 1080P 60Hz HDR に自社開発の画質強化。適応型アップスケーリングで最大 4K、フレーム生成で最大 120Hz（負荷に応じて調整）。540p／720p でも鮮明。スライダーで比較：</p>
+<div class="specrow"><div class="spec"><b>1080P·60</b><span>HDR ネイティブ</span></div><div class="spec"><b>4K</b><span>適応アップスケール</span></div><div class="spec"><b>120Hz</b><span>フレーム生成（負荷連動）</span></div></div></div>
+<div class="fvis reveal"><div class="ba" style="--split:50%">
+<img src="../assets/shots/ba-raw.jpg" alt="元の映像">
+<img class="top" src="../assets/shots/ba-enhanced.jpg" alt="強化後">
+<span class="tag l">強化後</span><span class="tag r">元の映像</span>
+<div class="bar"></div><div class="knob">⇔</div>
+<input type="range" min="0" max="100" value="50" aria-label="before after">
+</div><div class="shotcap">同じ場面の拡大：左が画質強化、右が元の配信</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">04 · コントロール</div><h2>スーパーコントロール、<span class='grad'>DualSense のすべて</span></h2><p class="fp">実機コントローラーの深い対応に、妥協のないバーチャルパッド。併用もでき、マッピングとデッドゾーンも調整可能。</p>
+<ul class="flist"><li><b>DualSense / MFi 深対応</b>：触覚、トリガー振動とアダプティブトリガー、タッチパッド、ジャイロ、ライトバー同期、マイク、画面キーボード。</li><li><b>バーチャル＋実機の併用</b>：実機で遊びながら、タッチパッドやショートカットはバーチャルキーで。</li><li><b>細かく調整</b>：機能キーのカスタマイズ、パッドのサイズ・高さ・間隔、キーマッピングとデッドゾーン。</li></ul></div>
+<div class="fvis reveal"><div class="shotcard"><img src="../assets/shots/ja/vpad.jpg" alt="バーチャルコントローラー：全ボタン＋タッチパッド、配置自由" loading="lazy"></div><div class="shotcap">バーチャルコントローラー：全ボタン＋タッチパッド、配置自由</div></div>
+</div></section>
+<section class="feat"><div class="wrap" style="display:block">
+<div class="sec-head reveal"><div class="fnum">05 · その他</div><h2 style="font-size:clamp(28px,4.2vw,40px);font-weight:800;margin:12px 0 14px">PiP・iCloud・実績、<span class='grad'>全部入り</span></h2><p>配信まわりの小さなことも、まとめて面倒を見ます。</p></div>
+<div class="minigrid"><div class="mini reveal"><img src="../assets/shots/ja/pip.jpg" alt="ピクチャ・イン・ピクチャ" loading="lazy"><div class="mb"><h3>ピクチャ・イン・ピクチャ</h3><p>小窓にしてメッセージや攻略を見ても映像は途切れません。自動PiPと空間オーディオも。</p></div></div><div class="mini reveal"><img src="../assets/shots/ja/icloud.jpg" alt="iCloud 同期" loading="lazy"><div class="mb"><h3>iCloud 同期</h3><p>画質設定と本体リストをご自身の iCloud プライベート空間へ同期。機種変更でも再設定不要。</p></div></div><div class="mini reveal"><img src="../assets/shots/ja/gamecenter.jpg" alt="Game Center 実績" loading="lazy"><div class="mb"><h3>Game Center 実績</h3><p>初ペアリング、初配信、プロ版へのアップグレード——実績バナーが配信中に表示。</p></div></div></div>
+<p class="reveal" style="margin-top:22px;color:var(--sub);font-size:15px">スクリーンショット／録画内蔵 · 画面比率3モード · 性能 HUD · 写真へ保存</p>
+<div class="exp-banner reveal"><div><span class="protag">プロ版優先</span><h3>実験機能はプロ版が先行体験</h3><p>共有テクスチャ、共有コマンドバッファ、シームレス切替——新技術はまずプロ版で検証し、今後ほかのプランにも開放の可能性があります。</p></div>
+<img src="../assets/shots/ja/experimental.jpg" alt="実験機能はプロ版が先行体験" loading="lazy"></div>
 </div></section>
 <section id="duo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>iPhone Duo に完全対応</h2><p>デュアルスクリーンを開けば、上画面にゲーム、下画面がコントローラー。3DS のように PS5 を遊べます。閉じれば外画面ホームと横向き配信、開けば2ペインホームと全画面プレイ。</p></div>
 <div class="duogrid"><figure><img src="../assets/duo/ja/inner-01-stream-portrait.jpg" alt="内画面・縦：上ゲーム、下コントローラー" loading="lazy"><figcaption>内画面・縦：上ゲーム、下コントローラー</figcaption></figure><figure><img src="../assets/duo/ja/outer-01-home.jpg" alt="外画面ホーム" loading="lazy"><figcaption>外画面ホーム</figcaption></figure><figure><img src="../assets/duo/ja/inner-02-stream-landscape.jpg" alt="内画面・横ゲーム" loading="lazy"><figcaption>内画面・横ゲーム</figcaption></figure><figure><img src="../assets/duo/ja/outer-02-stream.jpg" alt="外画面・横ゲーム" loading="lazy"><figcaption>外画面・横ゲーム</figcaption></figure><figure><img src="../assets/duo/ja/inner-03-home.jpg" alt="内画面2ペインホーム" loading="lazy"><figcaption>内画面2ペインホーム</figcaption></figure></div>
-</div></section>
-<section id="gallery"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">GALLERY</div><h2>機能ポスター</h2><p>8枚のポスターで PX Remote のすべてが分かります。</p></div>
-<div class="postergrid"><figure><img src="../assets/posters/ja/01-connect.jpg" alt="ローカル即接続" loading="lazy"><figcaption>ローカル即接続</figcaption></figure><figure><img src="../assets/posters/ja/02-free.jpg" alt="自宅無料 · 発売記念" loading="lazy"><figcaption>自宅無料 · 発売記念</figcaption></figure><figure><img src="../assets/posters/ja/03-strategy.jpg" alt="戦略エンジン" loading="lazy"><figcaption>戦略エンジン</figcaption></figure><figure><img src="../assets/posters/ja/04-quality.jpg" alt="スーパー画質エンジン" loading="lazy"><figcaption>スーパー画質エンジン</figcaption></figure><figure><img src="../assets/posters/ja/05-control.jpg" alt="スーパーコントロールエンジン" loading="lazy"><figcaption>スーパーコントロールエンジン</figcaption></figure><figure><img src="../assets/posters/ja/06-more.jpg" alt="PiP など" loading="lazy"><figcaption>PiP など</figcaption></figure><figure><img src="../assets/posters/ja/07-future.jpg" alt="実験機能" loading="lazy"><figcaption>実験機能</figcaption></figure><figure><img src="../assets/posters/ja/08-collection.jpg" alt="機能一覧" loading="lazy"><figcaption>機能一覧</figcaption></figure></div>
 </div></section>
 <section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone・iPad・Mac・Vision Pro 対応</h2><p>一度の購入で自分の Apple デバイスすべてで使えます。要件：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+。</p></div>
@@ -252,5 +333,19 @@ if(!CSS.supports("animation-timeline: view()")){
   })},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 }
+</script>
+
+<script>
+document.querySelectorAll(".seg").forEach(function(seg){
+  var desc=seg.parentElement.querySelector(".segdesc");
+  seg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+    seg.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    desc.innerHTML="<b>"+b.dataset.t+"</b><p>"+b.dataset.d+"</p>";
+  })});
+});
+document.querySelectorAll(".ba input").forEach(function(r){
+  r.addEventListener("input",function(){r.parentElement.style.setProperty("--split",r.value+"%")});
+});
 </script>
 </body></html>

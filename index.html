@@ -179,13 +179,65 @@ footer a{color:var(--sub)}
 
 .hero-video{justify-self:center;width:min(300px,82vw);border-radius:30px;padding:10px;background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .hero-video video{width:100%;display:block;border-radius:22px;aspect-ratio:886/1920;object-fit:cover;background:#000}
-.postergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:34px}
-.postergrid figure{margin:0}.postergrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);transition:transform .25s}
-.postergrid figure:hover img{transform:translateY(-4px)}
 .duogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
 .duogrid figure{margin:0}.duogrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
-.duogrid figcaption,.postergrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
-.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+.duogrid figcaption,.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+
+.feat{padding:76px 0;border-top:1px solid var(--line)}
+.feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feat.rev .ftext{order:2}.feat.rev .fvis{order:1}
+@media(max-width:860px){.feat{padding:54px 0}.feat .wrap{grid-template-columns:1fr;gap:34px}.feat.rev .ftext{order:1}.feat.rev .fvis{order:2}}
+.fnum{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--accent2)}
+.feat h2{font-size:clamp(28px,4.2vw,40px);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:12px 0 14px}
+.feat h2 .grad{background:linear-gradient(92deg,var(--ink) 20%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat .fp{color:var(--sub);font-size:16.5px;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font-size:13px;color:var(--ink);border:1px solid #26304a;background:rgba(46,143,255,.07);border-radius:999px;padding:6px 14px}
+.chip b{color:var(--accent2);font-weight:700}
+.flist{list-style:none;margin-top:20px;display:grid;gap:11px}
+.flist li{color:var(--sub);font-size:15px;padding-left:26px;position:relative}
+.flist li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flist b{color:var(--ink)}
+.fvis{position:relative}
+.shotcard{border-radius:22px;border:1px solid #232c42;background:linear-gradient(160deg,#161d2e,#0e1320);padding:12px;box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.shotcard img{width:100%;display:block;border-radius:14px}
+.shotcap{margin-top:12px;font-size:13px;color:#667089;text-align:center}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:26px}
+.fnode{flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 8px}
+.fnode .fi{font-size:24px;line-height:1}
+.fnode b{display:block;margin-top:8px;font-size:14px}
+.fnode span{font-size:12px;color:var(--sub)}
+.farrow{align-self:center;padding:0 7px;color:var(--accent2);font-weight:800}
+.seg{display:flex;background:#0d1220;border:1px solid #26304a;border-radius:14px;padding:5px;gap:5px;margin-top:8px}
+.seg button{flex:1;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14.5px;font-weight:600;padding:11px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--accent),#1f6fe0);color:#fff;box-shadow:0 6px 18px rgba(46,143,255,.35)}
+.segdesc{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:96px}
+.segdesc b{color:var(--accent2)}
+.segdesc p{color:var(--sub);font-size:15px;margin-top:5px}
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid #232c42;box-shadow:0 28px 64px rgba(0,0,0,.5);aspect-ratio:954/576;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.7);transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0a0d16;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;background:rgba(6,9,16,.72);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.ba .tag.l{left:14px;color:var(--accent2)}.ba .tag.r{right:14px;color:#c8d2e4}
+.specrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.spec b{display:block;font-size:clamp(19px,2.6vw,26px);font-weight:800;background:linear-gradient(92deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec span{font-size:12.5px;color:var(--sub)}
+.minigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.minigrid{grid-template-columns:1fr}}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mini img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}
+.mini .mb{padding:18px 20px 20px}
+.mini h3{font-size:17px;margin-bottom:6px}
+.mini p{color:var(--sub);font-size:14.5px}
+.exp-banner{margin-top:44px;border:1px dashed rgba(34,211,238,.45);background:linear-gradient(120deg,rgba(46,143,255,.10),rgba(34,211,238,.05));border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:860px){.exp-banner{grid-template-columns:1fr}}
+.exp-banner h3{font-size:21px;margin-bottom:8px}.exp-banner p{color:var(--sub);font-size:15px}
+.exp-banner img{width:100%;border-radius:14px;border:1px solid #232c42;display:block}
+.protag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0a0d16;background:linear-gradient(92deg,var(--accent2),var(--accent));border-radius:999px;padding:3px 12px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -206,17 +258,46 @@ footer a{color:var(--sub)}
 <div class="hero-video"><video src="assets/video/preview-zh.mp4" poster="assets/video/poster-zh.jpg" autoplay muted loop playsinline controls></video></div>
 </div></header>
 <div class="metrics"><div class="wrap"><div class="metric"><b>免费</b><span>局域网永久免费</span></div><div class="metric"><b>1080P·60</b><span>HDR 原生串流</span></div><div class="metric"><b>4K / 120Hz</b><span>超分 · 帧生成</span></div><div class="metric"><b>免 PSN</b><span>一键配对秒连</span></div></div></div>
-<section id="features"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>三大引擎，完整操控与画质</h2><p>从连接、画面到每颗按键，这是为「把主机玩明白」设计的客户端。</p></div>
-<div class="bento"><div class="card wide tall reveal"><h3>局域网秒连 · 免 PSN</h3><p>自动发现局域网内的 PS5，一键自动配对，免 PIN、免 PSN 登录；配对一次，之后打开即连，主机休眠也能云唤醒。</p><ul><li>Tailscale 私有网络</li><li>路由器端口转发 + 公网 IP</li><li>PSN 互联网打洞，地址自动切换</li></ul></div><div class="card reveal"><h3>独家串流策略引擎</h3><p>无 / 低延迟 / 流畅 / 画质四档一键切换，网络抖动自动纠错补画面、断线自动重连，高延迟依然流畅。</p><ul><li>画质五档 · 交互四档自由组合</li></ul></div><div class="card reveal"><h3>超级画质引擎</h3><p>原生最高 1080P 60Hz HDR，自研画面增强配合策略引擎，自适应超分辨率至 4K、帧生成至 120Hz（按负载调整）。</p><ul><li>540p / 720p 低码率也看得清楚</li></ul></div><div class="card wide reveal"><h3>超级控制引擎</h3><p>DualSense 本事一样不少：触感反馈、扳机振动与自适应扳机、触控板、体感、灯条同步、麦克风、屏幕键盘。</p><ul><li>虚拟 + 实体手柄组合使用</li><li>键位映射与死区可调</li><li>虚拟功能键自定义，大小高度疏密可调</li></ul></div><div class="card reveal"><h3>画中画 · 样样齐全</h3><p>画中画浮窗、内置截图与录像、空间音频虚拟环绕、三种画面比例、iCloud 同步、Game Center 成就、性能 HUD。</p></div><div class="card reveal"><h3>实验性功能优先体验</h3><p>共享纹理、共享命令缓冲、网络切换无感模式等实验性功能由专业版优先体验，后续可能向其他档位开放。</p></div></div>
+
+<section id="features" style="padding:76px 0 8px"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>不是贴图，是真本事</h2><p>连接、策略、画质、控制——每一项都做进了 App 里，下面逐项拆开看。</p></div>
+</div></section>
+<section class="feat" style="border-top:0;padding-top:26px"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">01 · 连接</div><h2>局域网秒连，<span class='grad'>免 PSN</span></h2><p class="fp">打开 App 自动发现局域网内的 PS5，一键自动配对——免 PIN、免 PSN 登录。配对一次，之后打开即连；主机休眠也能云唤醒。局域网串流永久免费。</p><div class="chips"><span class="chip"><b>自动发现</b> LAN</span><span class="chip"><b>一键配对</b> 免 PIN</span><span class="chip"><b>云唤醒</b> 待机可连</span><span class="chip"><b>免费</b> 局域网永久</span></div><div class="flow"><div class="fnode"><div class="fi">📱</div><b>iPhone</b><span>打开 App</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">📡</div><b>自动发现</b><span>局域网扫描</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">🎮</div><b>PS5</b><span>一键配对秒连</span></div></div></div>
+<div class="fvis reveal"><div class="shotcard"><img src="assets/shots/zh/lan.jpg" alt="局域网自动发现主机卡片（IP / MAC 已打码）" loading="lazy"></div><div class="shotcap">局域网自动发现主机卡片（IP / MAC 已打码）</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">02 · 策略引擎</div><h2>独家串流策略引擎，<span class='grad'>高延迟也流畅</span></h2><p class="fp">网络状况千变万化，策略一键切换：纠错补画面、断线自动重连。再叠加画质五档与交互四档，自由组合出你的手感。点一点试试：</p>
+<div class="seg" role="tablist"><button type="button" class="" data-t="直通原始串流" data-d="不做额外处理，延迟最低，适合局域网有线/强 Wi-Fi。">无</button><button type="button" class="" data-t="响应优先" data-d="优先保证操作跟手，竞技与动作游戏首选。">低延迟</button><button type="button" class="on" data-t="抖动克星" data-d="网络抖动时自动纠错补画面、平滑帧节奏，高延迟依然顺滑。">流畅</button><button type="button" class="" data-t="画面优先" data-d="码率与细节拉满，适合剧情与画面党慢慢品。">画质</button></div>
+<div class="segdesc"><b>抖动克星</b><p>网络抖动时自动纠错补画面、平滑帧节奏，高延迟依然顺滑。</p></div><div class="chips"><span class="chip"><b>画质</b> 五档</span><span class="chip"><b>交互</b> 四档</span><span class="chip"><b>自动重连</b> 断线恢复</span></div></div>
+<div class="fvis reveal"><div class="shotcard" style="max-width:400px;margin:0 auto"><img src="assets/shots/zh/quickmenu.jpg" alt="串流中快捷菜单：策略 / 画质 / 交互一处切换" loading="lazy"></div><div class="shotcap">串流中快捷菜单：策略 / 画质 / 交互一处切换</div></div>
+</div></section>
+<section class="feat"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">03 · 画质引擎</div><h2>超级画质引擎，<span class='grad'>超分 4K · 帧生成 120Hz</span></h2><p class="fp">原生最高 1080P 60Hz HDR，自研画面增强配合策略引擎：自适应超分辨率至 4K、帧生成至 120Hz（按负载调整）。540p / 720p 低码率也看得清楚。拖动滑杆对比增强前后：</p>
+<div class="specrow"><div class="spec"><b>1080P·60</b><span>原生 HDR 串流</span></div><div class="spec"><b>4K</b><span>自适应超分辨率</span></div><div class="spec"><b>120Hz</b><span>帧生成（按负载）</span></div></div></div>
+<div class="fvis reveal"><div class="ba" style="--split:50%">
+<img src="assets/shots/ba-raw.jpg" alt="原始画面">
+<img class="top" src="assets/shots/ba-enhanced.jpg" alt="增强后">
+<span class="tag l">增强后</span><span class="tag r">原始画面</span>
+<div class="bar"></div><div class="knob">⇔</div>
+<input type="range" min="0" max="100" value="50" aria-label="before after">
+</div><div class="shotcap">同一画面局部放大：左为画面增强，右为原始串流</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">04 · 控制引擎</div><h2>超级控制引擎，<span class='grad'>DualSense 本事全保留</span></h2><p class="fp">实体手柄深度适配，虚拟手柄也不将就——两者还能组合使用，键位映射与死区都可调。</p>
+<ul class="flist"><li><b>DualSense / MFi 深度适配</b>：触感反馈、扳机振动与自适应扳机、触控板、体感、灯条同步、麦克风、屏幕键盘。</li><li><b>虚拟 + 实体组合</b>：实体手柄玩游戏，虚拟功能键补触控板与快捷键，互不打架。</li><li><b>随手调</b>：虚拟功能键自定义，虚拟手柄大小、高度、疏密可调；键位映射与摇杆死区在交互选择器里完成。</li></ul></div>
+<div class="fvis reveal"><div class="shotcard"><img src="assets/shots/zh/vpad.jpg" alt="虚拟手柄：全按键 + 触控板，布局可自定义" loading="lazy"></div><div class="shotcap">虚拟手柄：全按键 + 触控板，布局可自定义</div></div>
+</div></section>
+<section class="feat"><div class="wrap" style="display:block">
+<div class="sec-head reveal"><div class="fnum">05 · 更多</div><h2 style="font-size:clamp(28px,4.2vw,40px);font-weight:800;margin:12px 0 14px">画中画、iCloud、成就，<span class='grad'>样样齐全</span></h2><p>串流之外的小事，也都替你想好了。</p></div>
+<div class="minigrid"><div class="mini reveal"><img src="assets/shots/zh/pip.jpg" alt="画中画浮窗" loading="lazy"><div class="mb"><h3>画中画浮窗</h3><p>最小化成小窗回消息、看攻略，画面不中断；自动画中画与空间音频虚拟环绕。</p></div></div><div class="mini reveal"><img src="assets/shots/zh/icloud.jpg" alt="iCloud 同步" loading="lazy"><div class="mb"><h3>iCloud 同步</h3><p>画质偏好与主机列表同步到你自己的 iCloud 私有空间，换机不重配。</p></div></div><div class="mini reveal"><img src="assets/shots/zh/gamecenter.jpg" alt="Game Center 成就" loading="lazy"><div class="mb"><h3>Game Center 成就</h3><p>首次配对、首次串流、升级专业版——成就气泡在串流中弹出。</p></div></div></div>
+<p class="reveal" style="margin-top:22px;color:var(--sub);font-size:15px">内置截图与录像 · 三种画面比例 · 性能 HUD · 截图一键存相册</p>
+<div class="exp-banner reveal"><div><span class="protag">PRO 优先</span><h3>实验性功能，专业版先体验</h3><p>共享纹理、共享命令缓冲、网络切换无感模式……新技术先在专业版落地验证，后续可能向其他档位开放。</p></div>
+<img src="assets/shots/zh/experimental.jpg" alt="实验性功能，专业版先体验" loading="lazy"></div>
 </div></section>
 <section id="duo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>完全适配 iPhone Duo</h2><p>展开双屏，上屏看游戏、下屏当手柄，像玩 3DS 一样玩 PS5。合起来是外屏主页与横屏串流，展开是双栏主页与整屏游戏。</p></div>
 <div class="duogrid"><figure><img src="assets/duo/zh/inner-01-stream-portrait.jpg" alt="内屏竖屏：上屏游戏 · 下屏手柄" loading="lazy"><figcaption>内屏竖屏：上屏游戏 · 下屏手柄</figcaption></figure><figure><img src="assets/duo/zh/outer-01-home.jpg" alt="外屏主页" loading="lazy"><figcaption>外屏主页</figcaption></figure><figure><img src="assets/duo/zh/inner-02-stream-landscape.jpg" alt="内屏横屏游戏" loading="lazy"><figcaption>内屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/outer-02-stream.jpg" alt="外屏横屏游戏" loading="lazy"><figcaption>外屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/inner-03-home.jpg" alt="内屏双栏主页" loading="lazy"><figcaption>内屏双栏主页</figcaption></figure></div>
-</div></section>
-<section id="gallery"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">GALLERY</div><h2>功能海报</h2><p>八张海报看完 PX Remote 的全部本事。</p></div>
-<div class="postergrid"><figure><img src="assets/posters/zh/01-connect.jpg" alt="局域网秒连" loading="lazy"><figcaption>局域网秒连</figcaption></figure><figure><img src="assets/posters/zh/02-free.jpg" alt="局域网免费 · 首发特惠" loading="lazy"><figcaption>局域网免费 · 首发特惠</figcaption></figure><figure><img src="assets/posters/zh/03-strategy.jpg" alt="串流策略引擎" loading="lazy"><figcaption>串流策略引擎</figcaption></figure><figure><img src="assets/posters/zh/04-quality.jpg" alt="超级画质引擎" loading="lazy"><figcaption>超级画质引擎</figcaption></figure><figure><img src="assets/posters/zh/05-control.jpg" alt="超级控制引擎" loading="lazy"><figcaption>超级控制引擎</figcaption></figure><figure><img src="assets/posters/zh/06-more.jpg" alt="画中画与更多" loading="lazy"><figcaption>画中画与更多</figcaption></figure><figure><img src="assets/posters/zh/07-future.jpg" alt="实验性功能" loading="lazy"><figcaption>实验性功能</figcaption></figure><figure><img src="assets/posters/zh/08-collection.jpg" alt="功能全家福" loading="lazy"><figcaption>功能全家福</figcaption></figure></div>
 </div></section>
 <section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone、iPad、Mac、Vision Pro 都能用</h2><p>同一份购买，在你自己的 Apple 设备之间通用。系统要求：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+。</p></div>
@@ -252,5 +333,19 @@ if(!CSS.supports("animation-timeline: view()")){
   })},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 }
+</script>
+
+<script>
+document.querySelectorAll(".seg").forEach(function(seg){
+  var desc=seg.parentElement.querySelector(".segdesc");
+  seg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+    seg.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    desc.innerHTML="<b>"+b.dataset.t+"</b><p>"+b.dataset.d+"</p>";
+  })});
+});
+document.querySelectorAll(".ba input").forEach(function(r){
+  r.addEventListener("input",function(){r.parentElement.style.setProperty("--split",r.value+"%")});
+});
 </script>
 </body></html>

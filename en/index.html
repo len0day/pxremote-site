@@ -179,13 +179,65 @@ footer a{color:var(--sub)}
 
 .hero-video{justify-self:center;width:min(300px,82vw);border-radius:30px;padding:10px;background:linear-gradient(160deg,#1a2133,#0f1421);border:1px solid #232c42;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .hero-video video{width:100%;display:block;border-radius:22px;aspect-ratio:886/1920;object-fit:cover;background:#000}
-.postergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:34px}
-.postergrid figure{margin:0}.postergrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);transition:transform .25s}
-.postergrid figure:hover img{transform:translateY(-4px)}
 .duogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:30px}
 .duogrid figure{margin:0}.duogrid img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
-.duogrid figcaption,.postergrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
-.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+.duogrid figcaption,.soon-note{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent2);border:1px dashed rgba(34,211,238,.4);border-radius:999px;padding:5px 14px}
+
+.feat{padding:76px 0;border-top:1px solid var(--line)}
+.feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feat.rev .ftext{order:2}.feat.rev .fvis{order:1}
+@media(max-width:860px){.feat{padding:54px 0}.feat .wrap{grid-template-columns:1fr;gap:34px}.feat.rev .ftext{order:1}.feat.rev .fvis{order:2}}
+.fnum{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--accent2)}
+.feat h2{font-size:clamp(28px,4.2vw,40px);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:12px 0 14px}
+.feat h2 .grad{background:linear-gradient(92deg,var(--ink) 20%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat .fp{color:var(--sub);font-size:16.5px;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font-size:13px;color:var(--ink);border:1px solid #26304a;background:rgba(46,143,255,.07);border-radius:999px;padding:6px 14px}
+.chip b{color:var(--accent2);font-weight:700}
+.flist{list-style:none;margin-top:20px;display:grid;gap:11px}
+.flist li{color:var(--sub);font-size:15px;padding-left:26px;position:relative}
+.flist li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.flist b{color:var(--ink)}
+.fvis{position:relative}
+.shotcard{border-radius:22px;border:1px solid #232c42;background:linear-gradient(160deg,#161d2e,#0e1320);padding:12px;box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.shotcard img{width:100%;display:block;border-radius:14px}
+.shotcap{margin-top:12px;font-size:13px;color:#667089;text-align:center}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:26px}
+.fnode{flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 8px}
+.fnode .fi{font-size:24px;line-height:1}
+.fnode b{display:block;margin-top:8px;font-size:14px}
+.fnode span{font-size:12px;color:var(--sub)}
+.farrow{align-self:center;padding:0 7px;color:var(--accent2);font-weight:800}
+.seg{display:flex;background:#0d1220;border:1px solid #26304a;border-radius:14px;padding:5px;gap:5px;margin-top:8px}
+.seg button{flex:1;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14.5px;font-weight:600;padding:11px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--accent),#1f6fe0);color:#fff;box-shadow:0 6px 18px rgba(46,143,255,.35)}
+.segdesc{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:96px}
+.segdesc b{color:var(--accent2)}
+.segdesc p{color:var(--sub);font-size:15px;margin-top:5px}
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid #232c42;box-shadow:0 28px 64px rgba(0,0,0,.5);aspect-ratio:954/576;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.7);transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0a0d16;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;background:rgba(6,9,16,.72);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.ba .tag.l{left:14px;color:var(--accent2)}.ba .tag.r{right:14px;color:#c8d2e4}
+.specrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.spec b{display:block;font-size:clamp(19px,2.6vw,26px);font-weight:800;background:linear-gradient(92deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec span{font-size:12.5px;color:var(--sub)}
+.minigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.minigrid{grid-template-columns:1fr}}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mini img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}
+.mini .mb{padding:18px 20px 20px}
+.mini h3{font-size:17px;margin-bottom:6px}
+.mini p{color:var(--sub);font-size:14.5px}
+.exp-banner{margin-top:44px;border:1px dashed rgba(34,211,238,.45);background:linear-gradient(120deg,rgba(46,143,255,.10),rgba(34,211,238,.05));border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:860px){.exp-banner{grid-template-columns:1fr}}
+.exp-banner h3{font-size:21px;margin-bottom:8px}.exp-banner p{color:var(--sub);font-size:15px}
+.exp-banner img{width:100%;border-radius:14px;border:1px solid #232c42;display:block}
+.protag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0a0d16;background:linear-gradient(92deg,var(--accent2),var(--accent));border-radius:999px;padding:3px 12px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -206,17 +258,46 @@ footer a{color:var(--sub)}
 <div class="hero-video"><video src="../assets/video/preview-en.mp4" poster="../assets/video/poster-en.jpg" autoplay muted loop playsinline controls></video></div>
 </div></header>
 <div class="metrics"><div class="wrap"><div class="metric"><b>Free</b><span>Forever on LAN</span></div><div class="metric"><b>1080P·60</b><span>Native HDR streaming</span></div><div class="metric"><b>4K / 120Hz</b><span>Upscaling · frame gen</span></div><div class="metric"><b>No PSN</b><span>One-tap pairing</span></div></div></div>
-<section id="features"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>Three engines, complete control and picture</h2><p>From connection to picture to every button — built to play your console properly.</p></div>
-<div class="bento"><div class="card wide tall reveal"><h3>Instant LAN · No PSN</h3><p>Auto-discovers your PS5 with one-tap pairing — no PIN, no PSN sign-in. Pair once, connect instantly, wake from rest mode.</p><ul><li>Tailscale private network</li><li>Port forwarding + public IP</li><li>PSN internet streaming, auto address switching</li></ul></div><div class="card reveal"><h3>Exclusive strategy engine</h3><p>None / Low latency / Smooth / Quality in one tap, with auto error correction and reconnection — smooth even at high latency.</p><ul><li>5 quality levels · 4 interaction levels</li></ul></div><div class="card reveal"><h3>Super quality engine</h3><p>Native up to 1080P 60Hz HDR with self-developed enhancement: adaptive upscaling to 4K and frame generation to 120Hz (load-adjusted).</p><ul><li>Clear even at 540p / 720p bitrates</li></ul></div><div class="card wide reveal"><h3>Super control engine</h3><p>Everything DualSense can do: haptics, trigger vibration and adaptive triggers, touchpad, gyro, light-bar sync, mic, on-screen keyboard.</p><ul><li>Virtual + physical controllers together</li><li>Key mapping and dead-zone tuning</li><li>Customizable virtual keys, size/height/spacing</li></ul></div><div class="card reveal"><h3>PiP & more</h3><p>Floating picture-in-picture, built-in screenshot/recording, spatial-audio surround, three aspect modes, iCloud sync, Game Center achievements, performance HUD.</p></div><div class="card reveal"><h3>Experimental, Pro first</h3><p>Shared texture, shared command buffer, seamless network switching and more — Pro users first, may open to other tiers later.</p></div></div>
+
+<section id="features" style="padding:76px 0 8px"><div class="wrap">
+<div class="sec-head reveal"><div class="kicker">FEATURES</div><h2>Built in, not pasted on</h2><p>Connection, strategy, picture, control — every piece lives inside the app. Here's each one, up close.</p></div>
+</div></section>
+<section class="feat" style="border-top:0;padding-top:26px"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">01 · CONNECTION</div><h2>Instant on LAN, <span class='grad'>no PSN</span></h2><p class="fp">Open the app and your PS5 is auto-discovered on the home network, paired in one tap — no PIN, no PSN sign-in. Pair once, connect instantly ever after; cloud wake works from rest mode. LAN streaming is free forever.</p><div class="chips"><span class="chip"><b>Auto-discovery</b> LAN</span><span class="chip"><b>One-tap pairing</b> no PIN</span><span class="chip"><b>Cloud wake</b> from rest mode</span><span class="chip"><b>Free</b> forever on LAN</span></div><div class="flow"><div class="fnode"><div class="fi">📱</div><b>iPhone</b><span>open the app</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">📡</div><b>Auto-discover</b><span>LAN scan</span></div><div class="farrow">→</div><div class="fnode"><div class="fi">🎮</div><b>PS5</b><span>paired & playing</span></div></div></div>
+<div class="fvis reveal"><div class="shotcard"><img src="../assets/shots/en/lan.jpg" alt="Auto-discovered console card (IP / MAC masked)" loading="lazy"></div><div class="shotcap">Auto-discovered console card (IP / MAC masked)</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">02 · STRATEGY ENGINE</div><h2>Exclusive strategy engine, <span class='grad'>smooth at high latency</span></h2><p class="fp">Networks vary; switch strategy in one tap — error correction fills gaps, reconnection is automatic. Combine with 5 quality levels and 4 interaction levels. Try it:</p>
+<div class="seg" role="tablist"><button type="button" class="" data-t="Raw passthrough" data-d="No extra processing, lowest latency — for wired or strong Wi-Fi at home.">None</button><button type="button" class="" data-t="Response first" data-d="Input responsiveness above all; the pick for action and competitive play.">Low latency</button><button type="button" class="on" data-t="Jitter tamer" data-d="Auto error correction and frame pacing keep it fluid even at high latency.">Smooth</button><button type="button" class="" data-t="Picture first" data-d="Bitrate and detail maxed for story-driven, visual-first games.">Quality</button></div>
+<div class="segdesc"><b>Jitter tamer</b><p>Auto error correction and frame pacing keep it fluid even at high latency.</p></div><div class="chips"><span class="chip"><b>Quality</b> 5 levels</span><span class="chip"><b>Interaction</b> 4 levels</span><span class="chip"><b>Auto-reconnect</b> drop recovery</span></div></div>
+<div class="fvis reveal"><div class="shotcard" style="max-width:400px;margin:0 auto"><img src="../assets/shots/en/quickmenu.jpg" alt="In-stream quick menu: strategy / quality / interaction in one place" loading="lazy"></div><div class="shotcap">In-stream quick menu: strategy / quality / interaction in one place</div></div>
+</div></section>
+<section class="feat"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">03 · QUALITY ENGINE</div><h2>Super quality engine, <span class='grad'>4K upscale · 120Hz frame gen</span></h2><p class="fp">Native up to 1080P 60Hz HDR, with self-developed enhancement working alongside the strategy engine: adaptive upscaling to 4K and frame generation to 120Hz (load-adjusted). Clear even at 540p / 720p. Drag to compare:</p>
+<div class="specrow"><div class="spec"><b>1080P·60</b><span>native HDR stream</span></div><div class="spec"><b>4K</b><span>adaptive upscaling</span></div><div class="spec"><b>120Hz</b><span>frame gen (load-based)</span></div></div></div>
+<div class="fvis reveal"><div class="ba" style="--split:50%">
+<img src="../assets/shots/ba-raw.jpg" alt="Raw stream">
+<img class="top" src="../assets/shots/ba-enhanced.jpg" alt="Enhanced">
+<span class="tag l">Enhanced</span><span class="tag r">Raw stream</span>
+<div class="bar"></div><div class="knob">⇔</div>
+<input type="range" min="0" max="100" value="50" aria-label="before after">
+</div><div class="shotcap">Same scene, zoomed: enhancement on the left, raw stream on the right</div></div>
+</div></section>
+<section class="feat rev" style="background:var(--bg2)"><div class="wrap">
+<div class="ftext reveal"><div class="fnum">04 · CONTROL ENGINE</div><h2>Super control engine, <span class='grad'>all of DualSense</span></h2><p class="fp">Deep support for physical controllers, a virtual pad that doesn't compromise — and both together, with mapping and dead-zones you tune.</p>
+<ul class="flist"><li><b>DualSense / MFi, deeply</b>: haptics, trigger vibration and adaptive triggers, touchpad, gyro, light-bar sync, mic, on-screen keyboard.</li><li><b>Virtual + physical together</b>: play on the real controller, keep virtual keys for touchpad and shortcuts.</li><li><b>Tune everything</b>: custom virtual function keys; pad size, height and spacing; key mapping and stick dead-zones in the interaction selector.</li></ul></div>
+<div class="fvis reveal"><div class="shotcard"><img src="../assets/shots/en/vpad.jpg" alt="Virtual controller: every button + touchpad, fully customizable" loading="lazy"></div><div class="shotcap">Virtual controller: every button + touchpad, fully customizable</div></div>
+</div></section>
+<section class="feat"><div class="wrap" style="display:block">
+<div class="sec-head reveal"><div class="fnum">05 · MORE</div><h2 style="font-size:clamp(28px,4.2vw,40px);font-weight:800;margin:12px 0 14px">PiP, iCloud, achievements — <span class='grad'>all included</span></h2><p>The little things around streaming, taken care of.</p></div>
+<div class="minigrid"><div class="mini reveal"><img src="../assets/shots/en/pip.jpg" alt="Picture-in-picture" loading="lazy"><div class="mb"><h3>Picture-in-picture</h3><p>Shrink to a floating window for messages or guides without dropping the stream; auto-PiP and spatial-audio surround.</p></div></div><div class="mini reveal"><img src="../assets/shots/en/icloud.jpg" alt="iCloud sync" loading="lazy"><div class="mb"><h3>iCloud sync</h3><p>Quality preferences and console list sync to your own private iCloud space — no re-setup on a new device.</p></div></div><div class="mini reveal"><img src="../assets/shots/en/gamecenter.jpg" alt="Game Center achievements" loading="lazy"><div class="mb"><h3>Game Center achievements</h3><p>First pairing, first stream, going Pro — achievement banners pop mid-stream.</p></div></div></div>
+<p class="reveal" style="margin-top:22px;color:var(--sub);font-size:15px">Built-in screenshot & recording · three aspect modes · performance HUD · save captures to Photos</p>
+<div class="exp-banner reveal"><div><span class="protag">PRO FIRST</span><h3>Experimental features, Pro first</h3><p>Shared texture, shared command buffer, seamless network switching — new tech lands in Pro first, and may open to other tiers later.</p></div>
+<img src="../assets/shots/en/experimental.jpg" alt="Experimental features, Pro first" loading="lazy"></div>
 </div></section>
 <section id="duo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>Fully adapted for iPhone Duo</h2><p>Unfold the dual screens — game on top, controller below — and play PS5 like a 3DS. Closed it's the outer home and landscape streaming; open it's a two-pane home and full-screen play.</p></div>
 <div class="duogrid"><figure><img src="../assets/duo/en/inner-01-stream-portrait.jpg" alt="Inner portrait: game on top, controller below" loading="lazy"><figcaption>Inner portrait: game on top, controller below</figcaption></figure><figure><img src="../assets/duo/en/outer-01-home.jpg" alt="Outer home" loading="lazy"><figcaption>Outer home</figcaption></figure><figure><img src="../assets/duo/en/inner-02-stream-landscape.jpg" alt="Inner landscape gameplay" loading="lazy"><figcaption>Inner landscape gameplay</figcaption></figure><figure><img src="../assets/duo/en/outer-02-stream.jpg" alt="Outer landscape gameplay" loading="lazy"><figcaption>Outer landscape gameplay</figcaption></figure><figure><img src="../assets/duo/en/inner-03-home.jpg" alt="Inner two-pane home" loading="lazy"><figcaption>Inner two-pane home</figcaption></figure></div>
-</div></section>
-<section id="gallery"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">GALLERY</div><h2>Feature posters</h2><p>Eight posters, everything PX Remote can do.</p></div>
-<div class="postergrid"><figure><img src="../assets/posters/en/01-connect.jpg" alt="Instant LAN connect" loading="lazy"><figcaption>Instant LAN connect</figcaption></figure><figure><img src="../assets/posters/en/02-free.jpg" alt="Free on LAN · launch special" loading="lazy"><figcaption>Free on LAN · launch special</figcaption></figure><figure><img src="../assets/posters/en/03-strategy.jpg" alt="Strategy engine" loading="lazy"><figcaption>Strategy engine</figcaption></figure><figure><img src="../assets/posters/en/04-quality.jpg" alt="Super quality engine" loading="lazy"><figcaption>Super quality engine</figcaption></figure><figure><img src="../assets/posters/en/05-control.jpg" alt="Super control engine" loading="lazy"><figcaption>Super control engine</figcaption></figure><figure><img src="../assets/posters/en/06-more.jpg" alt="PiP & more" loading="lazy"><figcaption>PiP & more</figcaption></figure><figure><img src="../assets/posters/en/07-future.jpg" alt="Experimental features" loading="lazy"><figcaption>Experimental features</figcaption></figure><figure><img src="../assets/posters/en/08-collection.jpg" alt="All features" loading="lazy"><figcaption>All features</figcaption></figure></div>
 </div></section>
 <section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone, iPad, Mac and Vision Pro</h2><p>One purchase across your own Apple devices. Requires iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+.</p></div>
@@ -252,5 +333,19 @@ if(!CSS.supports("animation-timeline: view()")){
   })},{threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 }
+</script>
+
+<script>
+document.querySelectorAll(".seg").forEach(function(seg){
+  var desc=seg.parentElement.querySelector(".segdesc");
+  seg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+    seg.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    desc.innerHTML="<b>"+b.dataset.t+"</b><p>"+b.dataset.d+"</p>";
+  })});
+});
+document.querySelectorAll(".ba input").forEach(function(r){
+  r.addEventListener("input",function(){r.parentElement.style.setProperty("--split",r.value+"%")});
+});
 </script>
 </body></html>
