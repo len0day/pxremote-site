@@ -1,0 +1,26 @@
+# PX Remote
+
+> PX Remote is a PS5 remote-play client for iPhone, iPad, Mac and Vision Pro (third-party, not affiliated with Sony Interactive Entertainment). LAN streaming is free forever, one-tap pairing without PSN, exclusive strategy engine, in-house picture enhancement with super-resolution up to 4K and frame generation up to 120Hz, DualSense haptics and adaptive triggers. Version 1.0 has been submitted for App Store review and is not on the App Store yet.
+
+## Key facts
+- Platforms: iPhone / iPad / Mac / Vision Pro; iOS/iPadOS 15.0+, macOS 12.0+, visionOS 1.0+; fully adapted for iPhone Duo; Apple TV version coming soon; PS5 only (PS4 not supported)
+- Pricing: LAN play free forever; Lite US$3.99 / Pro US$6.99 / upgrade pack US$2.99, one-time purchases, no subscription, Pro includes a 1-day free trial
+- Connection: no PSN needed on LAN; remote play away from home (Lite and above) via Tailscale subnet routing, router port forwarding, or PSN internet streaming; no game accelerator required
+- Latency: ultra-low latency with live RTT shown on screen; strategy engine adapts to network conditions automatically
+- Picture: native 1080p 60Hz HDR; super-resolution up to 4K, frame generation up to 120Hz (both "up to"); MetalFX super-resolution requires iOS 16+
+- Controller: DualSense haptics and adaptive triggers (Pro), virtual controller, motion controls, microphone, on-screen keyboard, touchpad
+- Privacy: collects, stores and uploads no user data; no developer servers, no tracking/advertising/analytics SDKs
+- Status: 1.0 submitted for App Store review, releases automatically once approved; not yet on the App Store
+
+## Pages
+- English home: https://len0day.github.io/pxremote-site/en/
+- English FAQ: https://len0day.github.io/pxremote-site/en/faq.html
+- Japanese home: https://len0day.github.io/pxremote-site/ja/
+- Japanese FAQ: https://len0day.github.io/pxremote-site/ja/faq.html
+- Chinese home: https://pxremote.cald.ltd/
+- Chinese FAQ: https://pxremote.cald.ltd/faq.html
+- Privacy policy: https://len0day.github.io/pxremote-site/privacy.html
+
+## Contact
+- Email: len0day@gmail.com
+- QQ groups: 1134466057 / 1138599293
