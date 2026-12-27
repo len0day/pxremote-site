@@ -201,12 +201,29 @@ footer a{color:var(--sub)}
     th .lvtag.free{background:rgba(152,162,184,.16);color:#c3cbdb}
     th .lvtag.lite{background:rgba(46,143,255,.16);color:#9ccaff}
     th .lvtag.pro{background:rgba(251,191,36,.16);color:#ffd98a}
-    </style>
+    
+/* mobile nav */
+.navtoggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;flex:none;padding:0}
+.navtoggle svg{width:22px;height:22px}
+.navtoggle .ic-close{display:none}
+nav.open .navtoggle .ic-open{display:none}
+nav.open .navtoggle .ic-close{display:block}
+@media(max-width:900px){
+  nav .wrap{gap:10px}
+  .navtoggle{display:inline-flex}
+  .navright{gap:12px}
+  .navlinks{display:none}
+  nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 24px 14px;background:rgba(10,13,22,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);font-size:16px;max-height:calc(100dvh - 60px);overflow-y:auto}
+  nav.open .navlinks a{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink)}
+  nav.open .navlinks a:last-child{border-bottom:0}
+}
+@media(max-width:420px){.langsw{gap:7px;font-size:12px}nav .wrap{padding:0 16px}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="index.html" aria-label="PX Remote"><svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/></svg> PX Remote</a>
-<div class="navright"><div class="navlinks"><a href="index.html#features">功能</a><a href="index.html#duo">iPhone Duo</a><a href="index.html#pricing">定价</a><a href="tiers.html">功能与档位</a><a href="index.html#guide">教程</a><a href="index.html#faq">常见问题</a><a href="index.html#support">支持</a><a href="privacy.html">隐私政策</a></div>
+<button class="navtoggle" type="button" aria-label="打开菜单" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'关闭菜单':'打开菜单')"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="navright"><div class="navlinks"><a href="index.html#features">功能</a><a href="index.html#duo">iPhone Duo</a><a href="index.html#pricing">定价</a><a href="tiers.html">功能与档位</a><a href="index.html#guide">教程</a><a href="index.html#faq">常见问题</a><a href="index.html#support">支持</a><a href="privacy.html">隐私政策</a></div>
 <div class="langsw"><a href="tiers.html" class="on">中文</a><a href="en/tiers.html" class="">EN</a><a href="ja/tiers.html" class="">日本語</a></div></div>
 </div></nav>
 <header class="hero" id="top">
@@ -273,5 +290,5 @@ footer a{color:var(--sub)}
     <span><a href="privacy.html">第三方客户端，与 Sony Interactive Entertainment 无隶属关系</a></span>
   </div>
 </footer>
-</body>
+<script>document.querySelectorAll('nav .navlinks a').forEach(function(a){a.addEventListener('click',function(){var n=a.closest('nav');n.classList.remove('open');var b=n.querySelector('.navtoggle');if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','打开菜单')}})});</script></body>
 </html>

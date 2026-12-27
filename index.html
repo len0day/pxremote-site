@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PX Remote — 把 PS5 装进口袋 · 局域网免费畅玩</title>
-<meta name="description" content="PX Remote：PS5 远程畅玩客户端。局域网永久免费、免 PSN 秒连，独家策略引擎，1080P 60Hz HDR 超分至 4K、帧生成至 120Hz，完全适配 iPhone Duo。iPhone / iPad / Mac / Vision Pro。">
+<meta name="description" content="PX Remote：PS5 远程畅玩客户端。局域网永久免费、免 PSN 秒连，独家策略引擎，1080P 60Hz HDR 超分至 4K、帧生成至 120Hz，完全适配 iPhone Duo。iPhone / iPad / Mac / Vision Pro / Apple TV，tvOS 16.0+ 不需要 PSN 登录就能配对，公测限时开放专业版全免费。">
 <meta name="theme-color" content="#0a0d16">
 <link rel="alternate" hreflang="zh-Hans" href="https://len0day.github.io/pxremote-site/">
 <link rel="alternate" hreflang="en" href="https://len0day.github.io/pxremote-site/en/">
@@ -238,17 +238,34 @@ footer a{color:var(--sub)}
 .exp-banner h3{font-size:21px;margin-bottom:8px}.exp-banner p{color:var(--sub);font-size:15px}
 .exp-banner img{width:100%;border-radius:14px;border:1px solid #232c42;display:block}
 .protag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0a0d16;background:linear-gradient(92deg,var(--accent2),var(--accent));border-radius:999px;padding:3px 12px;margin-bottom:12px}
+
+/* mobile nav */
+.navtoggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;flex:none;padding:0}
+.navtoggle svg{width:22px;height:22px}
+.navtoggle .ic-close{display:none}
+nav.open .navtoggle .ic-open{display:none}
+nav.open .navtoggle .ic-close{display:block}
+@media(max-width:900px){
+  nav .wrap{gap:10px}
+  .navtoggle{display:inline-flex}
+  .navright{gap:12px}
+  .navlinks{display:none}
+  nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 24px 14px;background:rgba(10,13,22,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);font-size:16px;max-height:calc(100dvh - 60px);overflow-y:auto}
+  nav.open .navlinks a{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink)}
+  nav.open .navlinks a:last-child{border-bottom:0}
+}
+@media(max-width:420px){.langsw{gap:7px;font-size:12px}nav .wrap{padding:0 16px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="index.html" aria-label="PX Remote"><svg viewBox="0 0 24 24" fill="none" stroke="#2e8fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M8.5 10v4M6.5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#2e8fff" stroke="none"/><circle cx="18.2" cy="13.2" r="1.1" fill="#2e8fff" stroke="none"/></svg> PX Remote</a>
-<div class="navright"><div class="navlinks"><a href="#features">功能</a><a href="#duo">iPhone Duo</a><a href="#pricing">定价</a><a href="tiers.html">功能与档位</a><a href="#guide">教程</a><a href="https://pxremote.cald.ltd/faq.html">常见问题</a><a href="#support">支持</a><a href="privacy.html">隐私政策</a></div>
+<button class="navtoggle" type="button" aria-label="打开菜单" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'关闭菜单':'打开菜单')"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="navright"><div class="navlinks"><a href="#features">功能</a><a href="#duo">iPhone Duo</a><a href="#appletv">Apple TV</a><a href="#pricing">定价</a><a href="tiers.html">功能与档位</a><a href="#guide">教程</a><a href="#faq">常见问题</a><a href="#support">支持</a><a href="privacy.html">隐私政策</a></div>
 <div class="langsw"><a href="index.html" class="on">中文</a><a href="en/index.html" class="">EN</a><a href="ja/index.html" class="">日本語</a></div></div>
 </div></nav>
 <header class="hero" id="top"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">
 <div>
-<span class="eyebrow"><i class="dot"></i>即将上架 App Store · iPhone / iPad / Mac / Vision Pro</span>
+<span class="eyebrow"><i class="dot"></i>公测限时开放 · 专业版全免费 · iPhone / iPad / Mac / Vision Pro / Apple TV</span>
 <h1>把 PS5<br><span class='grad'>装进口袋</span></h1>
 <p class="sub">局域网永久免费，免 PSN 一键配对、自动发现秒连。独家策略引擎高延迟也流畅，自研画面增强超分至 4K、帧生成至 120Hz。首发特惠，一次买断，没有订阅。</p>
 <div class="cta"><span class="btn btn-primary" aria-disabled="true">即将上架 App Store</span>
@@ -299,9 +316,15 @@ footer a{color:var(--sub)}
 <div class="sec-head reveal"><div class="kicker">iPHONE DUO</div><h2>完全适配 iPhone Duo</h2><p>展开双屏，上屏看游戏、下屏当手柄，像玩 3DS 一样玩 PS5。合起来是外屏主页与横屏串流，展开是双栏主页与整屏游戏。</p></div>
 <div class="duogrid"><figure><img src="assets/duo/zh/inner-01-stream-portrait.jpg" alt="内屏竖屏：上屏游戏 · 下屏手柄" loading="lazy"><figcaption>内屏竖屏：上屏游戏 · 下屏手柄</figcaption></figure><figure><img src="assets/duo/zh/outer-01-home.jpg" alt="外屏主页" loading="lazy"><figcaption>外屏主页</figcaption></figure><figure><img src="assets/duo/zh/inner-02-stream-landscape.jpg" alt="内屏横屏游戏" loading="lazy"><figcaption>内屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/outer-02-stream.jpg" alt="外屏横屏游戏" loading="lazy"><figcaption>外屏横屏游戏</figcaption></figure><figure><img src="assets/duo/zh/inner-03-home.jpg" alt="内屏双栏主页" loading="lazy"><figcaption>内屏双栏主页</figcaption></figure></div>
 </div></section>
+<section id="appletv"><div class="wrap" style="display:block">
+<div class="sec-head reveal"><div class="kicker">APPLE TV</div><h2>别让你的 Apple TV 再吃灰了</h2><p>大多数串流软件都没有 Apple TV 版，PX Remote 有。PS5 放在家里角落，在家或出门在外，任意大屏电视都能直接畅玩。</p></div>
+<div class="exp-banner reveal"><div><span class="protag">公测限时开放</span><h3>专业版全免费，先上车</h3><p>tvOS 界面与交互完全重新开发，完全兼容 Siri Remote，支持 iOS 版所有特性（tvOS 16.0+）。不需要 PSN 登录就能配对。超级控制引擎、独家策略引擎、iCloud 同步主机与设置一应俱全。购买任意版本 Pro / Lite，全端通用，不用再次付费。</p></div>
+<img src="assets/appletv/stream.jpg" alt="Apple TV 大屏串流 PS5 真实画面" loading="lazy"></div>
+<div class="minigrid" style="margin-top:22px"><div class="mini reveal"><img src="assets/appletv/home.jpg" alt="tvOS 首页" loading="lazy"><div class="mb"><h3>为电视重新开发</h3><p>不是把 iOS 界面搬过来：焦点导航、遥控器操作都按电视习惯重做。</p></div></div><div class="mini reveal"><img src="assets/appletv/settings.jpg" alt="tvOS 设置" loading="lazy"><div class="mb"><h3>全特性不缩水</h3><p>串流策略、画质增强、交互档位、iCloud 同步，iOS 有的 tvOS 都有。</p></div></div><div class="mini reveal"><img src="assets/appletv/pairing.jpg" alt="tvOS 配对" loading="lazy"><div class="mb"><h3>不需要 PSN 登录就能配对</h3><p>添加 PS5 简单快捷，异地免加速器流畅串流，本地近乎零延迟。</p></div></div></div>
+</div></section>
 <section id="devices" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone、iPad、Mac、Vision Pro 都能用</h2><p>同一份购买，在你自己的 Apple 设备之间通用。系统要求：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+。</p></div>
-<div class="plat"><div class="pc"><div class="pn">iPhone</div><div class="po">iOS 15.0+</div><div class="pd">主力形态，竖屏串流 + 虚拟手柄，横屏全屏。</div></div><div class="pc"><div class="pn">iPad</div><div class="po">iPadOS 15.0+</div><div class="pd">横屏串流更宽裕，支持画中画。</div></div><div class="pc"><div class="pn">Mac</div><div class="po">macOS 12.0+</div><div class="pd">大屏当第二块屏，键鼠手柄都顺手。</div></div><div class="pc"><div class="pn">Vision Pro</div><div class="po">visionOS 1.0+</div><div class="pd">沉浸式大屏串流，戴着也能玩。</div></div></div>
+<div class="sec-head reveal"><div class="kicker">DEVICES</div><h2>iPhone、iPad、Mac、Vision Pro、Apple TV 都能用</h2><p>买一次全端通用，同一份购买在你自己的 Apple 设备之间通用。系统要求：iOS/iPadOS 15.0+ · macOS 12.0+ · visionOS 1.0+ · tvOS 16.0+。</p></div>
+<div class="plat"><div class="pc"><div class="pn">iPhone</div><div class="po">iOS 15.0+</div><div class="pd">主力形态，竖屏串流 + 虚拟手柄，横屏全屏。</div></div><div class="pc"><div class="pn">iPad</div><div class="po">iPadOS 15.0+</div><div class="pd">横屏串流更宽裕，支持画中画。</div></div><div class="pc"><div class="pn">Mac</div><div class="po">macOS 12.0+</div><div class="pd">大屏当第二块屏，键鼠手柄都顺手。</div></div><div class="pc"><div class="pn">Vision Pro</div><div class="po">visionOS 1.0+</div><div class="pd">沉浸式大屏串流，戴着也能玩。</div></div><div class="pc"><div class="pn">Apple TV</div><div class="po">tvOS 16.0+</div><div class="pd">大屏电视畅玩，不需要 PSN 登录就能配对。</div></div></div>
 </div></section>
 <section id="guide"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">GUIDES</div><h2>第一次用？照着做就行</h2><p>配对、外网连接这两件最容易卡住的事，写成了逐步说明。</p></div>
@@ -314,7 +337,7 @@ footer a{color:var(--sub)}
 </div></section>
 <section id="faq"><div class="wrap">
 <div class="sec-head reveal"><div class="kicker">FAQ</div><h2>常见问题</h2></div>
-<div class="faq reveal"><details open><summary>PX Remote 是索尼官方软件吗？</summary><div class="a">不是。它是第三方远程畅玩客户端，需要你拥有自己的 PS5 并开启遥控游玩。PX Remote 与 Sony Interactive Entertainment 无任何隶属关系。</div></details><details><summary>什么时候上架？</summary><div class="a">已提交 App Store 审核，审核通过后自动上架。上架消息会在 QQ 群和本站同步。</div></details><details><summary>支持哪些设备？</summary><div class="a">iPhone、iPad、Mac、Vision Pro，系统要求 iOS/iPadOS 15.0+、macOS 12.0+、visionOS 1.0+，并完全适配 iPhone Duo。现阶段仅支持 PS5，PS4 暂不在支持范围内。</div></details><details><summary>怎么收费？</summary><div class="a">局域网永久免费。青春版 ¥28、专业版 ¥48、升级包 ¥20，均为首发特惠的一次买断、无订阅，专业版含 1 天免费体验。</div></details><details><summary>在外面能玩吗？</summary><div class="a">能。Tailscale、路由器端口转发、PSN 互联网打洞三种方式任选，地址自动切换，主机待机也能云唤醒。移动网络 720p、5 Mbps 每小时约消耗 2.2 GB 流量。</div></details><details><summary>我的数据安全吗？</summary><div class="a">不收集、不存储、不上传任何用户数据：无开发者服务器、无追踪与广告 SDK，配置只在设备本地（开启 iCloud 同步后仅进入你自己的 iCloud 私有空间）。详见隐私政策。</div></details></div>
+<div class="faq reveal"><details open><summary>PX Remote 是索尼官方软件吗？</summary><div class="a">不是。它是第三方远程畅玩客户端，需要你拥有自己的 PS5 并开启遥控游玩。PX Remote 与 Sony Interactive Entertainment 无任何隶属关系。</div></details><details><summary>什么时候上架？</summary><div class="a">已提交 App Store 审核，审核通过后自动上架。上架消息会在 QQ 群和本站同步。</div></details><details><summary>支持哪些设备？</summary><div class="a">iPhone、iPad、Mac、Vision Pro、Apple TV，系统要求 iOS/iPadOS 15.0+、macOS 12.0+、visionOS 1.0+、tvOS 16.0+，并完全适配 iPhone Duo。Apple TV 版不需要 PSN 登录就能配对，买一次全端通用。公测限时开放，专业版全免费。现阶段仅支持 PS5，PS4 暂不在支持范围内。</div></details><details><summary>怎么收费？</summary><div class="a">局域网永久免费。青春版 ¥28、专业版 ¥48、升级包 ¥20，均为首发特惠的一次买断、无订阅，专业版含 1 天免费体验。</div></details><details><summary>在外面能玩吗？</summary><div class="a">能。Tailscale、路由器端口转发、PSN 互联网打洞三种方式任选，地址自动切换，主机待机也能云唤醒。移动网络 720p、5 Mbps 每小时约消耗 2.2 GB 流量。</div></details><details><summary>我的数据安全吗？</summary><div class="a">不收集、不存储、不上传任何用户数据：无开发者服务器、无追踪与广告 SDK，配置只在设备本地（开启 iCloud 同步后仅进入你自己的 iCloud 私有空间）。详见隐私政策。</div></details></div>
 </div></section>
 <section id="support" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
 <div class="sec-head reveal" style="text-align:center;max-width:none"><div class="kicker">SUPPORT</div><h2>遇到问题？</h2></div>
@@ -348,4 +371,4 @@ document.querySelectorAll(".ba input").forEach(function(r){
   r.addEventListener("input",function(){r.parentElement.style.setProperty("--split",r.value+"%")});
 });
 </script>
-</body></html>
+<script>document.querySelectorAll('nav .navlinks a').forEach(function(a){a.addEventListener('click',function(){var n=a.closest('nav');n.classList.remove('open');var b=n.querySelector('.navtoggle');if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','打开菜单')}})});</script></body></html>
