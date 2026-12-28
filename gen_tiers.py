@@ -81,7 +81,7 @@ L = {
     "720p / 1080p · 30 帧基础串流（画面档位：低 / 中）",
     "虚拟手柄（全按键 + 触摸板）",
     "截图 / 录像 · 串流定格",
-    "免 PSN 登录 · 自动发现主机 · 一键配对",
+    "PSN 可选（iPhone/iPad/Mac 可登录也可不登录；Apple TV 不需要 PSN 登录）· 自动发现主机 · 一键配对",
     "交互体验：默认档",
   ]),
   ("青春版 Lite", "非消耗型买断 · <b>App 内显示价格</b>", False, [
@@ -170,7 +170,7 @@ L = {
    ("LAN 本地串流", "✔", "✔", "✔", "始终可用"),
    ("远程（PSN / 外网地址 / Tailscale）+ 云唤醒", "—", "✔", "✔", "—"),
    ("iCloud 同步（专业版专属）", "—", "—", "✔", "总开关关 · 启动自动同步开"),
-   ("免 PIN / 免 PSN 登录自动配对", "✔", "✔", "✔", "始终可用"),
+   ("免 PIN / PSN 可选自动配对（Apple TV 不需要 PSN 登录）", "✔", "✔", "✔", "始终可用"),
   ]),
   ("其它体验", [
    ("离开 App 保持串流", "—", "✔", "✔", "关"),
@@ -200,7 +200,7 @@ L = {
     "720p / 1080p · 30 fps streaming (Video quality: Low / Medium)",
     "Virtual controller (all buttons + touchpad)",
     "Screenshot / recording · freeze frame",
-    "No PSN sign-in · auto discovery · one-tap pairing",
+    "PSN optional on iPhone/iPad/Mac (pair with or without PSN; Apple TV needs no PSN sign-in) · auto discovery · one-tap pairing",
     "Interaction: Default",
   ]),
   ("Lite", "One-time purchase · <b>price shown in-app</b>", False, [
@@ -289,7 +289,7 @@ L = {
    ("LAN streaming", "✔", "✔", "✔", "Always available"),
    ("Remote play (PSN / port forwarding / Tailscale) + cloud wake", "—", "✔", "✔", "—"),
    ("iCloud sync", "—", "✔", "✔", "Master off · sync on launch on"),
-   ("No-PIN / no-PSN auto pairing", "✔", "✔", "✔", "Always available"),
+   ("No-PIN / PSN-optional auto pairing (Apple TV needs no PSN sign-in)", "✔", "✔", "✔", "Always available"),
   ]),
   ("Other", [
    ("Keep streaming when leaving the app", "—", "✔", "✔", "Off"),
@@ -319,7 +319,7 @@ L = {
     "720p / 1080p · 30fps ストリーミング（画質：低 / 中）",
     "バーチャルコントローラ（全ボタン + タッチパッド）",
     "スクリーンショット / 録画 · フレーム固定",
-    "PSN ログイン不要 · 自動検出 · ワンタップペアリング",
+    "PSNは任意（iPhone/iPad/Mac はログイン有無どちらでも可。Apple TV は PSN ログイン不要）· 自動検出 · ワンタップペアリング",
     "操作体験：標準",
   ]),
   ("Lite", "買い切り · <b>価格はアプリ内に表示</b>", False, [
@@ -408,7 +408,7 @@ L = {
    ("LAN ストリーミング", "✔", "✔", "✔", "常に利用可能"),
    ("遠隔プレイ（PSN / ポート転送 / Tailscale）+ クラウド復帰", "—", "✔", "✔", "—"),
    ("iCloud 同期（Pro 専用）", "—", "—", "✔", "マスターオフ · 起動時自動同期オン"),
-   ("PIN 不要 / PSN ログイン不要の自動ペアリング", "✔", "✔", "✔", "常に利用可能"),
+   ("PIN 不要 / PSN任意の自動ペアリング（Apple TV は PSN ログイン不要）", "✔", "✔", "✔", "常に利用可能"),
   ]),
   ("その他", [
    ("アプリを閉じても配信を継続", "—", "✔", "✔", "オフ"),
