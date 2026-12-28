@@ -3,7 +3,7 @@
 > PX Remote is a PS5 remote-play client for iPhone, iPad, Mac, Vision Pro and Apple TV (tvOS 16.0+) (third-party, not affiliated with Sony Interactive Entertainment). LAN streaming is free forever, one-tap pairing with PSN optional on iPhone/iPad/Mac (pair with or without PSN; Apple TV needs no PSN sign-in to pair), exclusive strategy engine, in-house picture enhancement with super-resolution up to 4K and frame generation up to 120Hz, DualSense haptics and adaptive triggers. Version 1.0 has been submitted for App Store review and is not on the App Store yet.
 
 ## Key facts
-- Platforms: iPhone / iPad / Mac / Vision Pro / Apple TV; iOS/iPadOS 15.0+, macOS 12.0+, visionOS 1.0+, tvOS 16.0+; fully adapted for iPhone Duo; PS5 only (PS4 not supported)
+- Platforms: iPhone / iPad / Mac / Vision Pro / Apple TV; iOS/iPadOS 15.0+, macOS 12.0+ (Intel compatibility being confirmed; installation on Intel Macs not yet guaranteed), visionOS 1.0+, tvOS 16.0+; fully adapted for iPhone Duo; PS5 only (PS4 not supported)
 - Pricing: LAN play free forever; Lite US$3.99 / Pro US$6.99 / upgrade pack US$2.99, one-time purchases, no subscription, Pro includes a 1-day free trial
 - Connection: PSN optional on iPhone/iPad/Mac (pair with or without PSN); Apple TV needs no PSN sign-in to pair; remote play away from home (Lite and above) via Tailscale subnet routing, router port forwarding, or PSN internet streaming; no game accelerator required
 - Latency: ultra-low latency with live RTT shown on screen; strategy engine adapts to network conditions automatically
