@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSN Account ID Lookup — PX Remote</title>
+<meta name="description" content="Look up your PSN Account ID (numeric ID and the Base64 encoded ID used to pair PX Remote). Enter your online ID — no sign-in or password needed. If that fails, use Sony sign-in. Nothing you enter is stored.">
+<meta name="theme-color" content="#0a0d16">
+<style>
+:root{--bg:#0a0d16;--panel:#121724;--line:#1e2536;--ink:#e9edf5;--sub:#98a2b8;--accent:#2e8fff;--accent2:#22d3ee;--good:#34d399;--bad:#f87171;--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1080px}
+.brand{font-weight:700;color:var(--ink)}
+main{padding:56px 0 80px}
+h1{font-size:32px;line-height:1.25;margin-bottom:10px}
+.lede{color:var(--sub);margin-bottom:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:8px}
+.card p{color:var(--sub);font-size:14.5px;margin-bottom:14px}
+ol{color:var(--sub);font-size:14.5px;margin:0 0 16px 20px}
+ol li{margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:220px;background:#0d1220;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px 14px;font-size:15px;outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+button,.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:#0d1220;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:8px 14px;font-size:13.5px}
+.msg{display:none;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.msg.err{display:block;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fecaca}
+.msg.ok{display:block;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35)}
+.result{display:none;margin-top:16px}
+.result.show{display:block}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
+.field .val{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+code{background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;word-break:break-all}
+.note{color:var(--sub);font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--sub);font-size:13.5px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/en/">PX Remote</a><a href="/en/">← Back to site</a> <span><a href="/psn.html">中文</a> · <a href="/en/psn.html">EN</a> · <a href="/ja/psn.html">日本語</a></span></div></nav>
+<main><div class="wrap">
+<h1>PSN Account ID Lookup</h1>
+<p class="lede">Enter your PSN online ID to get the Account ID PX Remote needs for pairing — no sign-in, no password. If it cannot be found, use the Sony sign-in option below. Nothing you enter is stored.</p>
+
+<div class="card">
+<h2>Look up by online ID (recommended)</h2>
+<p>Enter your PSN online ID and tap “Look up” — no sign-in or password needed. If it is not found, check that your PSN privacy settings allow “Anyone” to find you in search (you can change it back afterwards), or use Sony sign-in below.</p>
+<div class="row">
+<input type="text" id="onlineId" placeholder="PSN online ID (3–16 characters, starts with a letter)" autocomplete="off" spellcheck="false" maxlength="16">
+<button id="lookupBtn">Look up</button>
+</div>
+<div class="msg" id="msg2"></div>
+<div class="result" id="result2"></div>
+</div>
+
+<div class="card">
+<h2>Not found? Use Sony sign-in</h2>
+<ol>
+<li>Use this if the online ID lookup fails: tap the button below and sign in to PSN on Sony’s official page (your password is entered only there).</li>
+<li>After signing in you will land on a blank “redirect” page — <b>copy the full URL from the address bar</b>.</li>
+<li>Paste it below and tap “Look up”. The one-time code in the URL expires quickly, so be prompt; if it expires, sign in again and paste the new URL.</li>
+</ol>
+<p><a class="btn" id="loginBtn" href="#" target="_blank" rel="noopener">Sign in with Sony</a></p>
+<div class="row">
+<input type="text" id="redirectUrl" placeholder="Paste the full URL from the address bar after sign-in" autocomplete="off" spellcheck="false">
+<button id="exchangeBtn">Look up</button>
+</div>
+<div class="msg" id="msg1"></div>
+<div class="result" id="result1"></div>
+</div>
+
+<div class="card" id="howto">
+<h2>How to use it in PX Remote</h2>
+<p>In the result, pairing needs the <b>encoded ID</b> (the string ending with “=”) — not your online ID and not the numeric Account ID. Tap “Copy” next to it.</p>
+<ol>
+<li>Open PX Remote, tap “+” on the home screen to add a console, select your auto-discovered PS5, and tap “Start pairing”.</li>
+<li>When pairing asks for an Account ID, paste the copied <b>encoded ID</b> (entered manually — no PSN sign-in inside the app).</li>
+<li>Continue with the 8-digit pairing code shown on your TV. You only pair once; afterwards the app connects directly.</li>
+</ol>
+<p>Alternatively, skip this page: tap “🌐 PSN” on the PX Remote home screen and sign in with Sony — the app fills in the Account ID automatically. Either way works. Apple TV pairs without PSN sign-in, so no lookup is needed there. Already-paired devices do not need this again.</p>
+</div>
+
+<p class="note">This tool is not an official Sony Interactive Entertainment service. If PSN APIs or privacy rules change, lookup may temporarily stop working. An Account ID identifies your account — it is not a password, but please do not share it publicly.</p>
+</div></main>
+<footer><div class="wrap">PX Remote · <a href="https://pxremote.cald.ltd">pxremote.cald.ltd</a></div></footer>
+<script>
+var LOGIN_URL = "https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/authorize?service_entity=urn:service-entity:psn&response_type=code&client_id=ba495a24-818c-472b-b12d-ff231c1b5745&redirect_uri=https://remoteplay.dl.playstation.net/remoteplay/redirect&scope=psn:clientapp&request_locale=en_US&ui=pr&service_logo=ps&layout_type=popup&smcid=remoteplay&prompt=always&PlatformPrivacyWs1=minimal&";
+document.getElementById("loginBtn").href = LOGIN_URL;
+
+function showMsg(id, text, ok) {
+  var m = document.getElementById(id);
+  m.textContent = text;
+  m.className = "msg " + (ok ? "ok" : "err");
+}
+function renderResult(id, data) {
+  var box = document.getElementById(id);
+  box.innerHTML = "";
+  var more = document.createElement("div"); more.style.display = "none";
+  var pairs = [["Encoded ID (enter this when pairing PX Remote)", data.encodedId],
+               ["Numeric Account ID", data.accountId]];
+  if (data.onlineId) pairs.push(["Online ID", data.onlineId]);
+  pairs.forEach(function(pair, idx) {
+    var f = document.createElement("div"); f.className = "field";
+    var l = document.createElement("label"); l.textContent = pair[0];
+    var v = document.createElement("div"); v.className = "val";
+    var c = document.createElement("code"); c.textContent = pair[1];
+    var b = document.createElement("button"); b.className = "ghost"; b.textContent = "Copy";
+    b.onclick = function() {
+      navigator.clipboard.writeText(pair[1]).then(function() {
+        b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy"; }, 1500);
+      });
+    };
+    v.appendChild(c); v.appendChild(b); f.appendChild(l); f.appendChild(v);
+    if (idx === 0) box.appendChild(f); else more.appendChild(f);
+  });
+  var toggle = document.createElement("button"); toggle.className = "ghost";
+  toggle.textContent = "More info";
+  toggle.onclick = function() {
+    var open = more.style.display !== "none";
+    more.style.display = open ? "none" : "block";
+    toggle.textContent = open ? "More info" : "Hide";
+  };
+  box.appendChild(toggle); box.appendChild(more);
+  box.className = "result show";
+}
+function post(path, payload, btn, msgId, resultId) {
+  btn.disabled = true; btn.textContent = "Looking up…";
+  fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+               body: JSON.stringify(payload)})
+    .then(function(r) { return r.json().then(function(j){ return {status: r.status, j: j}; }); })
+    .then(function(res) {
+      if (res.j.ok) {
+        showMsg(msgId, "Found" + (res.j.onlineId ? "：" + res.j.onlineId : ""), true);
+        renderResult(resultId, res.j);
+      } else {
+        showMsg(msgId, res.j.message || "Lookup failed. Please try again later.", false);
+      }
+    })
+    .catch(function() { showMsg(msgId, "Network error. Please try again later.", false); })
+    .finally(function() { btn.disabled = false; btn.textContent = "Look up"; });
+}
+document.getElementById("exchangeBtn").onclick = function() {
+  var v = document.getElementById("redirectUrl").value.trim();
+  if (!v) return showMsg("msg1", "Paste the full URL from the address bar after sign-in first.", false);
+  post("/api/psn/exchange", {url: v}, this, "msg1", "result1");
+};
+document.getElementById("lookupBtn").onclick = function() {
+  var v = document.getElementById("onlineId").value.trim();
+  if (!/^[A-Za-z][A-Za-z0-9_-]{2,15}$/.test(v))
+    return showMsg("msg2", "Online IDs are 3–16 characters, start with a letter, and may contain letters, numbers, hyphens and underscores.", false);
+  post("/api/psn/lookup", {onlineId: v}, this, "msg2", "result2");
+};
+document.getElementById("onlineId").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") document.getElementById("lookupBtn").click();
+});
+document.getElementById("redirectUrl").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") document.getElementById("exchangeBtn").click();
+});
+</script>
+</body>
+</html>

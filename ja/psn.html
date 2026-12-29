@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSN Account ID 検索 — PX Remote</title>
+<meta name="description" content="PSN Account ID（数字IDとPX Remoteペアリング用のBase64エンコードID）を検索。オンラインIDを入力するだけ、ログインもパスワードも不要。見つからない場合はSonyログインをご利用ください。入力内容は保存されません。">
+<meta name="theme-color" content="#0a0d16">
+<style>
+:root{--bg:#0a0d16;--panel:#121724;--line:#1e2536;--ink:#e9edf5;--sub:#98a2b8;--accent:#2e8fff;--accent2:#22d3ee;--good:#34d399;--bad:#f87171;--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(10,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1080px}
+.brand{font-weight:700;color:var(--ink)}
+main{padding:56px 0 80px}
+h1{font-size:32px;line-height:1.25;margin-bottom:10px}
+.lede{color:var(--sub);margin-bottom:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:8px}
+.card p{color:var(--sub);font-size:14.5px;margin-bottom:14px}
+ol{color:var(--sub);font-size:14.5px;margin:0 0 16px 20px}
+ol li{margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:220px;background:#0d1220;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px 14px;font-size:15px;outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+button,.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:#0d1220;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:8px 14px;font-size:13.5px}
+.msg{display:none;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.msg.err{display:block;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fecaca}
+.msg.ok{display:block;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35)}
+.result{display:none;margin-top:16px}
+.result.show{display:block}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
+.field .val{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+code{background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;word-break:break-all}
+.note{color:var(--sub);font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--sub);font-size:13.5px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/ja/">PX Remote</a><a href="/ja/">← 公式サイトへ戻る</a> <span><a href="/psn.html">中文</a> · <a href="/en/psn.html">EN</a> · <a href="/ja/psn.html">日本語</a></span></div></nav>
+<main><div class="wrap">
+<h1>PSN Account ID 検索</h1>
+<p class="lede">PSNオンラインIDを入力するだけで、PX Remoteのペアリングに必要なAccount IDを検索できます。ログインもパスワードも不要です。見つからない場合は下のSonyログインをご利用ください。入力内容は保存されません。</p>
+
+<div class="card">
+<h2>オンラインIDで検索（おすすめ）</h2>
+<p>PSNオンラインIDを入力して「検索」をタップするだけ。ログインもパスワードも不要です。見つからない場合は、PSNのプライバシー設定で「誰でも」検索で見つけられるようになっているか確認するか（検索後に戻せます）、下のSonyログインをご利用ください。</p>
+<div class="row">
+<input type="text" id="onlineId" placeholder="PSNオンラインID（3〜16文字、英字で開始）" autocomplete="off" spellcheck="false" maxlength="16">
+<button id="lookupBtn">検索</button>
+</div>
+<div class="msg" id="msg2"></div>
+<div class="result" id="result2"></div>
+</div>
+
+<div class="card">
+<h2>見つからない場合はSonyログインで検索</h2>
+<ol>
+<li>オンラインIDで見つからない場合に使います。下のボタンからSony公式ページでPSNにログインしてください（パスワードはSonyのページでのみ入力します）。</li>
+<li>ログイン後は「redirect」と書かれた空白ページに移動します。<b>アドレスバーのURLをすべてコピー</b>してください。</li>
+<li>下に貼り付けて「検索」をタップ。URL内の一回限りのcodeはすぐ期限切れになるためお早めに。期限切れの場合は再ログインして貼り直してください。</li>
+</ol>
+<p><a class="btn" id="loginBtn" href="#" target="_blank" rel="noopener">Sonyアカウントでログイン</a></p>
+<div class="row">
+<input type="text" id="redirectUrl" placeholder="ログイン後のアドレスバーのURLをすべて貼り付け" autocomplete="off" spellcheck="false">
+<button id="exchangeBtn">検索</button>
+</div>
+<div class="msg" id="msg1"></div>
+<div class="result" id="result1"></div>
+</div>
+
+<div class="card" id="howto">
+<h2>PX Remoteでの使い方</h2>
+<p>検索結果でペアリングに入力するのは<b>「エンコードID」</b>（末尾に「=」が付く文字列）です。オンラインIDでも数字のAccount IDでもありません。結果の横の「コピー」をタップしてください。</p>
+<ol>
+<li>PX Remoteを開き、ホーム画面の「+」で本体を追加、自動検出されたPS5を選んで「ペアリング開始」をタップします。</li>
+<li>ペアリングでAccount IDを求められたら、コピーした<b>エンコードID</b>を貼り付けます（手動入力。アプリ内でPSNにログインする必要はありません）。</li>
+<li>テレビに表示される8桁のペアリングコードで完了します。ペアリングは一度だけ。以後はアプリを開くだけで直接接続できます。</li>
+</ol>
+<p>このページを使わず、PX Remoteホーム画面の「🌐 PSN」からSonyアカウントでログインすれば、Account IDは自動入力されます。どちらでも構いません。Apple TVはPSNログインなしでペアリングできるため検索・入力は不要です。ペアリング済みのデバイスも再入力不要です。</p>
+</div>
+
+<p class="note">本ツールはSony Interactive Entertainmentの公式サービスではありません。PSNのAPIやプライバシールールの変更により、検索が一時的に使えなくなる場合があります。Account IDはアカウントの識別子でパスワードではありませんが、公開共有はお控えください。</p>
+</div></main>
+<footer><div class="wrap">PX Remote · <a href="https://pxremote.cald.ltd">pxremote.cald.ltd</a></div></footer>
+<script>
+var LOGIN_URL = "https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/authorize?service_entity=urn:service-entity:psn&response_type=code&client_id=ba495a24-818c-472b-b12d-ff231c1b5745&redirect_uri=https://remoteplay.dl.playstation.net/remoteplay/redirect&scope=psn:clientapp&request_locale=ja_JP&ui=pr&service_logo=ps&layout_type=popup&smcid=remoteplay&prompt=always&PlatformPrivacyWs1=minimal&";
+document.getElementById("loginBtn").href = LOGIN_URL;
+
+function showMsg(id, text, ok) {
+  var m = document.getElementById(id);
+  m.textContent = text;
+  m.className = "msg " + (ok ? "ok" : "err");
+}
+function renderResult(id, data) {
+  var box = document.getElementById(id);
+  box.innerHTML = "";
+  var more = document.createElement("div"); more.style.display = "none";
+  var pairs = [["エンコードID（PX Remoteペアリングで入力）", data.encodedId],
+               ["数字Account ID", data.accountId]];
+  if (data.onlineId) pairs.push(["オンラインID", data.onlineId]);
+  pairs.forEach(function(pair, idx) {
+    var f = document.createElement("div"); f.className = "field";
+    var l = document.createElement("label"); l.textContent = pair[0];
+    var v = document.createElement("div"); v.className = "val";
+    var c = document.createElement("code"); c.textContent = pair[1];
+    var b = document.createElement("button"); b.className = "ghost"; b.textContent = "コピー";
+    b.onclick = function() {
+      navigator.clipboard.writeText(pair[1]).then(function() {
+        b.textContent = "コピー済み"; setTimeout(function(){ b.textContent = "コピー"; }, 1500);
+      });
+    };
+    v.appendChild(c); v.appendChild(b); f.appendChild(l); f.appendChild(v);
+    if (idx === 0) box.appendChild(f); else more.appendChild(f);
+  });
+  var toggle = document.createElement("button"); toggle.className = "ghost";
+  toggle.textContent = "詳細";
+  toggle.onclick = function() {
+    var open = more.style.display !== "none";
+    more.style.display = open ? "none" : "block";
+    toggle.textContent = open ? "詳細" : "閉じる";
+  };
+  box.appendChild(toggle); box.appendChild(more);
+  box.className = "result show";
+}
+function post(path, payload, btn, msgId, resultId) {
+  btn.disabled = true; btn.textContent = "検索中…";
+  fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+               body: JSON.stringify(payload)})
+    .then(function(r) { return r.json().then(function(j){ return {status: r.status, j: j}; }); })
+    .then(function(res) {
+      if (res.j.ok) {
+        showMsg(msgId, "検索成功" + (res.j.onlineId ? "：" + res.j.onlineId : ""), true);
+        renderResult(resultId, res.j);
+      } else {
+        showMsg(msgId, res.j.message || "検索に失敗しました。後でもう一度お試しください。", false);
+      }
+    })
+    .catch(function() { showMsg(msgId, "ネットワークエラー。後でもう一度お試しください。", false); })
+    .finally(function() { btn.disabled = false; btn.textContent = "検索"; });
+}
+document.getElementById("exchangeBtn").onclick = function() {
+  var v = document.getElementById("redirectUrl").value.trim();
+  if (!v) return showMsg("msg1", "まずログイン後のアドレスバーのURLをすべて貼り付けてください。", false);
+  post("/api/psn/exchange", {url: v}, this, "msg1", "result1");
+};
+document.getElementById("lookupBtn").onclick = function() {
+  var v = document.getElementById("onlineId").value.trim();
+  if (!/^[A-Za-z][A-Za-z0-9_-]{2,15}$/.test(v))
+    return showMsg("msg2", "オンラインIDは3〜16文字、英字で始まり、英数字・ハイフン・アンダースコアが使えます。", false);
+  post("/api/psn/lookup", {onlineId: v}, this, "msg2", "result2");
+};
+document.getElementById("onlineId").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") document.getElementById("lookupBtn").click();
+});
+document.getElementById("redirectUrl").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") document.getElementById("exchangeBtn").click();
+});
+</script>
+</body>
+</html>
