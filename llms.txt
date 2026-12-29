@@ -8,7 +8,7 @@
 - Connection: PSN optional on iPhone/iPad/Mac (pair with or without PSN); Apple TV needs no PSN sign-in to pair; remote play away from home (Lite and above) via Tailscale subnet routing, router port forwarding, or PSN internet streaming; no game accelerator required
 - Latency: ultra-low latency with live RTT shown on screen; strategy engine adapts to network conditions automatically
 - Picture: native 1080p 60Hz HDR; super-resolution up to 4K, frame generation up to 120Hz (both "up to"); MetalFX super-resolution requires iOS 16+
-- Controller: DualSense haptics and adaptive triggers (Pro), virtual controller, motion controls, microphone, on-screen keyboard, touchpad
+- Controller: DualSense haptics and adaptive triggers (Pro), virtual controller, motion controls, microphone, on-screen keyboard, touchpad. PS button: on iPhone/iPad update to 1.1 (2) and add PX Remote under Settings > General > Game Controller > Home Button Override; on Apple TV update to 1.0.0 (24) and use Create+Options together instead of the PS button for now, as the streaming banner says
 - Privacy: collects, stores and uploads no user data; no developer servers, no tracking/advertising/analytics SDKs
 - Status: 1.0 submitted for App Store review, releases automatically once approved; not yet on the App Store
 
